@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191715">
+<title>My Little Cinema · 三人放映室</title>
+<style>
+:root{--bg:#191715;--panel:#24211e;--panel2:#2c2721;--line:#40382f;--gold:#c9a66b;--gold2:#ead4aa;--text:#eee8dc;--muted:#a69b8d;--red:#b97865;--ok:#7fa89b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#34291d,transparent 38%),var(--bg);color:var(--text);font-family:Georgia,"Noto Serif SC","Songti SC",serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1050px;margin:auto;padding:0 16px 55px}
+header{min-height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:8px;padding:8px 0;flex-wrap:wrap}
+.brand{font:600 13px Georgia;letter-spacing:2px;color:var(--gold2);white-space:nowrap}
+.brand span{color:white}
+.actions{display:flex;gap:6px;align-items:center}
+.small,.outline{border:1px solid #756044;background:transparent;color:var(--gold2);padding:7px 10px;font-size:11px;white-space:nowrap}
+.userchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);background:#2b251d;color:var(--gold2);padding:6px 10px;font-size:11px;white-space:nowrap}
+.udot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.banner{margin-top:12px;background:#2e261c;border:1px solid #7d6340;color:var(--gold2);padding:9px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.6}
+.banner button{background:none;border:1px solid var(--gold);color:var(--gold2);padding:4px 8px;font-size:10px;white-space:nowrap}
+.hero{margin-top:16px;min-height:205px;padding:26px 22px;background:linear-gradient(90deg,#1c1916 0%,rgba(28,25,22,.88) 60%,rgba(28,25,22,.3)),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80') center/cover;border:1px solid #51422f}
+.eyebrow{font:10px Georgia;letter-spacing:2px;color:var(--gold)}
+h1{font:500 clamp(34px,8vw,58px)/.98 Georgia;margin:14px 0 10px}
+h1 em{color:var(--gold2);font-weight:400}
+.hero p{font-size:12px;color:#c2b7a8;line-height:1.8;margin:0}
+.scope-bar{display:flex;align-items:center;gap:6px;margin:14px 0 10px;overflow:auto;padding-bottom:2px}
+.scope-label{font-size:11px;color:var(--muted);white-space:nowrap;margin-right:2px}
+.scope-btn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;font-size:11px}
+.scope-btn.active{border-color:var(--gold);color:var(--gold2);background:#30281e}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:13px}
+.num{font:31px Georgia;color:var(--gold2)}
+.stat label{display:block;font:9px Georgia;letter-spacing:1px;color:var(--muted);margin-top:4px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.head h2{font-size:22px;font-weight:500;margin:6px 0 4px}
+.sub,.meta{font-size:11px;color:var(--muted)}
+.gold{background:var(--gold);color:#211b14;border:0;padding:10px 13px;font-size:12px;white-space:nowrap}
+.danger{background:transparent;border:1px solid var(--red);color:#e4a592;padding:8px 11px;font-size:11px}
+.toolbar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.field{background:#211e1a;border:1px solid var(--line);color:var(--text);padding:10px 11px;font-size:12px;width:100%;outline:none;border-radius:0}
+.field:focus{border-color:var(--gold)}
+.toolbar input{flex:1;min-width:130px}
+.nav{display:flex;gap:7px;margin:14px 0 10px;border-bottom:1px solid var(--line);overflow:auto}
+.nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 13px;font-size:12px;white-space:nowrap}
+.nav button.active{color:var(--gold2);border-color:var(--gold)}
+.pills{display:flex;gap:6px;overflow:auto;margin:10px 0 14px}
+.pill{white-space:nowrap;border:1px solid var(--line);background:none;color:var(--muted);padding:7px 12px;font-size:11px}
+.pill.active{border-color:var(--gold);color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);min-width:0;cursor:pointer;transition:border-color .15s;display:flex;flex-direction:column}
+.card:hover{border-color:#98784d}
+.poster{height:240px;background:linear-gradient(145deg,#393128,#1d1a17);display:grid;place-items:center;position:relative;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover}
+.placeholder{font:42px Georgia;color:#806746}
+.tag{position:absolute;top:8px;left:8px;background:#1b1916ea;border:1px solid #8c7048;color:var(--gold2);font-size:10px;padding:4px 8px}
+.avgbadge{position:absolute;top:8px;right:8px;background:#1b1916ea;border:1px solid #594b39;color:var(--gold2);font-size:10px;padding:4px 7px}
+.body{padding:11px;display:flex;flex-direction:column;flex:1}
+.year{font:10px Georgia;color:var(--gold)}
+.title{font-size:16px;margin:6px 0 4px;overflow-wrap:anywhere}
+.rating{color:var(--gold2);font-size:11px;margin-top:6px}
+.mini-members{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.mchip{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:3px 6px;border:1px solid var(--line);background:#1c1916;color:var(--muted)}
+.mchip.watched{color:var(--text);border-color:#695842}
+.mchip .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.cardactions{display:flex;gap:5px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.cardactions button{flex:1;background:none;border:1px solid #514637;color:#cbb58e;padding:7px 3px;font-size:10px}
+.empty{grid-column:1/-1;padding:34px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);font-size:12px;line-height:1.9}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;color:#786e61;font:9px Georgia;letter-spacing:1px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:flex-end;justify-content:center;padding:10px}
+.modal.show{display:flex}
+.dialog{width:min(650px,100%);max-height:94vh;overflow:auto;background:#211e1a;border:1px solid #776044;padding:16px}
+.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.dialog h3{font-size:19px;font-weight:500;margin:0}
+.x{background:none;border:0;color:var(--gold2);font-size:24px;line-height:1;padding:0 4px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row{display:flex;flex-direction:column;gap:5px}
+.row.full{grid-column:1/-1}
+.row label{font-size:10px;color:var(--gold2)}
+textarea.field{min-height:90px;resize:vertical}
+.formbuttons{display:flex;justify-content:flex-end;gap:8px;margin-top:13px;flex-wrap:wrap}
+.sep{grid-column:1/-1;border-top:1px dashed var(--line);margin:6px 0 2px;padding-top:10px;font-size:11px;color:var(--gold2);letter-spacing:1px}
+.searchbar{display:flex;gap:7px;margin:10px 0}
+.searchbar .field{flex:1;min-width:0}
+.results{display:grid;gap:8px;margin:10px 0}
+.result{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px;align-items:center}
+.result img{width:55px;height:80px;object-fit:cover;background:#151310;flex-shrink:0}
+.result .rinfo{flex:1;min-width:0}
+.result strong{font-size:13px}
+.result small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.5}
+.result button{background:none;border:1px solid var(--gold);color:var(--gold2);padding:7px;font-size:10px;white-space:nowrap}
+.view{display:none}.view.active{display:block}
+.detail-hero{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:18px;background:linear-gradient(120deg,#30271d,#201c18);border:1px solid var(--line);margin-top:12px}
+.detail-poster{width:100%;max-height:330px;object-fit:cover;background:#151310}
+.detail-info h2{font-size:30px;font-weight:400;margin:8px 0}
+.detail-meta{font-size:11px;color:var(--gold2);line-height:2}
+.detail-review{white-space:pre-wrap;line-height:1.85;color:#ddd2c2;font-size:13px;overflow-wrap:anywhere}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.section-title{font-size:18px;font-weight:400;margin:22px 0 10px}
+.back{background:none;border:0;color:var(--gold2);padding:12px 0 6px;font-size:12px}
+.notes-grid{display:grid;gap:10px;margin-top:10px}
+.note-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px}
+.note-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.note-user{display:flex;align-items:center;gap:8px}
+.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#1a1612;font-weight:700;flex-shrink:0}
+.note-name{font-size:14px;color:var(--text)}
+.me-tag{font-size:9px;border:1px solid var(--gold);color:var(--gold2);padding:1px 5px;margin-left:4px}
+.note-status{font-size:10px;padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
+.note-status.w{border-color:#786446;color:var(--gold2)}
+.member-pick-grid{display:grid;gap:9px;margin:10px 0}
+.member-pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);padding:13px;color:var(--text)}
+.member-pick:hover,.member-pick.active{border-color:var(--gold);background:#2e261d}
+.member-pick .avatar{width:38px;height:38px;font-size:15px}
+.member-pick .pinfo{flex:1}
+.member-pick strong{font-size:15px;font-weight:500;display:block}
+.member-pick small{color:var(--muted);font-size:11px}
+.stabs{display:flex;gap:6px;margin-bottom:14px;overflow:auto}
+.stab{border:1px solid var(--line);background:none;color:var(--muted);padding:7px 11px;font-size:11px;white-space:nowrap}
+.stab.active{border-color:var(--gold);color:var(--gold2);background:#2c251c}
+.spanel{display:none}.spanel.active{display:block}
+.color-picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.cpick{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
+.cpick.active{border-color:white}
+.calendar-top{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}
+.calendar-top h3{font-weight:400;margin:0;font-size:20px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.dayname,.day{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:65px;padding:6px;font-size:10px}
+.dayname{text-align:center;color:var(--gold);min-height:auto;padding:9px 2px}
+.day{color:var(--muted);cursor:pointer}
+.day.today{background:#3a3023}
+.day.selected{outline:1px solid var(--gold);outline-offset:-2px}
+.dots{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin-top:5px}
+.dot{display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.daycount{font-size:9px;color:var(--gold2);margin-top:4px;text-align:center}
+.calendar-list{margin-top:16px;background:var(--panel);border:1px solid var(--line);padding:12px}
+.calendar-list h4{font-weight:400;margin:0 0 9px;color:var(--gold2)}
+.calitem{padding:9px 0;border-top:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
+.report-box{background:var(--panel);border:1px solid var(--line);padding:15px}
+.report-num{font:32px Georgia;color:var(--gold2)}
+.report-label{font-size:10px;color:var(--muted);margin-top:4px}
+.trio-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.trio-card{background:var(--panel);border:1px solid var(--line);padding:12px}
+.bars{display:flex;align-items:end;gap:7px;height:145px;padding:10px 0;border-bottom:1px solid var(--line)}
+.barcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}
+.bar{width:100%;max-width:28px;background:linear-gradient(#d9bd88,#8d6b3e);min-height:2px}
+.barlabel{font-size:9px;color:var(--muted)}
+.barvalue{font-size:9px;color:var(--gold2)}
+.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e1c797;color:#211b14;padding:10px 14px;font-size:12px;z-index:20;max-width:90%;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:210px}}
+@media(max-width:560px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .poster{height:185px}
+  .wrap{padding-left:12px;padding-right:12px}
+  .hero{padding:24px 17px}
+  .stats{gap:5px}.stat{padding:10px 7px}.num{font-size:26px}.stat label{font-size:8px}
+  .brand{font-size:11px;letter-spacing:1.5px}.small{padding:6px 8px;font-size:10px}.userchip{padding:5px 8px;font-size:10px}
+  .title{font-size:15px}.foot{font-size:8px;flex-direction:column}
+  .detail-hero{grid-template-columns:115px 1fr;gap:12px;padding:12px}
+  .detail-info h2{font-size:21px;margin:4px 0}.detail-poster{max-height:190px}
+  .day{min-height:52px;padding:4px 2px}.dayname{font-size:9px}
+  .report-grid{gap:7px}.report-box{padding:11px}.report-num{font-size:26px}
+  .trio-board{grid-template-columns:1fr}
+}
+@media(max-width:360px){.poster{height:155px}.formgrid{grid-template-columns:1fr}.row.full,.sep{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">MY LITTLE <span>CINEMA</span></div>
+    <div class="actions">
+      <button class="userchip" id="userChip" title="切换登录身份"><span class="udot" id="userDot"></span><span id="userName">登录</span></button>
+      <button class="small" id="syncBtn" title="刷新同步">↻</button>
+      <button class="small" id="settingsBtn">设置</button>
+    </div>
+  </header>
+
+  <div class="banner" id="modeBanner" style="display:none">
+    <span id="modeBannerText">当前为本地演示模式（尚未连接云端数据库），仅保存在本机。</span>
+    <button id="bannerConfigBtn">去配置云端</button>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">A SHARED FILM ARCHIVE · FOR THREE · EST. 2026</div>
+    <h1>My Little<br><em>Cinema.</em></h1>
+    <p>三个人看过的每一部电影，都留在这里。<br>Shared films, separate memories.</p>
+  </section>
+
+  <div class="scope-bar" id="scopeBar"></div>
+
+  <section class="stats">
+    <div class="stat"><div class="num" id="count">0</div><label id="countLabel">FILMS WATCHED</label></div>
+    <div class="stat"><div class="num" id="hours">0</div><label id="hoursLabel">HOURS WATCHED</label></div>
+    <div class="stat"><div class="num" id="average">—</div><label id="avgLabel">AVERAGE RATING</label></div>
+  </section>
+
+  <nav class="nav">
+    <button class="active" data-view="collection">电影收藏</button>
+    <button data-view="calendar">观影日历</button>
+    <button data-view="report">年度报告</button>
+  </nav>
+
+  <section class="view active" id="collectionView">
+    <div class="head">
+      <div>
+        <div class="eyebrow">THE COLLECTION</div>
+        <h2>电影档案馆</h2>
+        <div class="sub">添加共享电影，写下各自的评分与观后感。</div>
+      </div>
+      <button class="gold" id="addBtn">＋ 添加电影</button>
+    </div>
+    <div class="toolbar">
+      <input class="field" id="search" placeholder="搜索片名、导演、类型、观后感……">
+      <select class="field" id="sort" style="max-width:165px">
+        <option value="new">最近添加</option>
+        <option value="active">最近有更新</option>
+        <option value="watchOld">观看日期：旧→新</option>
+        <option value="watchNew">观看日期：新→旧</option>
+        <option value="rating">评分从高到低</option>
+        <option value="title">片名排序</option>
+        <option value="year">上映年份</option>
+      </select>
+    </div>
+    <div class="pills" id="filters">
+      <button class="pill active" data-filter="全部">全部</button>
+      <button class="pill" data-filter="想看">想看</button>
+      <button class="pill" data-filter="已看">已看</button>
+      <button class="pill" data-filter="搁置">搁置</button>
+    </div>
+    <div class="grid" id="movieGrid"></div>
+  </section>
+
+  <section class="view" id="calendarView">
+    <div class="head">
+      <div>
+        <div class="eyebrow">WATCHING JOURNAL</div>
+        <h2>观影日历</h2>
+        <div class="sub">把每一次观影，放回它发生的那一天。</div>
+      </div>
+    </div>
+    <div class="calendar-top">
+      <button class="outline" id="prevMonth">‹ 上个月</button>
+      <h3 id="monthTitle"></h3>
+      <button class="outline" id="nextMonth">下个月 ›</button>
+    </div>
+    <div class="calendar" id="calendar"></div>
+    <div class="calendar-list" id="calendarList"></div>
+  </section>
+
+  <section class="view" id="reportView">
+    <div class="head">
+      <div>
+        <div class="eyebrow">YEAR IN FILM</div>
+        <h2>年度观影报告</h2>
+        <div class="sub">回顾这一年，我们把多少时间交给了电影。</div>
+      </div>
+      <select class="field" id="reportYear" style="width:auto;max-width:110px"></select>
+    </div>
+    <div id="reportContent"></div>
+  </section>
+
+  <section class="view" id="detailView">
+    <button class="back" id="backBtn">← 返回电影档案馆</button>
+    <div id="detailContent"></div>
+  </section>
+
+  <div class="foot">
+    <span>MY LITTLE CINEMA · SHARED TRIO ARCHIVE</span>
+    <span id="syncFoot">同步状态：待连接 · <a href="https://www.themoviedb.org" target="_blank" style="color:#b49a70">TMDB</a></span>
+  </div>
+</div>
+
+<!-- 登录 / 切换身份 -->
+<div class="modal" id="authModal">
+  <div class="dialog" style="width:min(440px,100%)">
+    <div class="dialogtop">
+      <h3>选择你的身份</h3>
+      <button class="x" id="authClose">×</button>
+    </div>
+    <p class="sub" style="line-height:1.7;margin-top:0">三个人共享同一座片库，各自记录自己的评分与观后感。登录后本机浏览器会自动记住你。</p>
+    <div class="member-pick-grid" id="memberPickList"></div>
+    <div id="pinBox" style="display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+      <div class="row">
+        <label id="pinLabel">请输入密码</label>
+        <input class="field" id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="输入密码">
+      </div>
+      <div class="formbuttons">
+        <button class="small" type="button" id="pinCancel">返回</button>
+        <button class="gold" type="button" id="pinSubmit">确认进入</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 添加 / 编辑电影（共享资料 + 可选同时填写我的记录） -->
+<div class="modal" id="movieModal">
+  <div class="dialog">
+    <div class="dialogtop">
+      <h3 id="movieModalTitle">添加电影</h3>
+      <button class="x" id="movieClose">×</button>
+    </div>
+    <div id="tmdbSearchWrap">
+      <div class="searchbar">
+        <input class="field" id="tmdbQuery" placeholder="用 TMDB 搜索电影名称…">
+        <button class="gold" id="tmdbSearchBtn" type="button">搜索</button>
+      </div>
+      <div class="sub" id="searchHint">搜索结果可自动填入海报、导演、简介、片长（需在「设置 → TMDB」填写 Token）。</div>
+      <div class="results" id="tmdbResults"></div>
+    </div>
+    <form id="movieForm">
+      <input type="hidden" id="movieId">
+      <input type="hidden" id="fTmdbId">
+      <div class="formgrid">
+        <div class="row full"><label>电影名称 *</label><input class="field" id="fTitle" required placeholder="例如：The Batman"></div>
+        <div class="row"><label>上映年份</label><input class="field" id="fYear" type="number" min="1888" max="2100" placeholder="2022"></div>
+        <div class="row"><label>片长（分钟）</label><input class="field" id="fRuntime" type="number" min="1" placeholder="176"></div>
+        <div class="row"><label>导演</label><input class="field" id="fDirector" placeholder="导演"></div>
+        <div class="row"><label>类型</label><input class="field" id="fGenre" placeholder="犯罪 / 悬疑"></div>
+        <div class="row full"><label>主演</label><input class="field" id="fCast" placeholder="主演"></div>
+        <div class="row full"><label>海报图片网址（可选）</label><input class="field" id="fPoster" type="url" placeholder="https://..."></div>
+        <div class="row full"><label>电影简介</label><textarea class="field" id="fOverview" placeholder="电影简介"></textarea></div>
+
+        <div class="sep" id="myEntrySep">同时填写我的观影记录</div>
+        <div class="row my-entry-field"><label>我的状态</label><select class="field" id="fStatus"><option>想看</option><option>已看</option><option>搁置</option></select></div>
+        <div class="row my-entry-field"><label>我的评分（0–10）</label><input class="field" id="fRating" type="number" min="0" max="10" step="0.5" placeholder="9"></div>
+        <div class="row my-entry-field"><label>观看日期</label><input class="field" id="fDate" type="date"></div>
+        <div class="row my-entry-field"><label>实际观看时长（分钟）</label><input class="field" id="fWatched" type="number" min="0" placeholder="176"></div>
+        <div class="row full my-entry-field"><label>我的观后感</label><textarea class="field" id="fReview" placeholder="写下你对这部电影的感受……"></textarea></div>
+      </div>
+      <div class="formbuttons">
+        <button type="button" class="small" id="movieCancel">取消</button>
+        <button class="gold" type="submit" id="movieSaveBtn">保存电影</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 单独编辑我的观影记录/观后感 -->
+<div class="modal" id="reviewModal">
+  <div class="dialog" style="width:min(540px,100%)">
+    <div class="dialogtop">
+      <h3 id="reviewModalTitle">写我的观后感</h3>
+      <button class="x" id="reviewClose">×</button>
+    </div>
+    <form id="reviewForm">
+      <input type="hidden" id="rMovieId">
+      <div class="formgrid">
+        <div class="row"><label>观看状态</label><select class="field" id="rStatus"><option>想看</option><option>已看</option><option>搁置</option></select></div>
+        <div class="row"><label>个人评分（0–10）</label><input class="field" id="rRating" type="number" min="0" max="10" step="0.5" placeholder="8.5"></div>
+        <div class="row"><label>观看日期</label><input class="field" id="rDate" type="date"></div>
+        <div class="row"><label>实际观看时长（分钟）</label><input class="field" id="rWatched" type="number" min="0" placeholder="可留空，默认用片长"></div>
+        <div class="row full"><label>我的观后感</label><textarea class="field" id="rReview" style="min-height:140px" placeholder="写下你的想法、喜欢的片段、或者想对朋友说的话……"></textarea></div>
+      </div>
+      <div class="formbuttons">
+        <button type="button" class="danger" id="rDeleteBtn" style="margin-right:auto;display:none">删除我的记录</button>
+        <button type="button" class="small" id="reviewCancel">取消</button>
+        <button class="gold" type="submit">保存我的记录</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="modal" id="settingsModal">
+  <div class="dialog">
+    <div class="dialogtop">
+      <h3>放映室设置</h3>
+      <button class="x" id="settingsClose">×</button>
+    </div>
+    <div class="stabs">
+      <button class="stab active" data-stab="profile">我的资料</button>
+      <button class="stab" data-stab="tmdb">TMDB 搜索</button>
+      <button class="stab" data-stab="cloud">云端连接</button>
+      <button class="stab" data-stab="backup">备份 / 导入</button>
+    </div>
+
+    <div class="spanel active" id="stab-profile">
+      <p class="sub" style="line-height:1.7;margin-top:0">修改后实时同步给朋友（只能修改当前登录的你自己）。</p>
+      <div class="formgrid">
+        <div class="row"><label>昵称</label><input class="field" id="pName" maxlength="16" placeholder="比如：小陈"></div>
+        <div class="row"><label>头像符号（1–2个字或表情）</label><input class="field" id="pBadge" maxlength="2" placeholder="壹"></div>
+        <div class="row full">
+          <label>专属颜色</label>
+          <div class="color-picks" id="colorPicks"></div>
+        </div>
+        <div class="row full"><label>我的登录密码（可选，留空表示免密切换）</label><input class="field" id="pPin" type="text" inputmode="numeric" maxlength="12" placeholder="例如：1234"></div>
+      </div>
+      <div class="formbuttons">
+        <button class="small" type="button" id="switchUserBtn">切换账号</button>
+        <button class="gold" type="button" id="saveProfileBtn">保存资料</button>
+      </div>
+    </div>
+
+    <div class="spanel" id="stab-tmdb">
+      <p class="sub" style="line-height:1.8;margin-top:0">连接 TMDB 后可搜索电影并自动填入海报、导演、简介、片长。Token 仅保存在你当前手机浏览器里。</p>
+      <div class="row">
+        <label>TMDB Read Access Token</label>
+        <textarea class="field" id="tmdbToken" rows="4" placeholder="粘贴你的 API Read Access Token"></textarea>
+      </div>
+      <div class="formbuttons">
+        <button class="gold" type="button" id="saveTokenBtn">保存 TMDB 设置</button>
+      </div>
+    </div>
+
+    <div class="spanel" id="stab-cloud">
+      <p class="sub" style="line-height:1.8;margin-top:0">已内置云端连接，打开即可同步。</p>
+      <div class="row"><label>Supabase Project URL</label><input class="field" id="cfgUrl" placeholder="https://xxxxx.supabase.co"></div>
+      <div class="row" style="margin-top:9px"><label>Supabase Publishable Key（或 legacy anon key）</label><textarea class="field" id="cfgKey" rows="3" placeholder="sb_publishable_... 或 eyJ..."></textarea></div>
+      <div class="sub" id="cloudStatus" style="margin-top:10px;color:var(--gold2)"></div>
+      <div class="formbuttons">
+        <button class="small" type="button" id="clearCloudBtn">清除临时配置</button>
+        <button class="gold" type="button" id="saveCloudBtn">保存并重连</button>
+      </div>
+    </div>
+
+    <div class="spanel" id="stab-backup">
+      <p class="sub" style="line-height:1.8;margin-top:0">导出包含三人全部电影、评分和观后感的 JSON 备份。导入时也兼容你原版单人版导出的备份文件（会自动导入到当前登录人名下）。</p>
+      <div class="formbuttons" style="justify-content:flex-start">
+        <button class="gold" type="button" id="exportBtn">导出全部备份 (.json)</button>
+        <button class="outline" type="button" id="importBtn">导入备份文件</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = 'https://ncetscbvlhsfflysehmi.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_u-yU1yapAMr7E1n-OAOUSw_kiBsJsxO';
+
+const LOCAL_DEMO_KEY = 'mlc-shared-demo-v1';
+const LOCAL_CFG_KEY = 'mlc-supabase-override';
+const ME_KEY = 'mlc-current-member';
+const TOKEN_KEY = 'mlc-tmdb-token';
+const COLORS = ['#c9a66b','#7fa89b','#b97865','#8fa3c4','#b68fb4','#d4976a','#9cb37e'];
+
+const DEFAULT_MEMBERS = [
+  {id:'m1', name:'鱿鱼卷', badge:'鱿', color:'#c9a66b', pin:'', updated_at:1},
+  {id:'m2', name:'老鼠药', badge:'鼠', color:'#7fa89b', pin:'', updated_at:1},
+  {id:'m3', name:'墨', badge:'墨', color:'#b97865', pin:'', updated_at:1}
+];
+
+let members = [];
+let movies = [];
+let entries = [];
+let currentMemberId = localStorage.getItem(ME_KEY) || '';
+let scope = 'all';
+let filter = '全部';
+let currentView = 'collection';
+let detailMovieId = '';
+let pendingMemberId = '';
+let chosenColor = COLORS[0];
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDate = todayStr();
+let isCloud = false;
+let syncing = false;
+
+const $ = id => document.getElementById(id);
+
+function todayStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function uid(p='m'){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function esc(s=''){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function numOrNull(v){
+  if(v === '' || v === null || v === undefined) return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+function intOrNull(v){
+  const n = numOrNull(v);
+  return n === null ? null : Math.round(n);
+}
+function toast(s, ms=2400){
+  const el = $('toast');
+  el.textContent = s;
+  el.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>{ el.style.display = 'none'; }, ms);
+}
+
+function getCfg(){
+  let override = null;
+  try{ override = JSON.parse(localStorage.getItem(LOCAL_CFG_KEY) || 'null'); }catch(e){}
+  const url = ((override && override.url) || SUPABASE_URL || '').trim().replace(/\/+$/,'');
+  const key = ((override && override.key) || SUPABASE_KEY || '').trim();
+  const valid = /^https:\/\/.+\..+/.test(url) && key.length > 15;
+  return {url, key, valid, isOverride: Boolean(override && override.url)};
+}
+
+function sbHeaders(cfg, extra={}){
+  const h = {'apikey': cfg.key, 'Content-Type': 'application/json', ...extra};
+  if(cfg.key.startsWith('eyJ')) h['Authorization'] = 'Bearer ' + cfg.key;
+  return h;
+}
+
+async function sbReq(path, options={}){
+  const cfg = getCfg();
+  if(!cfg.valid) throw new Error('尚未配置 Supabase 云端连接');
+  const res = await fetch(cfg.url + '/rest/v1/' + path, {
+    ...options,
+    headers: sbHeaders(cfg, options.headers || {})
+  });
+  if(!res.ok){
+    const txt = await res.text().catch(()=>'');
+    throw new Error(`云端请求失败 (${res.status}) ${txt.slice(0,120)}`);
+  }
+  const ct = res.headers.get('content-type') || '';
+  return ct.includes('application/json') ? res.json() : null;
+}
+
+function loadLocalDemo(){
+  try{
+    const d = JSON.parse(localStorage.getItem(LOCAL_DEMO_KEY) || 'null');
+    if(d && Array.isArray(d.movies)){
+      members = Array.isArray(d.members) && d.members.length ? d.members : DEFAULT_MEMBERS.map(x=>({...x}));
+      movies = d.movies;
+      entries = Array.isArray(d.entries) ? d.entries : [];
+      return;
+    }
+  }catch(e){}
+  members = DEFAULT_MEMBERS.map(x=>({...x}));
+  movies = [];
+  entries = [];
+}
+function saveLocalDemo(){
+  try{
+    localStorage.setItem(LOCAL_DEMO_KEY, JSON.stringify({members, movies, entries}));
+  }catch(e){ alert('浏览器本地存储失败，请导出备份。'); }
+}
+
+async function syncAll(silent=false){
+  const cfg = getCfg();
+  isCloud = cfg.valid;
+  if(!cfg.valid){
+    loadLocalDemo();
+    updateConnectionUI('演示模式（仅保存在本机）');
+    renderAll();
+    if(!silent) toast('当前为本地演示模式');
+    return;
+  }
+  if(syncing) return;
+  syncing = true;
+  if(!silent) $('syncBtn').textContent = '…';
+  try{
+    const [memRes, movRes, entRes] = await Promise.all([
+      sbReq('mlc_members?select=*&order=id.asc'),
+      sbReq('mlc_movies?select=*&order=created_at.desc'),
+      sbReq('mlc_entries?select=*')
+    ]);
+    members = (memRes && memRes.length) ? memRes : DEFAULT_MEMBERS.map(x=>({...x}));
+    movies = movRes || [];
+    entries = entRes || [];
+    const now = new Date();
+    const hm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    updateConnectionUI(`云端已同步 · ${hm}`);
+    renderAll();
+    if(!silent) toast('已同步最新观影记录');
+  }catch(e){
+    console.error(e);
+    updateConnectionUI('连接失败，请检查设置或 SQL');
+    if(!silent) alert('云端同步失败：\n' + e.message);
+  }finally{
+    syncing = false;
+    $('syncBtn').textContent = '↻';
+  }
+}
+
+function updateConnectionUI(statusText){
+  $('syncFoot').innerHTML = `${esc(statusText)} · <a href="https://www.themoviedb.org" target="_blank" style="color:#b49a70">TMDB</a>`;
+  $('modeBanner').style.display = isCloud ? 'none' : 'flex';
+}
+
+async function upsertMember(m){
+  if(isCloud){
+    await sbReq('mlc_members?on_conflict=id', {
+      method:'POST',
+      headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(m)
+    });
+  }
+  const idx = members.findIndex(x=>x.id===m.id);
+  if(idx>=0) members[idx] = m; else members.push(m);
+  if(!isCloud) saveLocalDemo();
+}
+
+async function upsertMovie(m){
+  if(isCloud){
+    await sbReq('mlc_movies?on_conflict=id', {
+      method:'POST',
+      headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(m)
+    });
+  }
+  const idx = movies.findIndex(x=>x.id===m.id);
+  if(idx>=0) movies[idx] = m; else movies.unshift(m);
+  if(!isCloud) saveLocalDemo();
+}
+
+async function removeMovie(movieId){
+  if(isCloud){
+    await sbReq('mlc_movies?id=eq.' + encodeURIComponent(movieId), {method:'DELETE'});
+  }
+  movies = movies.filter(x=>x.id!==movieId);
+  entries = entries.filter(x=>x.movie_id!==movieId);
+  if(!isCloud) saveLocalDemo();
+}
+
+async function upsertEntry(e){
+  if(isCloud){
+    await sbReq('mlc_entries?on_conflict=id', {
+      method:'POST',
+      headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify(e)
+    });
+  }
+  const idx = entries.findIndex(x=>x.id===e.id);
+  if(idx>=0) entries[idx] = e; else entries.push(e);
+  if(!isCloud) saveLocalDemo();
+}
+
+async function removeEntry(entryId){
+  if(isCloud){
+    await sbReq('mlc_entries?id=eq.' + encodeURIComponent(entryId), {method:'DELETE'});
+  }
+  entries = entries.filter(x=>x.id!==entryId);
+  if(!isCloud) saveLocalDemo();
+}
+
+function me(){ return members.find(m=>m.id===currentMemberId) || null; }
+function memberById(id){ return members.find(m=>m.id===id) || {id, name:'未知成员', badge:'?', color:'#c9a66b', pin:''}; }
+function entryFor(movieId, memberId){ return entries.find(e=>e.movie_id===movieId && e.member_id===memberId) || null; }
+function entriesOfMovie(movieId){ return entries.filter(e=>e.movie_id===movieId); }
+function movieById(id){ return movies.find(m=>m.id===id) || null; }
+function requireLogin(){
+  if(!me()){
+    openAuthModal(false);
+    toast('请先选择你的身份');
+    return false;
+  }
+  return true;
+}
+
+function renderHeader(){
+  const u = me();
+  if(u){
+    $('userDot').style.background = u.color || '#c9a66b';
+    $('userName').textContent = u.name;
+  }else{
+    $('userDot').style.background = '#786e61';
+    $('userName').textContent = '选择身份';
+  }
+}
+
+function renderScopeBar(){
+  let html = `<span class="scope-label">视角：</span>`;
+  html += `<button class="scope-btn ${scope==='all'?'active':''}" onclick="setScope('all')">三人全部</button>`;
+  for(const m of members){
+    const label = m.id === currentMemberId ? `${esc(m.name)} (我)` : esc(m.name);
+    html += `<button class="scope-btn ${scope===m.id?'active':''}" onclick="setScope('${m.id}')"><span class="udot" style="background:${esc(m.color)}"></span>${label}</button>`;
+  }
+  $('scopeBar').innerHTML = html;
+}
+
+window.setScope = s => { scope = s; renderAll(); };
+
+function renderStats(){
+  if(scope === 'all'){
+    const watchedEntries = entries.filter(e=>e.status==='已看');
+    const uniqueWatched = new Set(watchedEntries.map(e=>e.movie_id)).size;
+    const mins = watchedEntries.reduce((a,e)=>{
+      const mv = movieById(e.movie_id);
+      return a + (Number(e.watched_mins) || Number(mv?.runtime) || 0);
+    }, 0);
+    const rated = entries.filter(e=>e.rating !== null && e.rating !== undefined && e.rating !== '');
+    $('count').textContent = uniqueWatched;
+    $('countLabel').textContent = 'TRIO FILMS · 共看片数';
+    $('hours').textContent = (Math.round(mins/60*10)/10);
+    $('hoursLabel').textContent = 'TOTAL HOURS · 累计人次时长';
+    $('average').textContent = rated.length ? (rated.reduce((a,e)=>a+Number(e.rating),0)/rated.length).toFixed(1) : '—';
+    $('avgLabel').textContent = 'TRIO AVG · 综合均分';
+  }else{
+    const uEntries = entries.filter(e=>e.member_id===scope && e.status==='已看');
+    const mins = uEntries.reduce((a,e)=>{
+      const mv = movieById(e.movie_id);
+      return a + (Number(e.watched_mins) || Number(mv?.runtime) || 0);
+    }, 0);
+    const rated = entries.filter(e=>e.member_id===scope && e.rating !== null && e.rating !== undefined && e.rating !== '');
+    const nm = memberById(scope).name;
+    $('count').textContent = uEntries.length;
+    $('countLabel').textContent = `${nm} · 已看部数`;
+    $('hours').textContent = (Math.round(mins/60*10)/10);
+    $('hoursLabel').textContent = `${nm} · 观影小时`;
+    $('average').textContent = rated.length ? (rated.reduce((a,e)=>a+Number(e.rating),0)/rated.length).toFixed(1) : '—';
+    $('avgLabel').textContent = `${nm} · 平均评分`;
+  }
+}
+
+function renderGrid(){
+  const q = $('search').value.trim().toLowerCase();
+  const s = $('sort').value;
+
+  let list = movies.filter(mv=>{
+    const mEntries = entriesOfMovie(mv.id);
+    if(filter !== '全部'){
+      if(scope === 'all'){
+        if(!mEntries.some(e=>e.status===filter)) return false;
+      }else{
+        const e = mEntries.find(x=>x.member_id===scope);
+        if(!e || e.status !== filter) return false;
+      }
+    }
+    if(q){
+      const hay = [mv.title, mv.director, mv.genre, mv.cast_names, ...mEntries.map(e=>e.review)].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const getSortDate = mv => {
+    const arr = scope === 'all' ? entriesOfMovie(mv.id) : entriesOfMovie(mv.id).filter(e=>e.member_id===scope);
+    const dates = arr.filter(e=>e.watch_date).map(e=>e.watch_date).sort();
+    return {oldest: dates[0] || '', newest: dates[dates.length-1] || ''};
+  };
+  const getSortRating = mv => {
+    const arr = (scope === 'all' ? entriesOfMovie(mv.id) : entriesOfMovie(mv.id).filter(e=>e.member_id===scope))
+      .filter(e=>e.rating !== null && e.rating !== undefined && e.rating !== '');
+    if(!arr.length) return -1;
+    return arr.reduce((a,e)=>a+Number(e.rating),0)/arr.length;
+  };
+  const getLatestUpdate = mv => {
+    const times = entriesOfMovie(mv.id).map(e=>Number(e.updated_at)||0);
+    return Math.max(Number(mv.created_at)||0, ...times);
+  };
+
+  list.sort((a,b)=>{
+    if(s==='title') return (a.title||'').localeCompare(b.title||'');
+    if(s==='year') return (Number(b.year)||0) - (Number(a.year)||0);
+    if(s==='rating') return getSortRating(b) - getSortRating(a);
+    if(s==='active') return getLatestUpdate(b) - getLatestUpdate(a);
+    if(s==='watchOld') return (getSortDate(a).oldest||'9999-99-99').localeCompare(getSortDate(b).oldest||'9999-99-99');
+    if(s==='watchNew') return (getSortDate(b).newest||'').localeCompare(getSortDate(a).newest||'');
+    return (Number(b.created_at)||0) - (Number(a.created_at)||0);
+  });
+
+  $('movieGrid').innerHTML = list.length ? list.map(mv=>{
+    const mEntries = entriesOfMovie(mv.id);
+    const myEntry = currentMemberId ? mEntries.find(e=>e.member_id===currentMemberId) : null;
+    const watchedCnt = mEntries.filter(e=>e.status==='已看').length;
+    const rated = mEntries.filter(e=>e.rating !== null && e.rating !== undefined && e.rating !== '');
+    const avg = rated.length ? (rated.reduce((a,e)=>a+Number(e.rating),0)/rated.length).toFixed(1) : null;
+
+    let tagText = '未标记';
+    if(scope === 'all'){
+      tagText = watchedCnt ? `${watchedCnt}/${members.length} 已看` : (mEntries.some(e=>e.status==='想看') ? '想看' : (mEntries[0]?.status || '共享片单'));
+    }else{
+      const se = mEntries.find(e=>e.member_id===scope);
+      tagText = se ? se.status : '未记录';
+    }
+
+    const chips = members.map(mem=>{
+      const e = mEntries.find(x=>x.member_id===mem.id);
+      const isW = e?.status === '已看';
+      const hasR = e && e.rating !== null && e.rating !== undefined && e.rating !== '';
+      const txt = hasR ? `★${e.rating}` : (e ? e.status : '—');
+      return `<span class="mchip ${isW?'watched':''}"><span class="dot" style="background:${esc(e ? mem.color : '#4f463b')}"></span>${esc(mem.name)} ${esc(txt)}</span>`;
+    }).join('');
+
+    return `<article class="card" onclick="showDetail('${esc(mv.id)}')">
+      <div class="poster">
+        ${mv.poster ? `<img src="${esc(mv.poster)}" alt="" onerror="this.remove()">` : '<div class="placeholder">✦</div>'}
+        <span class="tag">${esc(tagText)}</span>
+        ${avg ? `<span class="avgbadge">★ ${esc(avg)}</span>` : ''}
+      </div>
+      <div class="body">
+        <div class="year">${esc(mv.year||'年份未知')} · ${mv.runtime ? esc(mv.runtime)+' min' : '片长未知'}</div>
+        <div class="title">${esc(mv.title)}</div>
+        <div class="meta">${esc(mv.director||'导演未填写')}${mv.genre ? ' · '+esc(mv.genre) : ''}</div>
+        <div class="mini-members">${chips}</div>
+        <div class="cardactions" onclick="event.stopPropagation()">
+          <button onclick="openReviewModal('${esc(mv.id)}')">${myEntry?.review ? '编辑我评' : '写我评'}</button>
+          <button onclick="quickToggleWatched('${esc(mv.id)}')">${myEntry?.status==='已看' ? '改想看' : '我已看'}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('') : `<div class="empty">这里还没有匹配的电影。<br>点击「＋ 添加电影」，把你们想看或看过的电影放进来吧。</div>`;
+}
+
+function renderDetail(){
+  const mv = movieById(detailMovieId);
+  if(!mv){ switchView('collection'); return; }
+  const myEntry = currentMemberId ? entryFor(mv.id, currentMemberId) : null;
+  const rated = entriesOfMovie(mv.id).filter(e=>e.rating !== null && e.rating !== undefined && e.rating !== '');
+  const avg = rated.length ? (rated.reduce((a,e)=>a+Number(e.rating),0)/rated.length).toFixed(1) : null;
+  const addedName = mv.added_by ? memberById(mv.added_by).name : '';
+
+  const noteCards = members.map(mem=>{
+    const e = entryFor(mv.id, mem.id);
+    const isMe = mem.id === currentMemberId;
+    const hasR = e && e.rating !== null && e.rating !== undefined && e.rating !== '';
+    return `<div class="note-card" style="border-left-color:${esc(mem.color)}">
+      <div class="note-head">
+        <div class="note-user">
+          <div class="avatar" style="background:${esc(mem.color)}">${esc(mem.badge || mem.name.slice(0,1))}</div>
+          <div>
+            <div class="note-name">${esc(mem.name)}${isMe ? '<span class="me-tag">我</span>' : ''}</div>
+            <div class="sub">${e?.watch_date ? '观看日期：'+esc(e.watch_date) : (e ? '暂无日期' : '尚未记录')}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          ${hasR ? `<span style="color:var(--gold2);font-size:13px">★ ${esc(e.rating)} / 10</span>` : ''}
+          <span class="note-status ${e?.status==='已看'?'w':''}">${esc(e ? e.status : '未记录')}</span>
+          ${isMe ? `<button class="small" onclick="openReviewModal('${esc(mv.id)}')">${e ? '编辑' : '填写'}</button>` : ''}
+        </div>
+      </div>
+      <div class="detail-review">${e?.review ? esc(e.review) : `<span style="color:var(--muted);font-size:12px">${isMe ? '你还没有写下观后感，点右上角「填写」记录吧。' : '还没有写下观后感。'}</span>`}</div>
+    </div>`;
+  }).join('');
+
+  $('detailContent').innerHTML = `
+    <div class="detail-hero">
+      <img class="detail-poster" src="${esc(mv.poster||'')}" onerror="this.style.display='none'" alt="">
+      <div class="detail-info">
+        <div class="eyebrow">SHARED FILM ARCHIVE</div>
+        <h2>${esc(mv.title)}</h2>
+        <div class="detail-meta">
+          ${esc(mv.year||'年份未知')}　·　${mv.runtime ? esc(mv.runtime)+' 分钟' : '片长未知'}<br>
+          ${esc(mv.director||'导演未填写')}<br>
+          ${esc(mv.genre||'类型未填写')}<br>
+          主演：${esc(mv.cast_names||'未填写')}
+          ${addedName ? `<br>由 ${esc(addedName)} 添加` : ''}
+        </div>
+        ${avg ? `<div class="rating" style="font-size:15px;margin-top:10px">三人均分 ★ ${esc(avg)} / 10</div>` : ''}
+      </div>
+    </div>
+    <div class="detail-actions">
+      <button class="gold" onclick="openReviewModal('${esc(mv.id)}')">${myEntry ? '编辑我的评分与观后感' : '写我的评分与观后感'}</button>
+      <button class="outline" onclick="quickToggleWatched('${esc(mv.id)}')">${myEntry?.status==='已看' ? '改为想看' : '标记我已看'}</button>
+      <button class="outline" onclick="openMovieModal('${esc(mv.id)}')">编辑电影资料</button>
+      <button class="danger" onclick="deleteSharedMovie('${esc(mv.id)}')">删除整部电影</button>
+    </div>
+    ${mv.overview ? `<h3 class="section-title">电影简介</h3><p class="detail-review" style="color:#c9beaf;font-size:12px">${esc(mv.overview)}</p>` : ''}
+    <h3 class="section-title">三人观影笔记</h3>
+    <div class="notes-grid">${noteCards}</div>
+  `;
+}
+
+function getScopedWatchedEntries(){
+  return entries.filter(e => e.status === '已看' && (scope === 'all' || e.member_id === scope));
+}
+
+function renderCalendar(){
+  const first = new Date(calYear, calMonth, 1);
+  const last = new Date(calYear, calMonth + 1, 0);
+  const start = (first.getDay() + 6) % 7;
+  $('monthTitle').textContent = `${calYear}年 ${calMonth+1}月`;
+
+  const wEntries = getScopedWatchedEntries();
+  const today = todayStr();
+
+  let out = ['一','二','三','四','五','六','日'].map(d=>`<div class="dayname">周${d}</div>`).join('');
+  for(let i=0;i<start;i++) out += '<div class="day"></div>';
+  for(let d=1;d<=last.getDate();d++){
+    const date = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const items = wEntries.filter(e=>e.watch_date===date);
+    const dots = items.slice(0,5).map(e=>`<span class="dot" style="background:${esc(memberById(e.member_id).color)}"></span>`).join('');
+    out += `<div class="day ${date===today?'today':''} ${date===selectedDate?'selected':''}" onclick="selectDate('${date}')">${d}${items.length ? `<div class="dots">${dots}</div><div class="daycount">${items.length} 条</div>` : ''}</div>`;
+  }
+  $('calendar').innerHTML = out;
+
+  const chosen = wEntries.filter(e=>e.watch_date===selectedDate);
+  $('calendarList').innerHTML = `<h4>${selectedDate} · ${chosen.length} 条观影记录</h4>` + (chosen.length ? chosen.map(e=>{
+    const mv = movieById(e.movie_id);
+    const mem = memberById(e.member_id);
+    const hasR = e.rating !== null && e.rating !== undefined && e.rating !== '';
+    return `<div class="calitem">
+      <div style="display:flex;align-items:center;gap:7px;min-width:0;cursor:pointer" onclick="showDetail('${esc(e.movie_id)}')">
+        <span class="udot" style="background:${esc(mem.color)};flex-shrink:0"></span>
+        <span style="overflow-wrap:anywhere">${esc(mv?.title || '已删除电影')}</span>
+        <span class="sub">(${esc(mem.name)})</span>
+      </div>
+      <span style="color:var(--gold2);white-space:nowrap">${hasR ? '★ '+esc(e.rating) : ''}</span>
+    </div>`;
+  }).join('') : '<div class="sub">这一天还没有观影记录。</div>');
+}
+
+function renderReport(){
+  const wEntries = getScopedWatchedEntries();
+  const years = [...new Set([...wEntries.map(e=>(e.watch_date||'').slice(0,4)).filter(Boolean), String(new Date().getFullYear())])].sort().reverse();
+  let current = $('reportYear').value || String(new Date().getFullYear());
+  if(!years.includes(current)) current = years[0];
+  $('reportYear').innerHTML = years.map(y=>`<option value="${y}">${y} 年</option>`).join('');
+  $('reportYear').value = current;
+
+  const list = wEntries.filter(e=>(e.watch_date||'').startsWith(current));
+  const rated = list.filter(e=>e.rating !== null && e.rating !== undefined && e.rating !== '');
+  const mins = list.reduce((a,e)=>a + (Number(e.watched_mins) || Number(movieById(e.movie_id)?.runtime) || 0), 0);
+  const avg = rated.length ? (rated.reduce((a,e)=>a+Number(e.rating),0)/rated.length).toFixed(1) : '—';
+  const top = [...rated].sort((a,b)=>Number(b.rating)-Number(a.rating))[0];
+  const topMv = top ? movieById(top.movie_id) : null;
+  const counts = Array.from({length:12},(_,i)=>list.filter(e=>Number((e.watch_date||'').slice(5,7))===i+1).length);
+  const max = Math.max(1, ...counts);
+
+  let boardHtml = '';
+  if(scope === 'all'){
+    boardHtml = `<h3 class="section-title">${current} 三人观影榜单</h3><div class="trio-board">` + members.map(mem=>{
+      const ml = entries.filter(e=>e.member_id===mem.id && e.status==='已看' && (e.watch_date||'').startsWith(current));
+      const mMins = ml.reduce((a,e)=>a+(Number(e.watched_mins)||Number(movieById(e.movie_id)?.runtime)||0),0);
+      const mRated = ml.filter(e=>e.rating!==null && e.rating!==undefined && e.rating!=='');
+      const mAvg = mRated.length ? (mRated.reduce((a,e)=>a+Number(e.rating),0)/mRated.length).toFixed(1) : '—';
+      return `<div class="trio-card" style="border-top:2px solid ${esc(mem.color)}">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">
+          <span class="udot" style="background:${esc(mem.color)}"></span>
+          <strong style="font-size:14px;font-weight:500">${esc(mem.name)}</strong>
+        </div>
+        <div class="sub" style="line-height:1.9">已看：${ml.length} 部<br>时长：${(mMins/60).toFixed(1)} 小时<br>均分：${mAvg}</div>
+      </div>`;
+    }).join('') + `</div>`;
+  }
+
+  $('reportContent').innerHTML = `
+    <div class="report-grid">
+      <div class="report-box"><div class="report-num">${scope==='all' ? new Set(list.map(e=>e.movie_id)).size : list.length}</div><div class="report-label">${scope==='all' ? 'UNIQUE FILMS · 共同片数' : 'WATCHED FILMS · 观影部数'}</div></div>
+      <div class="report-box"><div class="report-num">${(mins/60).toFixed(1)}</div><div class="report-label">HOURS · 观影小时</div></div>
+      <div class="report-box"><div class="report-num">${avg}</div><div class="report-label">AVERAGE · 平均评分</div></div>
+      <div class="report-box"><div class="report-num">${rated.length}</div><div class="report-label">RATED · 已评分记录</div></div>
+    </div>
+    ${boardHtml}
+    <h3 class="section-title">每月观影（按记录条数）</h3>
+    <div class="bars">${counts.map((n,i)=>`<div class="barcol"><div class="barvalue">${n||''}</div><div class="bar" style="height:${Math.max(2,n/max*95)}%"></div><div class="barlabel">${i+1}月</div></div>`).join('')}</div>
+    <h3 class="section-title">年度高光</h3>
+    <div class="report-box">${topMv ? `<div class="sub">最高评分 · ${esc(memberById(top.member_id).name)}</div><div style="font-size:20px;color:var(--gold2);margin:8px 0;cursor:pointer" onclick="showDetail('${esc(topMv.id)}')">${esc(topMv.title)}</div><div class="rating">★ ${esc(top.rating)} / 10</div>` : '<div class="sub">这一年还没有评分记录。</div>'}</div>
+  `;
+}
+
+function renderAll(){
+  renderHeader();
+  renderScopeBar();
+  renderStats();
+  renderGrid();
+  if(currentView === 'detail') renderDetail();
+  if(currentView === 'calendar') renderCalendar();
+  if(currentView === 'report') renderReport();
+}
+
+function switchView(name){
+  currentView = name;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $(name+'View').classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
+  if(name==='calendar') renderCalendar();
+  if(name==='report') renderReport();
+  window.scrollTo(0,0);
+}
+
+window.showDetail = id => {
+  detailMovieId = id;
+  currentView = 'detail';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('detailView').classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  renderDetail();
+  window.scrollTo(0,0);
+};
+
+function openAuthModal(closable=true){
+  $('authClose').style.display = closable ? 'block' : 'none';
+  $('pinBox').style.display = 'none';
+  pendingMemberId = '';
+  $('memberPickList').innerHTML = members.map(mem=>{
+    const cnt = entries.filter(e=>e.member_id===mem.id && e.status==='已看').length;
+    return `<button class="member-pick ${mem.id===currentMemberId?'active':''}" onclick="pickMember('${esc(mem.id)}')">
+      <div class="avatar" style="background:${esc(mem.color)}">${esc(mem.badge || mem.name.slice(0,1))}</div>
+      <div class="pinfo"><strong>${esc(mem.name)}${mem.id===currentMemberId?'（当前）':''}</strong><small>已看 ${cnt} 部${mem.pin ? ' · 已设密码' : ' · 免密进入'}</small></div>
+      <span style="color:var(--gold2);font-size:12px">进入 ›</span>
+    </button>`;
+  }).join('');
+  $('authModal').classList.add('show');
+}
+
+window.pickMember = id => {
+  const mem = memberById(id);
+  if(mem.pin && mem.id !== currentMemberId){
+    pendingMemberId = id;
+    $('pinLabel').textContent = `请输入「${mem.name}」的登录密码`;
+    $('pinInput').value = '';
+    $('pinBox').style.display = 'block';
+    $('pinInput').focus();
+    return;
+  }
+  finishLogin(id);
+};
+
+function finishLogin(id){
+  currentMemberId = id;
+  localStorage.setItem(ME_KEY, id);
+  $('authModal').classList.remove('show');
+  renderAll();
+  toast(`欢迎回来，${memberById(id).name}`);
+}
+
+$('pinSubmit').onclick = () => {
+  const mem = memberById(pendingMemberId);
+  if($('pinInput').value.trim() === String(mem.pin)){
+    finishLogin(mem.id);
+  }else{
+    alert('密码不正确，请重试。');
+  }
+};
+$('pinCancel').onclick = () => { $('pinBox').style.display = 'none'; pendingMemberId = ''; };
+$('authClose').onclick = () => $('authModal').classList.remove('show');
+$('userChip').onclick = () => openAuthModal(Boolean(me()));
+
+window.openMovieModal = id => {
+  if(!requireLogin()) return;
+  const mv = id ? movieById(id) : null;
+  $('movieForm').reset();
+  $('tmdbResults').innerHTML = '';
+  $('tmdbQuery').value = '';
+  $('searchHint').textContent = '搜索结果可自动填入海报、导演、简介、片长（需在「设置 → TMDB」填写 Token）。';
+  $('movieId').value = mv?.id || '';
+  $('fTmdbId').value = mv?.tmdb_id || '';
+  $('movieModalTitle').textContent = mv ? '编辑共享电影资料' : '添加共享电影';
+  $('tmdbSearchWrap').style.display = mv ? 'none' : 'block';
+  $('fTitle').value = mv?.title || '';
+  $('fYear').value = mv?.year || '';
+  $('fRuntime').value = mv?.runtime || '';
+  $('fDirector').value = mv?.director || '';
+  $('fGenre').value = mv?.genre || '';
+  $('fCast').value = mv?.cast_names || '';
+  $('fPoster').value = mv?.poster || '';
+  $('fOverview').value = mv?.overview || '';
+  document.querySelectorAll('.my-entry-field, #myEntrySep').forEach(el=>el.style.display = mv ? 'none' : '');
+  if(!mv){
+    $('myEntrySep').textContent = `同时填写我的观影记录（当前：${me().name}）`;
+    $('fStatus').value = '想看';
+    $('fDate').value = '';
+  }
+  $('movieModal').classList.add('show');
+};
+
+function closeMovieModal(){ $('movieModal').classList.remove('show'); }
+$('addBtn').onclick = () => openMovieModal('');
+$('movieClose').onclick = $('movieCancel').onclick = closeMovieModal;
+$('movieModal').onclick = e => { if(e.target===$('movieModal')) closeMovieModal(); };
+
+$('movieForm').onsubmit = async e => {
+  e.preventDefault();
+  if(!requireLogin()) return;
+  const existingId = $('movieId').value;
+  const isNew = !existingId;
+  const id = existingId || uid('mv');
+  const old = existingId ? movieById(existingId) : null;
+  const tmdbId = $('fTmdbId').value.trim();
+
+  if(isNew && tmdbId){
+    const dup = movies.find(x=>x.tmdb_id && x.tmdb_id === tmdbId);
+    if(dup){
+      closeMovieModal();
+      showDetail(dup.id);
+      toast('片库里已有这部电影，直接写你的观后感吧！', 3200);
+      return;
+    }
+  }
+
+  const mv = {
+    id,
+    tmdb_id: tmdbId,
+    title: $('fTitle').value.trim(),
+    year: $('fYear').value.trim(),
+    runtime: intOrNull($('fRuntime').value),
+    director: $('fDirector').value.trim(),
+    genre: $('fGenre').value.trim(),
+    cast_names: $('fCast').value.trim(),
+    poster: $('fPoster').value.trim(),
+    overview: $('fOverview').value.trim(),
+    added_by: old?.added_by || currentMemberId,
+    created_at: old?.created_at || Date.now()
+  };
+
+  $('movieSaveBtn').disabled = true;
+  try{
+    await upsertMovie(mv);
+    if(isNew){
+      const status = $('fStatus').value;
+      const rating = numOrNull($('fRating').value);
+      const watchDate = $('fDate').value || (status==='已看' ? todayStr() : '');
+      const watchedMins = intOrNull($('fWatched').value) ?? (status==='已看' ? mv.runtime : null);
+      const review = $('fReview').value.trim();
+      await upsertEntry({
+        id: `${mv.id}__${currentMemberId}`,
+        movie_id: mv.id,
+        member_id: currentMemberId,
+        status, rating, watch_date: watchDate, watched_mins: watchedMins, review,
+        updated_at: Date.now()
+      });
+    }
+    closeMovieModal();
+    renderAll();
+    toast(isNew ? '电影已添加到共享片库' : '电影资料已更新');
+  }catch(err){
+    alert('保存失败：' + err.message);
+  }finally{
+    $('movieSaveBtn').disabled = false;
+  }
+};
+
+window.deleteSharedMovie = async id => {
+  if(!requireLogin()) return;
+  const mv = movieById(id);
+  if(!mv) return;
+  if(!confirm(`确定删除《${mv.title}》吗？这会同时删除三个人在这部电影下的全部观后感记录。`)) return;
+  try{
+    await removeMovie(id);
+    toast('已删除');
+    switchView('collection');
+    renderAll();
+  }catch(err){
+    alert('删除失败：' + err.message);
+  }
+};
+
+window.openReviewModal = movieId => {
+  if(!requireLogin()) return;
+  const mv = movieById(movieId);
+  if(!mv) return;
+  const e = entryFor(movieId, currentMemberId);
+  $('rMovieId').value = movieId;
+  $('reviewModalTitle').textContent = `${me().name} · 《${mv.title}》`;
+  $('rStatus').value = e?.status || '已看';
+  $('rRating').value = (e && e.rating !== null && e.rating !== undefined) ? e.rating : '';
+  $('rDate').value = e?.watch_date || todayStr();
+  $('rWatched').value = (e && e.watched_mins !== null && e.watched_mins !== undefined) ? e.watched_mins : '';
+  $('rReview').value = e?.review || '';
+  $('rDeleteBtn').style.display = e ? 'inline-block' : 'none';
+  $('reviewModal').classList.add('show');
+};
+
+function closeReviewModal(){ $('reviewModal').classList.remove('show'); }
+$('reviewClose').onclick = $('reviewCancel').onclick = closeReviewModal;
+$('reviewModal').onclick = e => { if(e.target===$('reviewModal')) closeReviewModal(); };
+
+$('reviewForm').onsubmit = async e => {
+  e.preventDefault();
+  if(!requireLogin()) return;
+  const movieId = $('rMovieId').value;
+  const mv = movieById(movieId);
+  const status = $('rStatus').value;
+  const entry = {
+    id: `${movieId}__${currentMemberId}`,
+    movie_id: movieId,
+    member_id: currentMemberId,
+    status,
+    rating: numOrNull($('rRating').value),
+    watch_date: $('rDate').value || (status==='已看' ? todayStr() : ''),
+    watched_mins: intOrNull($('rWatched').value) ?? (status==='已看' ? mv?.runtime ?? null : null),
+    review: $('rReview').value.trim(),
+    updated_at: Date.now()
+  };
+  try{
+    await upsertEntry(entry);
+    closeReviewModal();
+    renderAll();
+    toast('你的观影笔记已同步');
+  }catch(err){
+    alert('保存失败：' + err.message);
+  }
+};
+
+$('rDeleteBtn').onclick = async () => {
+  const movieId = $('rMovieId').value;
+  if(!confirm('只删除你自己在这部电影下的记录（不影响朋友的）？')) return;
+  try{
+    await removeEntry(`${movieId}__${currentMemberId}`);
+    closeReviewModal();
+    renderAll();
+    toast('已删除你的记录');
+  }catch(err){
+    alert('删除失败：' + err.message);
+  }
+};
+
+window.quickToggleWatched = async movieId => {
+  if(!requireLogin()) return;
+  const mv = movieById(movieId);
+  const old = entryFor(movieId, currentMemberId);
+  const nextStatus = old?.status === '已看' ? '想看' : '已看';
+  const entry = {
+    id: `${movieId}__${currentMemberId}`,
+    movie_id: movieId,
+    member_id: currentMemberId,
+    status: nextStatus,
+    rating: old ? old.rating : null,
+    watch_date: nextStatus === '已看' ? (old?.watch_date || todayStr()) : '',
+    watched_mins: nextStatus === '已看' ? (old?.watched_mins ?? mv?.runtime ?? null) : null,
+    review: old?.review || '',
+    updated_at: Date.now()
+  };
+  try{
+    await upsertEntry(entry);
+    renderAll();
+    toast(nextStatus === '已看' ? '已标记为我看过' : '已改为我想看');
+  }catch(err){
+    alert('更新失败：' + err.message);
+  }
+};
+
+function renderColorPicks(){
+  $('colorPicks').innerHTML = COLORS.map(c=>`<button type="button" class="cpick ${chosenColor===c?'active':''}" style="background:${c}" onclick="pickColor('${c}')"></button>`).join('');
+}
+window.pickColor = c => { chosenColor = c; renderColorPicks(); };
+
+function openSettings(tab='profile'){
+  const u = me();
+  $('pName').value = u?.name || '';
+  $('pBadge').value = u?.badge || '';
+  $('pPin').value = u?.pin || '';
+  chosenColor = u?.color || COLORS[0];
+  renderColorPicks();
+  $('tmdbToken').value = localStorage.getItem(TOKEN_KEY) || '';
+  const cfg = getCfg();
+  let override = null;
+  try{ override = JSON.parse(localStorage.getItem(LOCAL_CFG_KEY) || 'null'); }catch(e){}
+  $('cfgUrl').value = override?.url || SUPABASE_URL;
+  $('cfgKey').value = override?.key || SUPABASE_KEY;
+  $('cloudStatus').textContent = cfg.valid ? (cfg.isOverride ? '状态：使用本机临时云端配置' : '状态：已使用网页内置云端配置') : '状态：未连接云端（演示模式）';
+  switchSettingsTab(tab);
+  $('settingsModal').classList.add('show');
+}
+function switchSettingsTab(tab){
+  document.querySelectorAll('.stab').forEach(b=>b.classList.toggle('active', b.dataset.stab===tab));
+  document.querySelectorAll('.spanel').forEach(p=>p.classList.toggle('active', p.id==='stab-'+tab));
+}
+document.querySelectorAll('.stab').forEach(b=>b.onclick=()=>switchSettingsTab(b.dataset.stab));
+$('settingsBtn').onclick = () => openSettings('profile');
+$('bannerConfigBtn').onclick = () => openSettings('cloud');
+$('settingsClose').onclick = () => $('settingsModal').classList.remove('show');
+$('settingsModal').onclick = e => { if(e.target===$('settingsModal')) $('settingsModal').classList.remove('show'); };
+$('switchUserBtn').onclick = () => { $('settingsModal').classList.remove('show'); openAuthModal(true); };
+
+$('saveProfileBtn').onclick = async () => {
+  if(!requireLogin()) return;
+  const name = $('pName').value.trim();
+  if(!name){ alert('昵称不能为空'); return; }
+  const updated = {
+    id: currentMemberId,
+    name,
+    badge: ($('pBadge').value.trim() || name.slice(0,1)),
+    color: chosenColor,
+    pin: $('pPin').value.trim(),
+    updated_at: Date.now()
+  };
+  try{
+    await upsertMember(updated);
+    $('settingsModal').classList.remove('show');
+    renderAll();
+    toast('资料已保存并同步');
+  }catch(err){
+    alert('保存失败：' + err.message);
+  }
+};
+
+$('saveTokenBtn').onclick = () => {
+  localStorage.setItem(TOKEN_KEY, $('tmdbToken').value.trim());
+  toast('TMDB 设置已保存');
+};
+
+$('saveCloudBtn').onclick = async () => {
+  const url = $('cfgUrl').value.trim();
+  const key = $('cfgKey').value.trim();
+  if(!url || !key){ alert('请同时填写 Project URL 和 Publishable Key'); return; }
+  localStorage.setItem(LOCAL_CFG_KEY, JSON.stringify({url, key}));
+  $('settingsModal').classList.remove('show');
+  await syncAll(false);
+};
+$('clearCloudBtn').onclick = async () => {
+  localStorage.removeItem(LOCAL_CFG_KEY);
+  await syncAll(false);
+  openSettings('cloud');
+};
+
+$('exportBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify({
+    app: 'My Little Cinema Trio',
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    members, movies, entries
+  }, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'my-little-cinema-trio-' + todayStr() + '.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('备份文件已导出');
+};
+
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if(!f) return;
+  if(!requireLogin()) return;
+  try{
+    const d = JSON.parse(await f.text());
+    if(Array.isArray(d) || (Array.isArray(d.movies) && !Array.isArray(d.entries))){
+      const arr = Array.isArray(d) ? d : d.movies;
+      if(!confirm(`检测到单人版备份（${arr.length} 部电影）。将合并导入共享片库，观影记录归属「${me().name}」，继续吗？`)) return;
+      for(const old of arr){
+        const mvId = old.id || uid('mv');
+        await upsertMovie({
+          id: mvId,
+          tmdb_id: String(old.tmdbId || ''),
+          title: old.title || '未命名电影',
+          year: String(old.year || ''),
+          runtime: intOrNull(old.runtime),
+          director: old.director || '',
+          genre: old.genre || '',
+          cast_names: old.cast || '',
+          poster: old.poster || '',
+          overview: old.overview || '',
+          added_by: currentMemberId,
+          created_at: Number(old.created) || Date.now()
+        });
+        await upsertEntry({
+          id: `${mvId}__${currentMemberId}`,
+          movie_id: mvId,
+          member_id: currentMemberId,
+          status: old.status || '想看',
+          rating: numOrNull(old.rating),
+          watch_date: old.date || '',
+          watched_mins: intOrNull(old.watched),
+          review: old.review || '',
+          updated_at: Date.now()
+        });
+      }
+      renderAll();
+      toast('单人备份已导入完成');
+      return;
+    }
+    if(Array.isArray(d.movies) && Array.isArray(d.entries)){
+      if(!confirm(`检测到三人版备份（${d.movies.length} 部电影、${d.entries.length} 条记录）。将以合并方式导入，继续吗？`)) return;
+      if(Array.isArray(d.members)){ for(const mem of d.members) await upsertMember(mem); }
+      for(const mv of d.movies) await upsertMovie(mv);
+      for(const en of d.entries) await upsertEntry(en);
+      renderAll();
+      toast('三人备份已合并导入');
+      return;
+    }
+    throw new Error('格式不支持');
+  }catch(err){
+    alert('导入失败：' + err.message);
+  }
+};
+
+async function tmdb(path){
+  const token = localStorage.getItem(TOKEN_KEY);
+  if(!token){
+    alert('请先点击右上角「设置 → TMDB 搜索」，填写你的 API Read Access Token。');
+    return null;
+  }
+  const res = await fetch('https://api.themoviedb.org/3' + path, {
+    headers: {Authorization: 'Bearer ' + token, accept: 'application/json'}
+  });
+  if(!res.ok) throw new Error('TMDB 请求失败（' + res.status + '），请检查 Token 或网络。');
+  return await res.json();
+}
+
+$('tmdbSearchBtn').onclick = async () => {
+  const q = $('tmdbQuery').value.trim();
+  if(!q) return;
+  $('searchHint').textContent = '正在搜索…';
+  $('tmdbResults').innerHTML = '';
+  try{
+    const data = await tmdb('/search/movie?query=' + encodeURIComponent(q) + '&include_adult=false&language=zh-CN&page=1');
+    if(!data) return;
+    const results = data.results || [];
+    $('searchHint').textContent = results.length ? `找到 ${results.length} 个结果，请确认年份和原名后选择。` : '没有找到结果，试试英文片名或原名。';
+    $('tmdbResults').innerHTML = results.map(r=>`<div class="result">
+      <img src="${r.poster_path ? 'https://image.tmdb.org/t/p/w185'+r.poster_path : ''}" onerror="this.style.visibility='hidden'" alt="">
+      <div class="rinfo"><strong>${esc(r.title || r.original_title)}</strong><small>${esc((r.release_date||'年份未知').slice(0,4))} · 原名：${esc(r.original_title||'')}<br>${esc(r.overview||'暂无简介').slice(0,90)}</small></div>
+      <button type="button" onclick="chooseTmdb(${Number(r.id)})">选这部</button>
+    </div>`).join('');
+  }catch(e){
+    $('searchHint').textContent = e.message;
+  }
+};
+
+window.chooseTmdb = async id => {
+  const dup = movies.find(x=>x.tmdb_id && String(x.tmdb_id) === String(id));
+  if(dup){
+    closeMovieModal();
+    showDetail(dup.id);
+    toast('这部电影已经在片库里啦，直接写观后感吧！', 3000);
+    return;
+  }
+  try{
+    $('searchHint').textContent = '正在获取完整资料…';
+    const d = await tmdb('/movie/' + id + '?language=zh-CN&append_to_response=credits');
+    if(!d) return;
+    const director = (d.credits?.crew || []).filter(x=>x.job==='Director').map(x=>x.name).join(' / ');
+    const cast = (d.credits?.cast || []).slice(0,8).map(x=>x.name).join(' / ');
+    $('fTmdbId').value = d.id;
+    $('fTitle').value = d.title || d.original_title || '';
+    $('fYear').value = (d.release_date || '').slice(0,4);
+    $('fRuntime').value = d.runtime || '';
+    $('fDirector').value = director;
+    $('fGenre').value = (d.genres || []).map(x=>x.name).join(' / ');
+    $('fCast').value = cast;
+    $('fPoster').value = d.poster_path ? 'https://image.tmdb.org/t/p/w500' + d.poster_path : '';
+    $('fOverview').value = d.overview || '';
+    $('searchHint').textContent = '资料已填入！继续补充你的评分和观后感吧。';
+    $('tmdbResults').innerHTML = '';
+    toast('已获取电影资料');
+  }catch(e){
+    $('searchHint').textContent = e.message;
+  }
+};
+
+$('search').oninput = renderGrid;
+$('sort').onchange = renderGrid;
+$('filters').onclick = e => {
+  const b = e.target.closest('button[data-filter]');
+  if(!b) return;
+  filter = b.dataset.filter;
+  document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('active', x===b));
+  renderGrid();
+};
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+$('backBtn').onclick = () => switchView('collection');
+$('reportYear').onchange = renderReport;
+$('syncBtn').onclick = () => syncAll(false);
+window.selectDate = date => {
+  selectedDate = date;
+  const d = new Date(date + 'T12:00:00');
+  calYear = d.getFullYear();
+  calMonth = d.getMonth();
+  renderCalendar();
+};
+$('prevMonth').onclick = () => { calMonth--; if(calMonth<0){ calMonth=11; calYear--; } selectedDate=`${calYear}-${String(calMonth+1).padStart(2,'0')}-01`; renderCalendar(); };
+$('nextMonth').onclick = () => { calMonth++; if(calMonth>11){ calMonth=0; calYear++; } selectedDate=`${calYear}-${String(calMonth+1).padStart(2,'0')}-01`; renderCalendar(); };
+
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden && isCloud) syncAll(true);
+});
+
+(async function init(){
+  await syncAll(true);
+  if(!me()) openAuthModal(false);
+})();
+</script>
+</body>
+</html>
