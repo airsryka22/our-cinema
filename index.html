@@ -25,6 +25,8 @@ header{min-height:62px;display:flex;align-items:center;justify-content:space-bet
 .small,.outline{border:1px solid #756044;background:transparent;color:var(--gold2);padding:7px 10px;font-size:11px;white-space:nowrap}
 .small:disabled,.outline:disabled{opacity:.35;cursor:not-allowed}
 .userchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);background:#2b251d;color:var(--gold2);padding:6px 10px;font-size:11px;white-space:nowrap}
+.notif-btn{position:relative;border:1px solid #756044;background:transparent;color:var(--gold2);padding:6px 8px;font-size:12px;line-height:1.1;white-space:nowrap}
+.notif-badge{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#c45c4b;color:#fff;font:700 9.5px/16px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 1.5px var(--bg)}
 .udot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
 .udot.hollow{background:transparent!important;border:1.5px solid var(--gold);box-sizing:border-box}
 .banner{margin-top:12px;background:#2e261c;border:1px solid #7d6340;color:var(--gold2);padding:9px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.6}
@@ -119,7 +121,21 @@ h1 em{color:var(--gold2);font-weight:400}
 .plan-actions{display:flex;gap:4px;flex-shrink:0}
 .plan-actions button{background:none;border:1px solid #4d4234;color:#b8a78c;padding:4px 7px;font-size:10px}
 
-/* 详情页顶部导航（返回 + 上一部 / 下一部） */
+/* 消息提醒弹窗 */
+.notif-list{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto}
+.notif-item{display:flex;align-items:flex-start;gap:10px;background:var(--panel);border:1px solid var(--line);padding:11px 12px;cursor:pointer;text-align:left;width:100%;color:var(--text);transition:border-color .12s,background .12s}
+.notif-item:hover{border-color:#98784d;background:#2a251f}
+.notif-item.unread{border-left:3px solid var(--gold);background:#2b241c}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px}
+.notif-dot.read{background:transparent;border:1px solid #574b3d}
+.notif-main{flex:1;min-width:0}
+.notif-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;line-height:1.5;flex-wrap:wrap}
+.notif-time{font-size:10px;color:var(--muted);white-space:nowrap}
+.notif-movie{font-size:11px;color:var(--gold2);margin:2px 0 4px;overflow-wrap:anywhere}
+.notif-txt{font-size:12px;color:#dfd5c6;line-height:1.55;overflow-wrap:anywhere}
+.notif-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);line-height:1.8}
+
+/* 详情页顶部导航 */
 .detail-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0 4px}
 .detail-pn{display:flex;align-items:center;gap:6px}
 .detail-pn .small{padding:6px 10px;font-size:11px}
@@ -131,8 +147,11 @@ h1 em{color:var(--gold2);font-weight:400}
 
 /* 防剧透遮罩 */
 .spoiler-wrap{position:relative;margin-top:2px;border:1px dashed #69573f;background:#1c1814;padding:10px 11px;cursor:pointer;overflow:hidden}
+.spoiler-wrap.compact{padding:5px 9px}
 .spoiler-blur{filter:blur(6px);user-select:none;pointer-events:none;opacity:.55;max-height:76px;overflow:hidden}
-.spoiler-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(24,20,16,.38);color:var(--gold2);font-size:11px;letter-spacing:.5px;padding:6px;text-align:center}
+.spoiler-wrap.compact .spoiler-blur{max-height:19px;white-space:nowrap}
+.spoiler-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(24,20,16,.38);color:var(--gold2);font-size:11px;letter-spacing:.5px;padding:4px 8px;text-align:center}
+.spoiler-wrap.compact .spoiler-overlay{font-size:10px;justify-content:flex-start}
 .spoiler-tag{display:inline-block;border:1px solid #6e5b42;color:var(--muted);background:none;font-size:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 
 /* 互动：连点表情回应 + 回应管理面板 + 嵌套回复楼中楼 */
@@ -163,9 +182,11 @@ h1 em{color:var(--gold2);font-weight:400}
 .cmt-box{margin-top:8px;background:#1c1915;border:1px solid #383027;padding:8px 10px}
 .cmt-thread{border-top:1px solid #2e2720;padding:6px 0}
 .cmt-thread:first-child{border-top:0;padding-top:2px}
-.cmt-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:3px 0;font-size:11.5px;line-height:1.58}
+@keyframes cmtFlash{0%{background:rgba(201,166,107,.38)}100%{background:transparent}}
+.cmt-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:3px 4px;margin:0 -4px;font-size:11.5px;line-height:1.58;border-radius:2px}
 .cmt-item.pending{opacity:.65}
-.cmt-item.targeted{background:rgba(201,166,107,.08);margin:0 -4px;padding:3px 4px;border-radius:2px}
+.cmt-item.targeted{background:rgba(201,166,107,.09)}
+.cmt-item.flash{animation:cmtFlash 2.4s ease-out}
 .cmt-pending-tag{font-size:9px;color:var(--muted);margin-left:5px}
 .cmt-item-txt{flex:1;min-width:0;overflow-wrap:anywhere;color:#dcd2c3}
 .cmt-reply-to{color:var(--muted);font-size:10.5px;margin:0 3px}
@@ -182,6 +203,20 @@ h1 em{color:var(--gold2);font-weight:400}
 .cmt-form input{flex:1;min-width:0;background:#15120f;border:1px solid #443a2e;color:var(--text);padding:7px 9px;font-size:12px;outline:none;border-radius:0}
 .cmt-form input:focus{border-color:var(--gold)}
 .cmt-form button{background:var(--gold);color:#211b14;border:0;padding:7px 11px;font-size:11px;white-space:nowrap}
+
+/* 观后感筛选行 + 独立「看评模式」 */
+.rev-ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.rev-member-wrap{display:inline-flex;align-items:center;gap:6px}
+.rev-member-select{width:auto;min-width:118px;max-width:160px;padding:7px 10px;font-size:11px}
+.mode-pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 12px;font-size:11px;transition:border-color .12s,background .12s,color .12s}
+.mode-pill.active{border-color:var(--gold);color:var(--gold2);background:#33291d}
+.rev-card.compact{padding:10px 11px;gap:10px}
+.rev-card.compact .rev-poster{width:38px;height:56px}
+.rev-card.compact .rev-user-row{margin:4px 0 5px;gap:6px}
+.rev-card.compact .rev-movie{font-size:14px}
+.rev-text.compact-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.5;color:#bfb5a6;cursor:pointer;padding:2px 0}
+.rev-text.compact-line:hover{color:var(--text)}
+.rev-collapse-hint{display:inline-block;border:1px solid #594b39;color:var(--muted);background:none;font-size:9px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 
 /* 设置里的点赞上限 */
 .pref-box{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
@@ -210,7 +245,7 @@ h1 em{color:var(--gold2);font-weight:400}
 .modal.show{display:flex}
 .modal.center{align-items:center}
 .dialog{width:min(650px,100%);max-height:94vh;overflow:auto;background:#211e1a;border:1px solid #776044;padding:16px}
-.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:8px}
 .dialog h3{font-size:19px;font-weight:500;margin:0}
 .x{background:none;border:0;color:var(--gold2);font-size:24px;line-height:1;padding:0 4px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -273,7 +308,7 @@ textarea.field{min-height:90px;resize:vertical}
 .rev-user-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0 8px}
 .rev-text{white-space:pre-wrap;line-height:1.8;font-size:13px;color:#e0d6c7;overflow-wrap:anywhere}
 
-/* 观影日历（月度 + 年度 + 计划虚线方案A） */
+/* 观影日历 */
 .mode-switch{display:inline-flex;border:1px solid var(--line);background:var(--panel)}
 .mode-switch button{background:none;border:0;color:var(--muted);padding:7px 12px;font-size:11px;white-space:nowrap}
 .mode-switch button.active{background:#342a1e;color:var(--gold2)}
@@ -400,6 +435,7 @@ textarea.field{min-height:90px;resize:vertical}
     <div class="brand">MY LITTLE <span>CINEMA</span></div>
     <div class="actions">
       <button class="userchip" id="userChip" title="切换登录身份"><span class="udot" id="userDot"></span><span id="userName">登录</span></button>
+      <button class="notif-btn" id="notifBtn" title="回复提醒" aria-label="回复提醒">🔔<span class="notif-badge" id="notifBadge" style="display:none">0</span></button>
       <button class="small" id="syncBtn" title="刷新同步">↻</button>
       <button class="small" id="settingsBtn">设置</button>
     </div>
@@ -445,8 +481,8 @@ textarea.field{min-height:90px;resize:vertical}
       </div>
     </div>
     <div class="toolbar" id="collectionToolbar">
-      <input class="field" id="search" placeholder="搜索片名、导演、类型、观后感……">
-      <select class="field" id="sort" style="max-width:155px">
+      <input class="field" id="search" type="search" placeholder="搜索片名、导演、类型、观后感……" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <select class="field" id="sort" style="max-width:155px" autocomplete="off">
         <option value="new">最近添加</option>
         <option value="active">最近有更新</option>
         <option value="watchOld">从旧到新</option>
@@ -504,7 +540,7 @@ textarea.field{min-height:90px;resize:vertical}
 
     <div id="calYearWrap" style="display:none">
       <div class="calendar-top">
-        <select class="field" id="calYearSelect" style="width:auto;max-width:115px"></select>
+        <select class="field" id="calYearSelect" style="width:auto;max-width:115px" autocomplete="off"></select>
         <button class="outline" id="calYearOrderBtn">顺序：从旧到新</button>
       </div>
       <div id="calYearTimeline"></div>
@@ -517,21 +553,23 @@ textarea.field{min-height:90px;resize:vertical}
       <div>
         <div class="eyebrow">NOTES &amp; REVIEWS</div>
         <h2>观后感</h2>
-        <div class="sub">连点表情可赞到上限，点「管理」可 −1 或清零；评论支持盖楼回复。</div>
+        <div class="sub">连点表情可赞到上限，点「管理」可 −1 或清零；开启「看评模式」可把正文缩成一行方便看短回复。</div>
       </div>
     </div>
     <div class="toolbar">
-      <input class="field" id="revSearch" placeholder="搜索片名或观后感关键词……">
-      <select class="field" id="revSort" style="max-width:145px">
+      <input class="field" id="revSearch" type="search" placeholder="搜索片名或观后感关键词……" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <select class="field" id="revSort" style="max-width:145px" autocomplete="off">
         <option value="updated">最新更新</option>
         <option value="date">观看日期</option>
         <option value="rating">评分从高到低</option>
       </select>
     </div>
-    <div class="pills" id="revFilters">
-      <button class="pill active" data-rfilter="all">全部记录</button>
-      <button class="pill" data-rfilter="text">仅看文字点评</button>
-      <button class="pill" data-rfilter="rated">仅看有评分</button>
+    <div class="rev-ctrl-row">
+      <div class="rev-member-wrap">
+        <span class="sub">仅看：</span>
+        <select class="field rev-member-select" id="revMemberFilter" autocomplete="off"></select>
+      </div>
+      <button type="button" class="mode-pill" id="revCompactBtn" title="开启后观后感正文缩为一行，方便快速看短回复">☰ 看评模式</button>
     </div>
     <div class="rev-list" id="revList"></div>
   </section>
@@ -544,7 +582,7 @@ textarea.field{min-height:90px;resize:vertical}
         <h2>年度观影报告</h2>
         <div class="sub">回顾这一年，我们把多少时间交给了电影。</div>
       </div>
-      <select class="field" id="reportYear" style="width:auto;max-width:110px"></select>
+      <select class="field" id="reportYear" style="width:auto;max-width:110px" autocomplete="off"></select>
     </div>
     <div id="reportContent"></div>
   </section>
@@ -568,6 +606,21 @@ textarea.field{min-height:90px;resize:vertical}
   </div>
 </div>
 
+<!-- 消息提醒弹窗 -->
+<div class="modal" id="notifModal">
+  <div class="dialog" style="width:min(520px,100%)">
+    <div class="dialogtop">
+      <h3>回复提醒</h3>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button type="button" class="small" id="notifReadAllBtn">全部标为已读</button>
+        <button class="x" id="notifClose">×</button>
+      </div>
+    </div>
+    <p class="sub" style="line-height:1.65;margin:0 0 11px">显示评论了你的观后感、回复了你的评论、或在你的观后感下回复了别人的动态。点任意一条即可直达对应位置。</p>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+</div>
+
 <!-- 登录 / 切换身份 -->
 <div class="modal" id="authModal">
   <div class="dialog" style="width:min(440px,100%)">
@@ -580,7 +633,7 @@ textarea.field{min-height:90px;resize:vertical}
     <div id="pinBox" style="display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
       <div class="row">
         <label id="pinLabel">请输入密码</label>
-        <input class="field" id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="输入密码">
+        <input class="field" id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="输入密码" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false">
       </div>
       <div class="formbuttons">
         <button class="small" type="button" id="pinCancel">返回</button>
@@ -599,31 +652,31 @@ textarea.field{min-height:90px;resize:vertical}
     </div>
     <div id="tmdbSearchWrap">
       <div class="searchbar">
-        <input class="field" id="tmdbQuery" placeholder="用 TMDB 搜索电影名称…">
+        <input class="field" id="tmdbQuery" type="search" placeholder="用 TMDB 搜索电影名称…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <button class="gold" id="tmdbSearchBtn" type="button">搜索</button>
       </div>
       <div class="sub" id="searchHint">搜索结果可自动填入海报、导演、简介、片长（需在「设置 → TMDB」填写 Token）。</div>
       <div class="results" id="tmdbResults"></div>
     </div>
-    <form id="movieForm">
+    <form id="movieForm" autocomplete="off">
       <input type="hidden" id="movieId">
       <input type="hidden" id="fTmdbId">
       <div class="formgrid">
-        <div class="row full"><label>电影名称 *</label><input class="field" id="fTitle" required placeholder="例如：The Batman"></div>
-        <div class="row"><label>上映年份</label><input class="field" id="fYear" type="number" min="1888" max="2100" placeholder="2022"></div>
-        <div class="row"><label>片长（分钟）</label><input class="field" id="fRuntime" type="number" min="1" placeholder="176"></div>
-        <div class="row"><label>导演</label><input class="field" id="fDirector" placeholder="导演"></div>
-        <div class="row"><label>类型</label><input class="field" id="fGenre" placeholder="犯罪 / 悬疑"></div>
-        <div class="row full"><label>主演</label><input class="field" id="fCast" placeholder="主演"></div>
-        <div class="row full"><label>海报图片网址（可选）</label><input class="field" id="fPoster" type="url" placeholder="https://..."></div>
-        <div class="row full"><label>电影简介</label><textarea class="field" id="fOverview" placeholder="电影简介"></textarea></div>
+        <div class="row full"><label>电影名称 *</label><input class="field" id="fTitle" required placeholder="例如：The Batman" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="row"><label>上映年份</label><input class="field" id="fYear" type="number" min="1888" max="2100" placeholder="2022" autocomplete="off"></div>
+        <div class="row"><label>片长（分钟）</label><input class="field" id="fRuntime" type="number" min="1" placeholder="176" autocomplete="off"></div>
+        <div class="row"><label>导演</label><input class="field" id="fDirector" placeholder="导演" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="row"><label>类型</label><input class="field" id="fGenre" placeholder="犯罪 / 悬疑" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="row full"><label>主演</label><input class="field" id="fCast" placeholder="主演" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="row full"><label>海报图片网址（可选）</label><input class="field" id="fPoster" type="url" placeholder="https://..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="row full"><label>电影简介</label><textarea class="field" id="fOverview" placeholder="电影简介" autocomplete="off" spellcheck="false"></textarea></div>
 
         <div class="sep" id="myEntrySep">同时填写我的观影记录</div>
-        <div class="row my-entry-field"><label>我的状态</label><select class="field" id="fStatus"><option>想看</option><option>已看</option></select></div>
-        <div class="row my-entry-field"><label>我的评分（0–10）</label><input class="field" id="fRating" type="number" min="0" max="10" step="0.5" placeholder="9"></div>
-        <div class="row my-entry-field"><label>观看日期</label><input class="field" id="fDate" type="date"></div>
-        <div class="row my-entry-field"><label>实际观看时长（分钟）</label><input class="field" id="fWatched" type="number" min="0" placeholder="176"></div>
-        <div class="row full my-entry-field"><label>我的观后感</label><textarea class="field" id="fReview" placeholder="写下你对这部电影的感受……"></textarea></div>
+        <div class="row my-entry-field"><label>我的状态</label><select class="field" id="fStatus" autocomplete="off"><option>想看</option><option>已看</option></select></div>
+        <div class="row my-entry-field"><label>我的评分（0–10）</label><input class="field" id="fRating" type="number" min="0" max="10" step="0.5" placeholder="9" autocomplete="off"></div>
+        <div class="row my-entry-field"><label>观看日期</label><input class="field" id="fDate" type="date" autocomplete="off"></div>
+        <div class="row my-entry-field"><label>实际观看时长（分钟）</label><input class="field" id="fWatched" type="number" min="0" placeholder="176" autocomplete="off"></div>
+        <div class="row full my-entry-field"><label>我的观后感</label><textarea class="field" id="fReview" placeholder="写下你对这部电影的感受……" autocomplete="off" spellcheck="false"></textarea></div>
       </div>
       <div class="formbuttons">
         <button type="button" class="small" id="movieCancel">取消</button>
@@ -640,18 +693,18 @@ textarea.field{min-height:90px;resize:vertical}
       <h3 id="reviewModalTitle">写我的观后感</h3>
       <button class="x" id="reviewClose">×</button>
     </div>
-    <form id="reviewForm">
+    <form id="reviewForm" autocomplete="off">
       <input type="hidden" id="rMovieId">
       <div class="formgrid">
-        <div class="row"><label>观看状态</label><select class="field" id="rStatus"><option>想看</option><option>已看</option></select></div>
-        <div class="row"><label>个人评分（0–10）</label><input class="field" id="rRating" type="number" min="0" max="10" step="0.5" placeholder="8.5"></div>
-        <div class="row"><label>观看日期</label><input class="field" id="rDate" type="date"></div>
-        <div class="row"><label>实际观看时长（分钟）</label><input class="field" id="rWatched" type="number" min="0" placeholder="可留空，默认用片长"></div>
+        <div class="row"><label>观看状态</label><select class="field" id="rStatus" autocomplete="off"><option>想看</option><option>已看</option></select></div>
+        <div class="row"><label>个人评分（0–10）</label><input class="field" id="rRating" type="number" min="0" max="10" step="0.5" placeholder="8.5" autocomplete="off"></div>
+        <div class="row"><label>观看日期</label><input class="field" id="rDate" type="date" autocomplete="off"></div>
+        <div class="row"><label>实际观看时长（分钟）</label><input class="field" id="rWatched" type="number" min="0" placeholder="可留空，默认用片长" autocomplete="off"></div>
         <div class="row full" id="rDateRefsWrap" style="display:none">
           <label>其他人填写的观看日期（点击直接填入）</label>
           <div class="date-refs" id="rDateRefs"></div>
         </div>
-        <div class="row full"><label>我的观后感</label><textarea class="field" id="rReview" style="min-height:140px" placeholder="写下你的想法、喜欢的片段、或者想对朋友说的话……"></textarea></div>
+        <div class="row full"><label>我的观后感</label><textarea class="field" id="rReview" style="min-height:140px" placeholder="写下你的想法、喜欢的片段、或者想对朋友说的话……" autocomplete="off" spellcheck="false"></textarea></div>
       </div>
       <div class="formbuttons">
         <button type="button" class="danger" id="rDeleteBtn" style="margin-right:auto;display:none">删除我的记录</button>
@@ -669,18 +722,18 @@ textarea.field{min-height:90px;resize:vertical}
       <h3 id="planModalTitle">新增观影计划</h3>
       <button class="x" id="planClose">×</button>
     </div>
-    <form id="planForm">
+    <form id="planForm" autocomplete="off">
       <input type="hidden" id="planId">
       <input type="hidden" id="plTmdbId">
       <div class="formgrid">
-        <div class="row full"><label>提议电影 *（保存后会自动加入提议人的「想看」）</label><input class="field" id="plTitle" required placeholder="例如：公主新娘"></div>
-        <div class="row"><label>提议人</label><select class="field" id="plWho"></select></div>
-        <div class="row"><label>状态</label><select class="field" id="plDone"><option value="0">未看（□）</option><option value="1">已看（☑）</option></select></div>
-        <div class="row full"><label>日期与时间 *</label><input class="field" id="plDateTime" type="datetime-local" required></div>
-        <div class="row full"><label>备注（可选）</label><input class="field" id="plNote" placeholder="例如：周五晚上一起连麦看"></div>
+        <div class="row full"><label>提议电影 *（保存后会自动加入提议人的「想看」）</label><input class="field" id="plTitle" required placeholder="例如：公主新娘" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="row"><label>提议人</label><select class="field" id="plWho" autocomplete="off"></select></div>
+        <div class="row"><label>状态</label><select class="field" id="plDone" autocomplete="off"><option value="0">未看（□）</option><option value="1">已看（☑）</option></select></div>
+        <div class="row full"><label>日期与时间 *</label><input class="field" id="plDateTime" type="datetime-local" required autocomplete="off"></div>
+        <div class="row full"><label>备注（可选）</label><input class="field" id="plNote" placeholder="例如：周五晚上一起连麦看" autocomplete="off" autocorrect="off" spellcheck="false"></div>
         <div class="row full">
           <label>是否填写电影详细信息？（改为已看后自动跟随）</label>
-          <select class="field" id="plHasDetail">
+          <select class="field" id="plHasDetail" autocomplete="off">
             <option value="0">否（仅记计划）</option>
             <option value="1">是（填写或用 TMDB 拉取海报、导演等）</option>
           </select>
@@ -690,20 +743,20 @@ textarea.field{min-height:90px;resize:vertical}
           <div class="sep" style="margin-top:2px">电影详细信息（可选）</div>
           <div>
             <div class="searchbar" style="margin:0">
-              <input class="field" id="plTmdbQuery" placeholder="用 TMDB 搜索自动填详情…">
+              <input class="field" id="plTmdbQuery" type="search" placeholder="用 TMDB 搜索自动填详情…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
               <button class="gold" id="plTmdbSearchBtn" type="button">搜索</button>
             </div>
             <div class="sub" id="plSearchHint" style="margin-top:4px">需在「设置 → TMDB 搜索」填写 Token，也可以直接手动填下面字段。</div>
             <div class="results" id="plTmdbResults"></div>
           </div>
           <div class="formgrid">
-            <div class="row"><label>上映年份</label><input class="field" id="plYear" type="number" min="1888" max="2100" placeholder="2022"></div>
-            <div class="row"><label>片长（分钟）</label><input class="field" id="plRuntime" type="number" min="1" placeholder="120"></div>
-            <div class="row"><label>导演</label><input class="field" id="plDirector" placeholder="导演"></div>
-            <div class="row"><label>类型</label><input class="field" id="plGenre" placeholder="悬疑 / 剧情"></div>
-            <div class="row full"><label>主演</label><input class="field" id="plCast" placeholder="主演"></div>
-            <div class="row full"><label>海报图片网址</label><input class="field" id="plPoster" type="url" placeholder="https://..."></div>
-            <div class="row full"><label>电影简介</label><textarea class="field" id="plOverview" placeholder="电影简介"></textarea></div>
+            <div class="row"><label>上映年份</label><input class="field" id="plYear" type="number" min="1888" max="2100" placeholder="2022" autocomplete="off"></div>
+            <div class="row"><label>片长（分钟）</label><input class="field" id="plRuntime" type="number" min="1" placeholder="120" autocomplete="off"></div>
+            <div class="row"><label>导演</label><input class="field" id="plDirector" placeholder="导演" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+            <div class="row"><label>类型</label><input class="field" id="plGenre" placeholder="悬疑 / 剧情" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+            <div class="row full"><label>主演</label><input class="field" id="plCast" placeholder="主演" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+            <div class="row full"><label>海报图片网址</label><input class="field" id="plPoster" type="url" placeholder="https://..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+            <div class="row full"><label>电影简介</label><textarea class="field" id="plOverview" placeholder="电影简介" autocomplete="off" spellcheck="false"></textarea></div>
           </div>
         </div>
       </div>
@@ -763,13 +816,13 @@ textarea.field{min-height:90px;resize:vertical}
     <div class="spanel active" id="stab-profile">
       <p class="sub" style="line-height:1.7;margin-top:0">修改后实时同步给朋友（只能修改当前登录的你自己）。</p>
       <div class="formgrid">
-        <div class="row"><label>昵称</label><input class="field" id="pName" maxlength="16" placeholder="比如：鱿鱼卷"></div>
-        <div class="row"><label>头像符号（1–2个字或表情）</label><input class="field" id="pBadge" maxlength="2" placeholder="鱿"></div>
+        <div class="row"><label>昵称</label><input class="field" id="pName" maxlength="16" placeholder="比如：鱿鱼卷" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div class="row"><label>头像符号（1–2个字或表情）</label><input class="field" id="pBadge" maxlength="2" placeholder="鱿" autocomplete="off" autocorrect="off" spellcheck="false"></div>
         <div class="row full">
           <label>专属颜色（24 色可选）</label>
           <div class="color-picks" id="colorPicks"></div>
         </div>
-        <div class="row full"><label>我的登录密码（可选，留空表示免密切换；请勿使用常用密码）</label><input class="field" id="pPin" type="text" inputmode="numeric" maxlength="12" placeholder="例如：1234"></div>
+        <div class="row full"><label>我的登录密码（可选，留空表示免密切换；请勿使用常用密码）</label><input class="field" id="pPin" type="text" inputmode="numeric" maxlength="12" placeholder="例如：1234" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
       </div>
       <div class="formbuttons">
         <button class="small" type="button" id="switchUserBtn">切换账号</button>
@@ -778,7 +831,7 @@ textarea.field{min-height:90px;resize:vertical}
 
       <div class="pref-box">
         <div style="font-size:12px;color:var(--gold2);margin-bottom:4px">表情点赞上限（三人共享）</div>
-        <div class="sub" style="line-height:1.7">每人对同一条观后感的**每种表情**最多可点几次；修改后三人同步生效，之前已点出的多赞不会丢失。</div>
+        <div class="sub" style="line-height:1.7">每人对同一条观后感的<b>每种表情</b>最多可点几次；修改后三人同步生效，之前已点出的多赞不会丢失。</div>
         <div class="pref-pills" id="rxCapPills">
           <button type="button" class="pill" data-cap="1">1</button>
           <button type="button" class="pill" data-cap="3">3</button>
@@ -789,7 +842,7 @@ textarea.field{min-height:90px;resize:vertical}
           <button type="button" class="pill" data-cap="999">不限</button>
         </div>
         <div class="pref-row">
-          <input class="field" id="rxCapInput" type="number" min="1" max="999" inputmode="numeric" placeholder="自定义">
+          <input class="field" id="rxCapInput" type="number" min="1" max="999" inputmode="numeric" placeholder="自定义" autocomplete="off">
           <button class="gold" type="button" id="saveRxCapBtn">保存上限</button>
           <span class="sub" id="rxCapCurrent"></span>
         </div>
@@ -800,7 +853,7 @@ textarea.field{min-height:90px;resize:vertical}
       <p class="sub" style="line-height:1.8;margin-top:0">连接 TMDB 后可搜索电影并自动填入海报、导演、简介、片长。Token 仅保存在你当前手机浏览器里，不会上传到 GitHub 或云端。</p>
       <div class="row">
         <label>TMDB Read Access Token</label>
-        <textarea class="field" id="tmdbToken" rows="4" placeholder="粘贴你的 API Read Access Token"></textarea>
+        <textarea class="field" id="tmdbToken" rows="4" placeholder="粘贴你的 API Read Access Token" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
       </div>
       <div class="formbuttons">
         <button class="gold" type="button" id="saveTokenBtn">保存 TMDB 设置</button>
@@ -809,8 +862,8 @@ textarea.field{min-height:90px;resize:vertical}
 
     <div class="spanel" id="stab-cloud">
       <p class="sub" style="line-height:1.8;margin-top:0">已内置云端连接，打开即可同步。</p>
-      <div class="row"><label>Supabase Project URL</label><input class="field" id="cfgUrl" placeholder="https://xxxxx.supabase.co"></div>
-      <div class="row" style="margin-top:9px"><label>Supabase Publishable Key（或 legacy anon key）</label><textarea class="field" id="cfgKey" rows="3" placeholder="sb_publishable_... 或 eyJ..."></textarea></div>
+      <div class="row"><label>Supabase Project URL</label><input class="field" id="cfgUrl" placeholder="https://xxxxx.supabase.co" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="row" style="margin-top:9px"><label>Supabase Publishable Key（或 legacy anon key）</label><textarea class="field" id="cfgKey" rows="3" placeholder="sb_publishable_... 或 eyJ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
       <div class="sub" id="cloudStatus" style="margin-top:10px;color:var(--gold2)"></div>
       <div class="formbuttons">
         <button class="small" type="button" id="clearCloudBtn">清除临时配置</button>
@@ -861,6 +914,8 @@ const LOCAL_DEMO_KEY = 'mlc-shared-demo-v1';
 const LOCAL_CFG_KEY = 'mlc-supabase-override';
 const ME_KEY = 'mlc-current-member';
 const TOKEN_KEY = 'mlc-tmdb-token';
+const COMPACT_KEY = 'mlc-rev-compact';
+const NOTIF_KEY_PREFIX = 'mlc-notif-state-';
 const COLORS = [
   '#c9a66b','#e5c589','#d4976a','#e08a6d',
   '#b97865','#c96b6b','#d96b82','#e88ca5',
@@ -889,7 +944,8 @@ let entries = [];
 let currentMemberId = localStorage.getItem(ME_KEY) || '';
 let scope = 'all';
 let filter = '全部';
-let revFilter = 'all';
+let revMemberFilter = 'all';
+let revCompactMode = localStorage.getItem(COMPACT_KEY) === '1';
 let calMode = 'month';
 let calFilter = 'all';
 let calYearAsc = true;
@@ -911,12 +967,15 @@ let isCloud = false;
 let syncing = false;
 let lastSyncAt = 0;
 let lastSignature = '';
+let initialSyncDone = false;
+let knownCommentIds = new Set();
 
 const revealedSpoilers = new Set();
+const expandedCompactReviews = new Set();
 const closedCommentBoxes = new Set();
 const openRxManageBoxes = new Set();
-const replyTargets = new Map(); // entryId -> {commentId, memberId, preview}
-const rxDebounceTimers = new Map(); // rxId -> timerId
+const replyTargets = new Map();
+const rxDebounceTimers = new Map();
 const inFlightRx = new Set();
 const inFlightPv = new Set();
 const pendingCmtIds = new Set();
@@ -963,6 +1022,19 @@ function parseLocalDT(str){
   if(!m) return null;
   return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]), Number(m[4]||0), Number(m[5]||0));
 }
+function fmtNotifTime(ts){
+  const n = Number(ts);
+  if(!n || isNaN(n)) return '';
+  const d = new Date(n);
+  const now = new Date();
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mm = String(d.getMinutes()).padStart(2,'0');
+  if(d.toDateString() === now.toDateString()) return `今天 ${hh}:${mm}`;
+  const yest = new Date(now); yest.setDate(now.getDate() - 1);
+  if(d.toDateString() === yest.toDateString()) return `昨天 ${hh}:${mm}`;
+  if(d.getFullYear() === now.getFullYear()) return `${d.getMonth()+1}月${d.getDate()}日 ${hh}:${mm}`;
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
 function getPlanDateStr(p){
   const d = parseLocalDT(p?.director) || (p?.created_at ? new Date(Number(p.created_at)) : null);
   if(!d || isNaN(d.getTime())) return '';
@@ -986,7 +1058,6 @@ function intOrNull(v){
   return n === null ? null : Math.round(n);
 }
 
-/* 带可选操作按钮的提示条（用于刚点赞后快速「撤销」） */
 function toast(s, ms=2200, action=null){
   const el = $('toast');
   toastActionCb = action?.onClick || null;
@@ -1027,7 +1098,6 @@ function rxCapLabel(n){
 }
 function getRxCount(r){
   if(!r) return 0;
-  // 兼容旧数据：旧记录 runtime 为 null，视作 1 个赞
   if(r.runtime === null || r.runtime === undefined || r.runtime === '') return 1;
   const n = Math.round(Number(r.runtime));
   return Number.isFinite(n) && n > 0 ? n : 1;
@@ -1042,6 +1112,137 @@ function isTypingInline(){
   const ae = document.activeElement;
   return Boolean(ae && ae.closest && ae.closest('.cmt-form'));
 }
+
+/* ---------- 站内回复提醒（无需额外服务器/SQL） ---------- */
+function getNotifState(memberId){
+  if(!memberId) return {lastReadAt: 0, readIds: []};
+  try{
+    const d = JSON.parse(localStorage.getItem(NOTIF_KEY_PREFIX + memberId) || 'null');
+    if(d && typeof d === 'object'){
+      return {
+        lastReadAt: Number(d.lastReadAt) || 0,
+        readIds: Array.isArray(d.readIds) ? d.readIds : []
+      };
+    }
+  }catch(e){}
+  return {lastReadAt: 0, readIds: []};
+}
+function saveNotifState(memberId, state){
+  if(!memberId) return;
+  try{
+    const trimmed = {
+      lastReadAt: Number(state.lastReadAt) || 0,
+      readIds: (state.readIds || []).slice(-300)
+    };
+    localStorage.setItem(NOTIF_KEY_PREFIX + memberId, JSON.stringify(trimmed));
+  }catch(e){}
+}
+function getNotificationsForMe(){
+  if(!currentMemberId) return [];
+  const state = getNotifState(currentMemberId);
+  const readSet = new Set(state.readIds);
+  const byEntryId = new Map(validEntries().map(e => [e.id, e]));
+  const cmtById = new Map(comments.map(c => [c.id, c]));
+
+  const items = [];
+  for(const c of comments){
+    if(c.added_by === currentMemberId) continue;
+    const entry = byEntryId.get(c.title);
+    if(!entry) continue;
+    const mv = movieById(entry.movie_id);
+    if(!mv) continue;
+
+    const isReplyToMyComment = (c.cast_names && c.cast_names === currentMemberId);
+    const isCommentOnMyReview = (!c.director && entry.member_id === currentMemberId);
+    const isThreadOnMyReview = (Boolean(c.director) && entry.member_id === currentMemberId && !isReplyToMyComment);
+
+    if(!isReplyToMyComment && !isCommentOnMyReview && !isThreadOnMyReview) continue;
+
+    const ts = Number(c.created_at) || 0;
+    const unread = (ts > state.lastReadAt) && !readSet.has(c.id);
+    const parent = c.director ? cmtById.get(c.director) : null;
+    const targetName = parent ? memberById(parent.added_by).name : (c.cast_names ? memberById(c.cast_names).name : '');
+    let actionText = '评论了你的观后感';
+    if(isReplyToMyComment) actionText = '回复了你的评论';
+    else if(isThreadOnMyReview) actionText = targetName ? `在你的观后感下回复了 ${targetName}` : '在你的观后感下发表了回复';
+
+    items.push({comment: c, entry, mv, sender: memberById(c.added_by), actionText, ts, unread});
+  }
+  items.sort((a,b) => b.ts - a.ts);
+  return items.slice(0, 50);
+}
+function updateNotifBadge(){
+  const list = getNotificationsForMe();
+  const unread = list.filter(x => x.unread).length;
+  const badge = $('notifBadge');
+  if(unread > 0){
+    badge.textContent = unread > 99 ? '99+' : String(unread);
+    badge.style.display = 'inline-block';
+    document.title = `(${unread}) My Little Cinema`;
+  }else{
+    badge.style.display = 'none';
+    document.title = 'My Little Cinema';
+  }
+}
+function renderNotifModal(){
+  const list = getNotificationsForMe();
+  const unreadCnt = list.filter(x => x.unread).length;
+  $('notifReadAllBtn').style.display = unreadCnt > 0 ? 'inline-block' : 'none';
+  if(!list.length){
+    $('notifList').innerHTML = `<div class="notif-empty">暂时还没有人回复你。<br>和朋友们多交流几句观后感吧～</div>`;
+    return;
+  }
+  $('notifList').innerHTML = list.map(item => `
+    <button type="button" class="notif-item ${item.unread?'unread':''}" onclick="openNotifTarget('${esc(item.comment.id)}','${esc(item.mv.id)}','${esc(item.entry.id)}')">
+      <span class="notif-dot ${item.unread?'':'read'}"></span>
+      <div class="notif-main">
+        <div class="notif-head">
+          <span><b style="color:${esc(item.sender.color)};font-weight:500">${esc(item.sender.name)}</b> ${esc(item.actionText)}</span>
+          <span class="notif-time">${esc(fmtNotifTime(item.ts))}</span>
+        </div>
+        <div class="notif-movie">《${esc(item.mv.title)}》</div>
+        <div class="notif-txt">${esc(item.comment.overview)}</div>
+      </div>
+    </button>
+  `).join('');
+}
+window.openNotifModal = () => {
+  if(!requireLogin()) return;
+  renderNotifModal();
+  $('notifModal').classList.add('show');
+};
+$('notifBtn').onclick = () => window.openNotifModal();
+$('notifClose').onclick = () => $('notifModal').classList.remove('show');
+$('notifModal').onclick = e => { if(e.target === $('notifModal')) $('notifModal').classList.remove('show'); };
+$('notifReadAllBtn').onclick = () => {
+  if(!currentMemberId) return;
+  const list = getNotificationsForMe();
+  const maxTs = Math.max(Date.now(), ...list.map(x => x.ts));
+  saveNotifState(currentMemberId, {lastReadAt: maxTs, readIds: []});
+  updateNotifBadge();
+  renderNotifModal();
+  toast('已全部标为已读', 1500);
+};
+window.openNotifTarget = (commentId, movieId, entryId) => {
+  if(currentMemberId){
+    const st = getNotifState(currentMemberId);
+    if(!st.readIds.includes(commentId)) st.readIds.push(commentId);
+    saveNotifState(currentMemberId, st);
+  }
+  $('notifModal').classList.remove('show');
+  updateNotifBadge();
+  closedCommentBoxes.delete(entryId);
+  showDetail(movieId);
+  setTimeout(() => {
+    const el = document.querySelector(`#detailView .cmt-item[data-cid="${CSS.escape(commentId)}"]`);
+    if(el){
+      el.scrollIntoView({block:'center', behavior:'smooth'});
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+    }
+  }, 80);
+};
 
 function renderStars(score10){
   const val = Math.max(0, Math.min(5, Number(score10) / 2));
@@ -1119,6 +1320,8 @@ async function syncAll(silent=false, force=false){
   if(!cfg.valid){
     loadLocalDemo();
     lastSignature = dataSignature();
+    knownCommentIds = new Set(comments.map(c => c.id));
+    initialSyncDone = true;
     updateConnectionUI('演示模式（仅保存在本机）');
     renderAll();
     if(!silent) toast('当前为本地演示模式');
@@ -1147,16 +1350,33 @@ async function syncAll(silent=false, force=false){
     lastSignature = nextSig;
     lastSyncAt = Date.now();
 
+    // 检测运行期间新来的回复提醒
+    let freshReply = null;
+    if(initialSyncDone && currentMemberId){
+      const myNotifs = getNotificationsForMe();
+      freshReply = myNotifs.find(x => x.unread && !knownCommentIds.has(x.comment.id)) || null;
+    }
+    knownCommentIds = new Set(comments.map(c => c.id));
+    initialSyncDone = true;
+
     const now = new Date();
     const hm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
     updateConnectionUI(`云端已同步 · ${hm}`);
+    updateNotifBadge();
 
     if(changed || force || !silent){
       if(!(silent && (anyModalOpen() || isTypingInline()))){
         renderAll();
       }
     }
-    if(!silent) toast(changed ? '已同步最新观影记录' : '已是最新状态');
+    if(freshReply && silent){
+      toast(`${freshReply.sender.name} 回复了你：「${freshReply.comment.overview.slice(0,16)}」`, 4500, {
+        label: '查看',
+        onClick: () => window.openNotifTarget(freshReply.comment.id, freshReply.mv.id, freshReply.entry.id)
+      });
+    }else if(!silent){
+      toast(changed ? '已同步最新观影记录' : '已是最新状态');
+    }
   }catch(e){
     console.error(e);
     updateConnectionUI('连接失败，请检查设置或网络');
@@ -1272,7 +1492,7 @@ window.openPlanFromCalendar = planId => {
   else openPlanModal(p.id);
 };
 
-/* 防剧透遮罩 */
+/* 防剧透遮罩（支持看评模式单行紧凑） */
 function shouldBlurReview(entry){
   if(!entry || !(entry.review||'').trim()) return false;
   if(!currentMemberId || entry.member_id === currentMemberId) return false;
@@ -1288,18 +1508,27 @@ window.hideSpoiler = entryId => {
   revealedSpoilers.delete(entryId);
   renderCurrentViewPartial();
 };
+window.toggleCompactExpand = entryId => {
+  if(expandedCompactReviews.has(entryId)) expandedCompactReviews.delete(entryId);
+  else expandedCompactReviews.add(entryId);
+  if(currentView === 'reviews') renderReviews();
+};
 
-function renderReviewBodyHTML(entry){
+function renderReviewBodyHTML(entry, compactLine=false){
   const text = (entry?.review || '').trim();
   if(!text) return '';
   if(shouldBlurReview(entry)){
-    return `<div class="spoiler-wrap" onclick="revealSpoiler('${esc(entry.id)}')" role="button" tabindex="0">
+    return `<div class="spoiler-wrap ${compactLine?'compact':''}" onclick="revealSpoiler('${esc(entry.id)}')" role="button" tabindex="0">
       <div class="spoiler-blur">${esc(text)}</div>
-      <div class="spoiler-overlay">🙈 你还没看过这部，可能含剧透 · 点击查看</div>
+      <div class="spoiler-overlay">${compactLine ? '🙈 防剧透遮罩 · 点击查看' : '🙈 你还没看过这部，可能含剧透 · 点击查看'}</div>
     </div>`;
   }
   const canRehide = currentMemberId && entry.member_id !== currentMemberId && !(entryFor(entry.movie_id, currentMemberId)?.status === '已看') && revealedSpoilers.has(entry.id);
-  return `<div class="detail-review">${esc(text)}${canRehide ? ` <button type="button" class="spoiler-tag" onclick="hideSpoiler('${esc(entry.id)}')">重新遮罩</button>` : ''}</div>`;
+  if(compactLine){
+    return `<div class="rev-text compact-line" onclick="toggleCompactExpand('${esc(entry.id)}')" title="点击展开全文">${esc(text.replace(/\s+/g,' '))}</div>`;
+  }
+  const showCollapse = (currentView === 'reviews' && revCompactMode && expandedCompactReviews.has(entry.id));
+  return `<div class="detail-review">${esc(text)}${canRehide ? ` <button type="button" class="spoiler-tag" onclick="hideSpoiler('${esc(entry.id)}')">重新遮罩</button>` : ''}${showCollapse ? ` <button type="button" class="rev-collapse-hint" onclick="toggleCompactExpand('${esc(entry.id)}')">收起</button>` : ''}</div>`;
 }
 
 /* ---------- 表情连点防抖同步 + 长按打开管理面板 ---------- */
@@ -1363,7 +1592,6 @@ function scheduleRxSync(entryId, key){
 async function flushRxOne(rxId, entryId){
   if(!isCloud) return;
   if(inFlightRx.has(rxId)){
-    // 若上一个请求还在路上，完成后再核对同步一次
     setTimeout(()=>flushRxOne(rxId, entryId), 180);
     return;
   }
@@ -1443,7 +1671,7 @@ window.tapReaction = (entryId, key) => {
   scheduleRxSync(entryId, key);
 
   const hint = maxRx >= 999 ? `${next}` : `${next}/${maxRx}`;
-  toast(`已点 ${emoji} (${hint})`, 3200, {
+  toast(`已点 ${emoji} (${hint})`, 3600, {
     label: '撤销',
     onClick: () => window.adjustReaction(entryId, key, -1)
   });
@@ -1486,7 +1714,7 @@ window.toggleRxManage = entryId => {
   refreshInteractBars(entryId);
 };
 
-/* ---------- 点评区互动：表情连点 + 回应管理 + 嵌套回复 ---------- */
+/* ---------- 评论区互动（楼中楼 + data-cid 定位高亮） ---------- */
 function renderCommentItemHTML(c, entryId, replyToMemberName){
   const m = memberById(c.added_by);
   const isPending = pendingCmtIds.has(c.id);
@@ -1495,7 +1723,7 @@ function renderCommentItemHTML(c, entryId, replyToMemberName){
   const isTargeted = Boolean(curTarget && curTarget.commentId === c.id);
   const replyPrefix = replyToMemberName ? `<span class="cmt-reply-to">回复 <span style="color:${esc(memberById(c.cast_names || '').color)}">${esc(replyToMemberName)}</span></span>` : '';
 
-  return `<div class="cmt-item ${isPending?'pending':''} ${isTargeted?'targeted':''}">
+  return `<div class="cmt-item ${isPending?'pending':''} ${isTargeted?'targeted':''}" data-cid="${esc(c.id)}">
     <div class="cmt-item-txt"><span style="color:${esc(m.color)}">${esc(m.name)}</span>${replyPrefix}：${esc(c.overview)}${isPending ? '<span class="cmt-pending-tag">发送中…</span>' : ''}</div>
     <div class="cmt-ops">
       ${!isPending ? `<button type="button" class="cmt-reply-btn" onclick="startReplyComment('${esc(entryId)}','${esc(c.id)}')">回复</button>` : ''}
@@ -1518,7 +1746,6 @@ function renderCommentThreadsHTML(cmtList, entryId){
     return cur.id;
   };
 
-  // 按根评论分组（最多 1 层缩进，手机上清晰不挤）
   const threadMap = new Map();
   const rootOrder = [];
   for(const c of cmtList){
@@ -1614,8 +1841,8 @@ function renderInteractHTML(entry){
       ${threadsHtml}
       <div class="cmt-form-wrap">
         ${replyingHtml}
-        <form class="cmt-form" onsubmit="submitComment(event,'${esc(eId)}')">
-          <input type="text" maxlength="200" placeholder="${ph}" autocomplete="off">
+        <form class="cmt-form" autocomplete="off" onsubmit="submitComment(event,'${esc(eId)}')">
+          <input type="text" maxlength="200" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
           <button type="submit">发送</button>
         </form>
       </div>
@@ -1714,6 +1941,7 @@ window.submitComment = async (ev, entryId) => {
   if(inp) inp.value = '';
   replyTargets.delete(entryId);
   pendingCmtIds.add(newRow.id);
+  knownCommentIds.add(newRow.id);
   rawMovies.unshift(newRow);
   splitRawMovies();
   lastSignature = dataSignature();
@@ -1766,6 +1994,7 @@ window.deleteComment = async (commentId, entryId) => {
   const target = replyTargets.get(entryId);
   if(target && target.commentId === commentId) replyTargets.delete(entryId);
   refreshInteractBars(entryId || prevRow.title);
+  updateNotifBadge();
 
   try{
     if(isCloud){
@@ -1778,6 +2007,7 @@ window.deleteComment = async (commentId, entryId) => {
     lastSignature = dataSignature();
     if(!isCloud) saveLocalDemo();
     refreshInteractBars(entryId || prevRow.title);
+    updateNotifBadge();
     toast('删除失败：' + err.message, 3200);
   }
 };
@@ -1798,6 +2028,7 @@ function renderHeader(){
     $('userDot').style.background = '#786e61';
     $('userName').textContent = '选择身份';
   }
+  updateNotifBadge();
 }
 
 function renderScopeBar(){
@@ -1810,7 +2041,11 @@ function renderScopeBar(){
   $('scopeBar').innerHTML = html;
 }
 
-window.setScope = s => { scope = s; renderAll(); };
+window.setScope = s => {
+  scope = s;
+  revMemberFilter = s;
+  renderAll();
+};
 
 function renderStats(){
   const ve = validEntries();
@@ -2470,7 +2705,7 @@ function renderDetail(){
     const isMe = mem.id === currentMemberId;
     const hasR = e && e.rating !== null && e.rating !== undefined && e.rating !== '';
     const bodyHtml = e?.review
-      ? renderReviewBodyHTML(e)
+      ? renderReviewBodyHTML(e, false)
       : `<span style="color:var(--muted);font-size:12px">${isMe ? '你还没有写下观后感，点右上角「填写」记录吧。' : '还没有写下观后感。'}</span>`;
     return `<div class="note-card" style="border-left-color:${esc(mem.color)}">
       <div class="note-head">
@@ -2732,22 +2967,38 @@ function renderYearCalendar(){
   }).join('') + `</div>`;
 }
 
-/* 观后感动态墙 */
+/* 观后感动态墙（仅看某人 + 独立持久「看评模式」） */
+function renderRevControls(){
+  const sel = $('revMemberFilter');
+  const opts = [`<option value="all">全部成员</option>`]
+    .concat(members.map(m => `<option value="${esc(m.id)}">${esc(m.name)}${m.id===currentMemberId?' (我)':''}</option>`));
+  sel.innerHTML = opts.join('');
+  if(revMemberFilter !== 'all' && !members.some(m => m.id === revMemberFilter)){
+    revMemberFilter = 'all';
+  }
+  sel.value = revMemberFilter;
+
+  const btn = $('revCompactBtn');
+  btn.classList.toggle('active', revCompactMode);
+  btn.textContent = revCompactMode ? '✓ 看评模式：开' : '☰ 看评模式';
+}
+
 function renderReviews(){
+  renderRevControls();
   const q = $('revSearch').value.trim().toLowerCase();
   const s = $('revSort').value;
 
   let list = validEntries().filter(e=>{
-    if(scope !== 'all' && e.member_id !== scope) return false;
+    if(revMemberFilter !== 'all' && e.member_id !== revMemberFilter) return false;
     const hasText = Boolean((e.review||'').trim());
     const hasRating = e.rating !== null && e.rating !== undefined && e.rating !== '';
-    if(revFilter === 'text' && !hasText) return false;
-    if(revFilter === 'rated' && !hasRating) return false;
-    if(revFilter === 'all' && !hasText && !hasRating) return false;
+    const hasComments = comments.some(c => c.title === e.id);
+    if(!hasText && !hasRating && !hasComments) return false;
     if(q){
       const mv = movieById(e.movie_id);
       const mem = memberById(e.member_id);
-      const hay = [mv?.title, mv?.director, mem?.name, e.review].join(' ').toLowerCase();
+      const cmtTxt = comments.filter(c=>c.title===e.id).map(c=>c.overview).join(' ');
+      const hay = [mv?.title, mv?.director, mem?.name, e.review, cmtTxt].join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -2764,10 +3015,11 @@ function renderReviews(){
     const mem = memberById(e.member_id);
     const isMe = e.member_id === currentMemberId;
     const hasR = e.rating !== null && e.rating !== undefined && e.rating !== '';
+    const useCompactLine = revCompactMode && !expandedCompactReviews.has(e.id);
     const textHtml = e.review
-      ? renderReviewBodyHTML(e)
-      : '<div class="rev-text"><span class="sub">（只打了分，还没有写文字观后感）</span></div>';
-    return `<article class="rev-card" style="border-left-color:${esc(mem.color)}">
+      ? renderReviewBodyHTML(e, useCompactLine)
+      : `<div class="rev-text ${useCompactLine?'compact-line':''}"><span class="sub">（只打了分，还没有写文字观后感）</span></div>`;
+    return `<article class="rev-card ${revCompactMode?'compact':''}" style="border-left-color:${esc(mem.color)}">
       <div class="rev-poster" onclick="showDetail('${esc(e.movie_id)}')">
         ${mv?.poster ? `<img src="${esc(mv.poster)}" loading="lazy" decoding="async" alt="" onerror="this.remove()">` : '<span style="color:#806746;font-size:20px">✦</span>'}
       </div>
@@ -2777,7 +3029,7 @@ function renderReviews(){
           ${isMe ? `<button class="small" onclick="openReviewModal('${esc(e.movie_id)}')">编辑</button>` : ''}
         </div>
         <div class="rev-user-row">
-          <div class="avatar" style="width:22px;height:22px;font-size:10px;background:${esc(mem.color)}">${esc(mem.badge || mem.name.slice(0,1))}</div>
+          <div class="avatar" style="width:${revCompactMode?'19px':'22px'};height:${revCompactMode?'19px':'22px'};font-size:${revCompactMode?'9px':'10px'};background:${esc(mem.color)}">${esc(mem.badge || mem.name.slice(0,1))}</div>
           <span style="font-size:12px;color:var(--text)">${esc(mem.name)}${isMe ? '<span class="me-tag">我</span>' : ''}</span>
           ${hasR ? `<span class="score-wrap">${renderStars(e.rating)}<span>${esc(e.rating)} / 10</span></span>` : ''}
           ${e.watch_date ? `<span class="sub">${esc(e.watch_date)}</span>` : ''}
@@ -3352,6 +3604,7 @@ function switchSettingsTab(tab){
   document.querySelectorAll('.stab').forEach(b=>b.classList.toggle('active', b.dataset.stab===tab));
   document.querySelectorAll('.spanel').forEach(p=>p.classList.toggle('active', p.id==='stab-'+tab));
 }
+
 document.querySelectorAll('.stab').forEach(b=>b.onclick=()=>switchSettingsTab(b.dataset.stab));
 $('settingsBtn').onclick = () => openSettings('profile');
 $('bannerConfigBtn').onclick = () => openSettings('cloud');
@@ -3403,7 +3656,7 @@ $('clearCloudBtn').onclick = async () => {
 $('exportBtn').onclick = () => {
   const blob = new Blob([JSON.stringify({
     app: 'My Little Cinema Trio',
-    version: 9,
+    version: 10,
     exportedAt: new Date().toISOString(),
     members, movies: rawMovies, entries
   }, null, 2)], {type:'application/json'});
@@ -3601,12 +3854,16 @@ $('calFilters').onclick = e => {
 };
 $('revSearch').oninput = renderReviews;
 $('revSort').onchange = renderReviews;
-$('revFilters').onclick = e => {
-  const b = e.target.closest('button[data-rfilter]');
-  if(!b) return;
-  revFilter = b.dataset.rfilter;
-  document.querySelectorAll('#revFilters .pill').forEach(x=>x.classList.toggle('active', x===b));
+$('revMemberFilter').onchange = () => {
+  revMemberFilter = $('revMemberFilter').value;
   renderReviews();
+};
+$('revCompactBtn').onclick = () => {
+  revCompactMode = !revCompactMode;
+  expandedCompactReviews.clear();
+  try{ localStorage.setItem(COMPACT_KEY, revCompactMode ? '1' : '0'); }catch(e){}
+  renderReviews();
+  toast(revCompactMode ? '已开启看评模式（点单行文字可展开全文）' : '已关闭看评模式', 1800);
 };
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 $('backBtn').onclick = () => switchView('collection');
