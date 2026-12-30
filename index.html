@@ -113,7 +113,7 @@ h1 em{color:var(--gold2);font-weight:400}
 .plan-detail-badge{display:inline-block;font-size:9px;color:var(--gold);border:1px solid #635139;padding:0 5px;margin-left:5px;line-height:1.5;vertical-align:middle}
 .plan-note{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 .plan-vote-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
-.vote-btn{display:inline-flex;align-items:center;gap:4px;background:#1c1916;border:1px solid #524535;color:#c9b89c;padding:3px 8px;font-size:10px}
+.vote-btn{display:inline-flex;align-items:center;gap:4px;background:#1c1916;border:1px solid #524535;color:#c9b89c;padding:3px 8px;font-size:10px;transition:background .12s,border-color .12s,color .12s}
 .vote-btn.voted{border-color:var(--gold);background:#372c1e;color:var(--gold2)}
 .vote-dots{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
 .plan-actions{display:flex;gap:4px;flex-shrink:0}
@@ -135,22 +135,25 @@ h1 em{color:var(--gold2);font-weight:400}
 .spoiler-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(24,20,16,.38);color:var(--gold2);font-size:11px;letter-spacing:.5px;padding:6px;text-align:center}
 .spoiler-tag{display:inline-block;border:1px solid #6e5b42;color:var(--muted);background:none;font-size:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 
-/* 互动：表情回应 & 短回复（默认展开） */
+/* 互动：表情回应 & 短回复（默认展开 + 乐观秒响应） */
 .interact-bar{margin-top:10px;padding-top:9px;border-top:1px dashed #3d352c}
 .rx-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.rx-btn{display:inline-flex;align-items:center;gap:3px;background:#1d1a16;border:1px solid #3f362c;color:#bfb2a0;padding:3px 7px;font-size:11px;line-height:1.2}
+.rx-btn{display:inline-flex;align-items:center;gap:3px;background:#1d1a16;border:1px solid #3f362c;color:#bfb2a0;padding:4px 8px;font-size:11px;line-height:1.2;transition:background .1s,border-color .1s,transform .08s;-webkit-tap-highlight-color:transparent}
+.rx-btn:active{transform:scale(.94)}
 .rx-btn.active{border-color:var(--gold);background:#342a1d;color:var(--gold2)}
 .rx-btn small{font-size:10px;opacity:.9}
-.cmt-toggle{margin-left:auto;background:none;border:1px solid #4a3f32;color:#b9a585;padding:3px 8px;font-size:10px}
+.cmt-toggle{margin-left:auto;background:none;border:1px solid #4a3f32;color:#b9a585;padding:4px 8px;font-size:10px}
 .cmt-box{margin-top:8px;background:#1c1915;border:1px solid #383027;padding:8px 10px}
 .cmt-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px solid #2e2720;font-size:11.5px;line-height:1.55}
 .cmt-item:first-child{border-top:0}
+.cmt-item.pending{opacity:.65}
+.cmt-pending-tag{font-size:9px;color:var(--muted);margin-left:5px}
 .cmt-item-txt{flex:1;min-width:0;overflow-wrap:anywhere;color:#dcd2c3}
-.cmt-del{background:none;border:0;color:#8e7a65;font-size:11px;padding:0 3px;line-height:1.2}
+.cmt-del{background:none;border:0;color:#8e7a65;font-size:12px;padding:0 4px;line-height:1.2}
 .cmt-form{display:flex;gap:6px;margin-top:7px}
-.cmt-form input{flex:1;min-width:0;background:#15120f;border:1px solid #443a2e;color:var(--text);padding:6px 8px;font-size:11px;outline:none}
+.cmt-form input{flex:1;min-width:0;background:#15120f;border:1px solid #443a2e;color:var(--text);padding:7px 9px;font-size:12px;outline:none;border-radius:0}
 .cmt-form input:focus{border-color:var(--gold)}
-.cmt-form button{background:var(--gold);color:#211b14;border:0;padding:6px 10px;font-size:11px;white-space:nowrap}
+.cmt-form button{background:var(--gold);color:#211b14;border:0;padding:7px 11px;font-size:11px;white-space:nowrap}
 
 /* 年度共性统计 */
 .stat-dim-panel{background:var(--panel);border:1px solid var(--line);padding:14px;margin-top:10px}
@@ -622,7 +625,7 @@ textarea.field{min-height:90px;resize:vertical}
   </div>
 </div>
 
-<!-- 添加 / 编辑计划（支持可选填写电影详细信息，默认选否，自动加入想看） -->
+<!-- 添加 / 编辑计划 -->
 <div class="modal" id="planModal">
   <div class="dialog" style="width:min(580px,100%)">
     <div class="dialogtop">
@@ -828,8 +831,8 @@ let currentMemberId = localStorage.getItem(ME_KEY) || '';
 let scope = 'all';
 let filter = '全部';
 let revFilter = 'all';
-let calMode = 'month';   // 'month' | 'year'
-let calFilter = 'all';   // 'all' | 'watched' | 'plan'
+let calMode = 'month';
+let calFilter = 'all';
 let calYearAsc = true;
 let currentView = 'collection';
 let detailMovieId = '';
@@ -852,6 +855,9 @@ let lastSignature = '';
 
 const revealedSpoilers = new Set();
 const closedCommentBoxes = new Set();
+const inFlightRx = new Set();
+const inFlightPv = new Set();
+const pendingCmtIds = new Set();
 
 const $ = id => document.getElementById(id);
 
@@ -913,7 +919,7 @@ function intOrNull(v){
   const n = numOrNull(v);
   return n === null ? null : Math.round(n);
 }
-function toast(s, ms=2400){
+function toast(s, ms=2200){
   const el = $('toast');
   el.textContent = s;
   el.style.display = 'block';
@@ -935,6 +941,10 @@ function dataSignature(){
 }
 function anyModalOpen(){
   return Boolean(document.querySelector('.modal.show'));
+}
+function isTypingInline(){
+  const ae = document.activeElement;
+  return Boolean(ae && ae.closest && ae.closest('.cmt-form'));
 }
 
 function renderStars(score10){
@@ -1019,6 +1029,8 @@ async function syncAll(silent=false, force=false){
     return;
   }
   if(syncing) return;
+  // 若有正在后台提交的乐观更新，跳过静默拉取防止短暂覆盖
+  if(silent && (inFlightRx.size || inFlightPv.size || pendingCmtIds.size)) return;
   syncing = true;
   if(!silent) $('syncBtn').textContent = '…';
   try{
@@ -1045,7 +1057,7 @@ async function syncAll(silent=false, force=false){
     updateConnectionUI(`云端已同步 · ${hm}`);
 
     if(changed || force || !silent){
-      if(!(silent && anyModalOpen())){
+      if(!(silent && (anyModalOpen() || isTypingInline()))){
         renderAll();
       }
     }
@@ -1195,7 +1207,7 @@ function renderReviewBodyHTML(entry){
   return `<div class="detail-review">${esc(text)}${canRehide ? ` <button type="button" class="spoiler-tag" onclick="hideSpoiler('${esc(entry.id)}')">重新遮罩</button>` : ''}</div>`;
 }
 
-/* 点评区互动：表情回应 + 短回复（默认展开，点一下收起） */
+/* 点评区互动：不再给 input 写重复 id，避免隐藏页抢走输入内容 */
 function renderInteractHTML(entry){
   if(!entry) return '';
   const eId = entry.id;
@@ -1215,22 +1227,23 @@ function renderInteractHTML(entry){
   if(isOpen){
     const itemsHtml = cmtList.map(c=>{
       const m = memberById(c.added_by);
-      const canDel = c.added_by === currentMemberId;
-      return `<div class="cmt-item">
-        <div class="cmt-item-txt"><span style="color:${esc(m.color)}">${esc(m.name)}</span>：${esc(c.overview)}</div>
-        ${canDel ? `<button type="button" class="cmt-del" title="删除回复" onclick="deleteComment('${esc(c.id)}')">×</button>` : ''}
+      const isPending = pendingCmtIds.has(c.id);
+      const canDel = !isPending && c.added_by === currentMemberId;
+      return `<div class="cmt-item ${isPending?'pending':''}">
+        <div class="cmt-item-txt"><span style="color:${esc(m.color)}">${esc(m.name)}</span>：${esc(c.overview)}${isPending ? '<span class="cmt-pending-tag">发送中…</span>' : ''}</div>
+        ${canDel ? `<button type="button" class="cmt-del" title="删除回复" onclick="deleteComment('${esc(c.id)}','${esc(eId)}')">×</button>` : ''}
       </div>`;
     }).join('');
     boxHtml = `<div class="cmt-box">
       ${itemsHtml}
       <form class="cmt-form" onsubmit="submitComment(event,'${esc(eId)}')">
-        <input id="cmtin-${esc(eId)}" maxlength="200" placeholder="写一句短回复…">
+        <input type="text" maxlength="200" placeholder="写一句短回复…" autocomplete="off">
         <button type="submit">发送</button>
       </form>
     </div>`;
   }
 
-  return `<div class="interact-bar">
+  return `<div class="interact-bar" data-eid="${esc(eId)}">
     <div class="rx-row">
       ${rxBtns}
       <button type="button" class="cmt-toggle" onclick="toggleCommentBox('${esc(eId)}')">💬 ${isOpen?'收起回复':'展开回复'}${cmtList.length ? ` (${cmtList.length})` : ''} ${isOpen?'▾':'▸'}</button>
@@ -1239,79 +1252,186 @@ function renderInteractHTML(entry){
   </div>`;
 }
 
+/* 局部更新某条评价下的互动栏（保留其他草稿与焦点，不重绘整页） */
+function refreshInteractBars(entryId){
+  const entry = entries.find(e => e.id === entryId);
+  if(!entry) return;
+  document.querySelectorAll('.interact-bar').forEach(el => {
+    if(el.dataset.eid !== entryId) return;
+    const oldInp = el.querySelector('.cmt-form input');
+    const hadFocus = (document.activeElement === oldInp);
+    const draftVal = oldInp ? oldInp.value : '';
+    const tmp = document.createElement('div');
+    tmp.innerHTML = renderInteractHTML(entry);
+    const nextEl = tmp.firstElementChild;
+    el.replaceWith(nextEl);
+    if(draftVal || hadFocus){
+      const newInp = nextEl.querySelector('.cmt-form input');
+      if(newInp){
+        newInp.value = draftVal;
+        if(hadFocus) newInp.focus();
+      }
+    }
+  });
+}
+
+/* 表情回应：乐观秒响应 + 防连点 + 失败自动回滚 */
 window.toggleReaction = async (entryId, key) => {
   if(!requireLogin()) return;
   const rxId = `rx_${entryId}__${currentMemberId}__${key}`;
-  const existing = reactions.find(r=>r.id===rxId);
+  if(inFlightRx.has(rxId)) return;
+  inFlightRx.add(rxId);
+
+  const existing = rawMovies.find(r => r.id === rxId && r.tmdb_id === RX_TAG) || null;
+  const prevRow = existing ? {...existing} : null;
+  let newRow = null;
+
+  if(existing){
+    rawMovies = rawMovies.filter(r => r.id !== rxId);
+  }else{
+    newRow = {
+      id: rxId,
+      tmdb_id: RX_TAG,
+      title: entryId,
+      year: '',
+      runtime: null,
+      director: '',
+      genre: key,
+      cast_names: '',
+      poster: '',
+      overview: '',
+      added_by: currentMemberId,
+      created_at: Date.now()
+    };
+    rawMovies.unshift(newRow);
+  }
+  splitRawMovies();
+  lastSignature = dataSignature();
+  if(!isCloud) saveLocalDemo();
+  refreshInteractBars(entryId);
+
   try{
-    if(existing){
-      await removeMovieRow(rxId);
-    }else{
-      await upsertMovieRow({
-        id: rxId,
-        tmdb_id: RX_TAG,
-        title: entryId,
-        year: '',
-        runtime: null,
-        director: '',
-        genre: key,
-        cast_names: '',
-        poster: '',
-        overview: '',
-        added_by: currentMemberId,
-        created_at: Date.now()
-      });
+    if(isCloud){
+      if(prevRow){
+        await sbReq('mlc_movies?id=eq.' + encodeURIComponent(rxId), {method:'DELETE'});
+      }else{
+        await sbReq('mlc_movies?on_conflict=id', {
+          method:'POST',
+          headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+          body:JSON.stringify(newRow)
+        });
+      }
     }
-    renderCurrentViewPartial();
   }catch(err){
-    alert('操作失败：' + err.message);
+    if(prevRow){
+      if(!rawMovies.some(r => r.id === rxId)) rawMovies.unshift(prevRow);
+    }else{
+      rawMovies = rawMovies.filter(r => r.id !== rxId);
+    }
+    splitRawMovies();
+    lastSignature = dataSignature();
+    if(!isCloud) saveLocalDemo();
+    refreshInteractBars(entryId);
+    toast('点赞同步失败：' + err.message, 3200);
+  }finally{
+    inFlightRx.delete(rxId);
   }
 };
 
 window.toggleCommentBox = entryId => {
   if(closedCommentBoxes.has(entryId)) closedCommentBoxes.delete(entryId);
   else closedCommentBoxes.add(entryId);
-  renderCurrentViewPartial();
+  refreshInteractBars(entryId);
 };
 
+/* 发送回复：直接读取当前 form 的 input + 乐观秒上屏 + 失败保留文字 */
 window.submitComment = async (ev, entryId) => {
   ev.preventDefault();
   if(!requireLogin()) return;
-  const inp = document.getElementById('cmtin-' + entryId);
+  const form = ev.currentTarget || ev.target;
+  const inp = form.querySelector('input');
   const txt = (inp?.value || '').trim();
   if(!txt) return;
+  if(form.dataset.sending === '1') return;
+  form.dataset.sending = '1';
+
+  const newRow = {
+    id: uid('cmt_'),
+    tmdb_id: CMT_TAG,
+    title: entryId,
+    year: '',
+    runtime: null,
+    director: '',
+    genre: '',
+    cast_names: '',
+    poster: '',
+    overview: txt,
+    added_by: currentMemberId,
+    created_at: Date.now()
+  };
+
+  if(inp) inp.value = '';
+  pendingCmtIds.add(newRow.id);
+  rawMovies.unshift(newRow);
+  splitRawMovies();
+  lastSignature = dataSignature();
+  if(!isCloud) saveLocalDemo();
+  closedCommentBoxes.delete(entryId);
+  refreshInteractBars(entryId);
+
   try{
-    await upsertMovieRow({
-      id: uid('cmt_'),
-      tmdb_id: CMT_TAG,
-      title: entryId,
-      year: '',
-      runtime: null,
-      director: '',
-      genre: '',
-      cast_names: '',
-      poster: '',
-      overview: txt,
-      added_by: currentMemberId,
-      created_at: Date.now()
-    });
-    closedCommentBoxes.delete(entryId);
-    renderCurrentViewPartial();
-    toast('回复已发送');
+    if(isCloud){
+      await sbReq('mlc_movies?on_conflict=id', {
+        method:'POST',
+        headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+        body:JSON.stringify(newRow)
+      });
+    }
+    pendingCmtIds.delete(newRow.id);
+    refreshInteractBars(entryId);
+    toast('回复已发送', 1500);
   }catch(err){
-    alert('发送失败：' + err.message);
+    pendingCmtIds.delete(newRow.id);
+    rawMovies = rawMovies.filter(r => r.id !== newRow.id);
+    splitRawMovies();
+    lastSignature = dataSignature();
+    if(!isCloud) saveLocalDemo();
+    refreshInteractBars(entryId);
+    document.querySelectorAll('.interact-bar').forEach(el => {
+      if(el.dataset.eid === entryId){
+        const box = el.querySelector('.cmt-form input');
+        if(box && !box.value) box.value = txt;
+      }
+    });
+    alert('回复发送失败（已为你保留文字）：' + err.message);
+  }finally{
+    form.dataset.sending = '0';
   }
 };
 
-window.deleteComment = async commentId => {
+window.deleteComment = async (commentId, entryId) => {
   if(!requireLogin()) return;
   if(!confirm('删除这条回复？')) return;
+  const prevRow = rawMovies.find(r => r.id === commentId) || null;
+  if(!prevRow) return;
+  rawMovies = rawMovies.filter(r => r.id !== commentId);
+  splitRawMovies();
+  lastSignature = dataSignature();
+  if(!isCloud) saveLocalDemo();
+  refreshInteractBars(entryId || prevRow.title);
+
   try{
-    await removeMovieRow(commentId);
-    renderCurrentViewPartial();
-    toast('已删除');
+    if(isCloud){
+      await sbReq('mlc_movies?id=eq.' + encodeURIComponent(commentId), {method:'DELETE'});
+    }
+    toast('已删除', 1500);
   }catch(err){
-    alert('删除失败：' + err.message);
+    rawMovies.unshift(prevRow);
+    splitRawMovies();
+    lastSignature = dataSignature();
+    if(!isCloud) saveLocalDemo();
+    refreshInteractBars(entryId || prevRow.title);
+    toast('删除失败：' + err.message, 3200);
   }
 };
 
@@ -1579,7 +1699,7 @@ $('randomGoBtn').onclick = () => {
   if(randomPickedId) showDetail(randomPickedId);
 };
 
-/* 「计划」备忘录 + 举手投票 + 可选详情 + 自动加入想看 */
+/* 「计划」备忘录 + 举手投票（已改乐观秒响应） */
 function renderPlans(){
   let list = [...plans];
   if(scope !== 'all'){
@@ -1653,30 +1773,64 @@ function renderPlans(){
 window.togglePlanVote = async planId => {
   if(!requireLogin()) return;
   const pvId = `pv_${planId}__${currentMemberId}`;
-  const existing = planVotes.find(v=>v.id===pvId);
+  if(inFlightPv.has(pvId)) return;
+  inFlightPv.add(pvId);
+
+  const existing = rawMovies.find(v => v.id === pvId && v.tmdb_id === PV_TAG) || null;
+  const prevRow = existing ? {...existing} : null;
+  let newRow = null;
+
+  if(existing){
+    rawMovies = rawMovies.filter(v => v.id !== pvId);
+  }else{
+    newRow = {
+      id: pvId,
+      tmdb_id: PV_TAG,
+      title: planId,
+      year: '',
+      runtime: null,
+      director: '',
+      genre: '',
+      cast_names: '',
+      poster: '',
+      overview: '',
+      added_by: currentMemberId,
+      created_at: Date.now()
+    };
+    rawMovies.unshift(newRow);
+  }
+  splitRawMovies();
+  lastSignature = dataSignature();
+  if(!isCloud) saveLocalDemo();
+  renderPlans();
+  if(currentView === 'calendar') renderCalendar();
+
   try{
-    if(existing){
-      await removeMovieRow(pvId);
-    }else{
-      await upsertMovieRow({
-        id: pvId,
-        tmdb_id: PV_TAG,
-        title: planId,
-        year: '',
-        runtime: null,
-        director: '',
-        genre: '',
-        cast_names: '',
-        poster: '',
-        overview: '',
-        added_by: currentMemberId,
-        created_at: Date.now()
-      });
+    if(isCloud){
+      if(prevRow){
+        await sbReq('mlc_movies?id=eq.' + encodeURIComponent(pvId), {method:'DELETE'});
+      }else{
+        await sbReq('mlc_movies?on_conflict=id', {
+          method:'POST',
+          headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+          body:JSON.stringify(newRow)
+        });
+      }
     }
+  }catch(err){
+    if(prevRow){
+      if(!rawMovies.some(v => v.id === pvId)) rawMovies.unshift(prevRow);
+    }else{
+      rawMovies = rawMovies.filter(v => v.id !== pvId);
+    }
+    splitRawMovies();
+    lastSignature = dataSignature();
+    if(!isCloud) saveLocalDemo();
     renderPlans();
     if(currentView === 'calendar') renderCalendar();
-  }catch(err){
-    alert('投票失败：' + err.message);
+    toast('投票同步失败：' + err.message, 3200);
+  }finally{
+    inFlightPv.delete(pvId);
   }
 };
 
@@ -1914,7 +2068,7 @@ $('planDoneGo').onclick = () => {
   }
 };
 
-/* 电影详情（含上一部/下一部、默契度小标签、防剧透、默认展开回复） */
+/* 电影详情 */
 function updateDetailNavButtons(){
   const listIds = lastMovieListIds.includes(detailMovieId) ? lastMovieListIds : movies.map(m=>m.id);
   const idx = listIds.indexOf(detailMovieId);
@@ -2023,7 +2177,6 @@ function getScopedWatchedEntries(){
   return validEntries().filter(e => e.status === '已看' && (scope === 'all' || e.member_id === scope));
 }
 
-/* 仅取未完成的计划；单人视角下同时包含「她提议的」+「她举手投票想看的」 */
 function getScopedPendingPlans(){
   return plans.filter(p => {
     if(p.year === '1') return false;
@@ -2038,7 +2191,7 @@ function getScopedPendingPlans(){
   });
 }
 
-/* 观影日历（月度 + 年度，支持 全部 / 已看 / 计划 开关与方案A虚线计划） */
+/* 观影日历 */
 function renderCalendar(){
   $('calModeMonth').classList.toggle('active', calMode==='month');
   $('calModeYear').classList.toggle('active', calMode==='year');
@@ -2066,14 +2219,12 @@ function renderCalendar(){
     const dayW = wEntries.filter(e=>e.watch_date===date);
     const dayP = pItems.filter(p=>getPlanDateStr(p)===date);
 
-    // 实心圆点 = 已看；空心圆圈（提议人色）= 未看计划
     const wDots = [...new Set(dayW.map(e=>memberById(e.member_id).color))]
       .map(c=>`<span class="dot" style="background:${esc(c)}"></span>`);
     const pDots = [...new Set(dayP.map(p=>memberById(p.added_by).color))]
       .map(c=>`<span class="dot hollow" style="border-color:${esc(c)}"></span>`);
     const dotsHtml = [...wDots, ...pDots].slice(0,4).join('');
 
-    // 格子内优先展示已看，剩余位置展示计划（最多 2 行）
     const maxShow = 2;
     const lines = [];
     for(const e of dayW){
@@ -2234,7 +2385,7 @@ function renderYearCalendar(){
   }).join('') + `</div>`;
 }
 
-/* 观后感动态墙（默认展开回复 + 防剧透） */
+/* 观后感动态墙 */
 function renderReviews(){
   const q = $('revSearch').value.trim().toLowerCase();
   const s = $('revSort').value;
@@ -2291,7 +2442,7 @@ function renderReviews(){
   }).join('') : `<div class="empty">还没有匹配的评分或观后感。<br>去「电影记录」里给看过的电影打个分、写两句感受吧。</div>`;
 }
 
-/* 年度共性统计（点击维度后才展开） */
+/* 年度共性统计 */
 function splitStatTags(val, dim){
   const s = String(val||'').trim();
   if(!s) return [];
@@ -2669,7 +2820,6 @@ window.deleteSharedMovie = async id => {
   }
 };
 
-/* 写我的评分与观后感（若其他人填了日期，弹出点击参考标签） */
 window.openReviewModal = movieId => {
   if(!requireLogin()) return;
   const mv = movieById(movieId);
@@ -2858,7 +3008,7 @@ $('clearCloudBtn').onclick = async () => {
 $('exportBtn').onclick = () => {
   const blob = new Blob([JSON.stringify({
     app: 'My Little Cinema Trio',
-    version: 7,
+    version: 8,
     exportedAt: new Date().toISOString(),
     members, movies: rawMovies, entries
   }, null, 2)], {type:'application/json'});
@@ -2928,7 +3078,7 @@ $('importFile').onchange = async e => {
   }
 };
 
-/* TMDB 搜索（共享电影弹窗 & 计划弹窗均复用） */
+/* TMDB 搜索 */
 async function tmdb(path){
   const token = localStorage.getItem(TOKEN_KEY);
   if(!token){
