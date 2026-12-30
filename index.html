@@ -135,25 +135,59 @@ h1 em{color:var(--gold2);font-weight:400}
 .spoiler-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(24,20,16,.38);color:var(--gold2);font-size:11px;letter-spacing:.5px;padding:6px;text-align:center}
 .spoiler-tag{display:inline-block;border:1px solid #6e5b42;color:var(--muted);background:none;font-size:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 
-/* 互动：表情回应 & 短回复（默认展开 + 乐观秒响应） */
+/* 互动：连点表情回应 + 回应管理面板 + 嵌套回复楼中楼 */
 .interact-bar{margin-top:10px;padding-top:9px;border-top:1px dashed #3d352c}
 .rx-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.rx-btn{display:inline-flex;align-items:center;gap:3px;background:#1d1a16;border:1px solid #3f362c;color:#bfb2a0;padding:4px 8px;font-size:11px;line-height:1.2;transition:background .1s,border-color .1s,transform .08s;-webkit-tap-highlight-color:transparent}
-.rx-btn:active{transform:scale(.94)}
+.rx-btn{position:relative;display:inline-flex;align-items:center;gap:3px;background:#1d1a16;border:1px solid #3f362c;color:#bfb2a0;padding:4px 8px;font-size:11px;line-height:1.2;transition:background .1s,border-color .1s,transform .08s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.rx-btn:active{transform:scale(.93)}
 .rx-btn.active{border-color:var(--gold);background:#342a1d;color:var(--gold2)}
-.rx-btn small{font-size:10px;opacity:.9}
-.cmt-toggle{margin-left:auto;background:none;border:1px solid #4a3f32;color:#b9a585;padding:4px 8px;font-size:10px}
+.rx-btn small{font-size:10px;opacity:.95}
+.rx-btn .rx-mine{font-size:9px;color:var(--gold);opacity:.85}
+@keyframes rxFloatUp{0%{opacity:0;transform:translate(-50%,2px) scale(.85)}25%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-24px) scale(1)}}
+.rx-pop{position:absolute;left:50%;top:-4px;font-size:10px;font-weight:700;color:var(--gold2);pointer-events:none;white-space:nowrap;animation:rxFloatUp .55s ease-out forwards}
+@keyframes rxShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.rx-btn.limit-hit{animation:rxShake .22s ease-in-out}
+.rx-manage-btn{background:none;border:1px solid #4a3f32;color:#b9a585;padding:4px 7px;font-size:10px;white-space:nowrap}
+.rx-manage-btn.active{border-color:var(--gold);color:var(--gold2);background:#2e251b}
+.cmt-toggle{margin-left:auto;background:none;border:1px solid #4a3f32;color:#b9a585;padding:4px 8px;font-size:10px;white-space:nowrap}
+.rx-panel{margin-top:8px;background:#1a1713;border:1px solid #4a3f30;padding:9px 10px;font-size:11px;display:flex;flex-direction:column;gap:8px}
+.rx-summary{color:var(--muted);line-height:1.65;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:10.5px}
+.rx-summary-item{display:inline-flex;align-items:center;gap:3px}
+.rx-my-title{font-size:10px;color:var(--gold2);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.rx-my-list{display:flex;flex-wrap:wrap;gap:6px}
+.rx-my-chip{display:inline-flex;align-items:center;gap:4px;background:#252019;border:1px solid #5c4d38;padding:3px 6px;font-size:11px;color:var(--text)}
+.rx-my-chip button{background:#342a1e;border:1px solid #6b583d;color:var(--gold2);padding:1px 6px;font-size:10px;line-height:1.4}
+.rx-my-chip button.clr{background:transparent;border-color:#704c42;color:#e3a796}
+.rx-clear-all{background:none;border:1px solid #754e42;color:#e3a796;padding:2px 7px;font-size:10px}
+
 .cmt-box{margin-top:8px;background:#1c1915;border:1px solid #383027;padding:8px 10px}
-.cmt-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px solid #2e2720;font-size:11.5px;line-height:1.55}
-.cmt-item:first-child{border-top:0}
+.cmt-thread{border-top:1px solid #2e2720;padding:6px 0}
+.cmt-thread:first-child{border-top:0;padding-top:2px}
+.cmt-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:3px 0;font-size:11.5px;line-height:1.58}
 .cmt-item.pending{opacity:.65}
+.cmt-item.targeted{background:rgba(201,166,107,.08);margin:0 -4px;padding:3px 4px;border-radius:2px}
 .cmt-pending-tag{font-size:9px;color:var(--muted);margin-left:5px}
 .cmt-item-txt{flex:1;min-width:0;overflow-wrap:anywhere;color:#dcd2c3}
+.cmt-reply-to{color:var(--muted);font-size:10.5px;margin:0 3px}
+.cmt-ops{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;padding-top:1px}
+.cmt-reply-btn{background:none;border:1px solid transparent;color:#b49d79;font-size:10px;padding:1px 5px;line-height:1.3;white-space:nowrap}
+.cmt-reply-btn:hover,.cmt-reply-btn:active{border-color:#5b4c38;color:var(--gold2)}
 .cmt-del{background:none;border:0;color:#8e7a65;font-size:12px;padding:0 4px;line-height:1.2}
-.cmt-form{display:flex;gap:6px;margin-top:7px}
+.cmt-replies{margin:3px 0 1px 12px;padding-left:9px;border-left:1.5px solid #3e3429;display:flex;flex-direction:column;gap:2px}
+.cmt-form-wrap{margin-top:8px}
+.cmt-replying{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#272017;border:1px solid #5c4b34;border-bottom:0;padding:4px 8px;font-size:10.5px;color:var(--gold2)}
+.cmt-replying-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmt-replying button{background:none;border:0;color:var(--muted);font-size:11px;padding:0 2px;white-space:nowrap}
+.cmt-form{display:flex;gap:6px}
 .cmt-form input{flex:1;min-width:0;background:#15120f;border:1px solid #443a2e;color:var(--text);padding:7px 9px;font-size:12px;outline:none;border-radius:0}
 .cmt-form input:focus{border-color:var(--gold)}
 .cmt-form button{background:var(--gold);color:#211b14;border:0;padding:7px 11px;font-size:11px;white-space:nowrap}
+
+/* 设置里的点赞上限 */
+.pref-box{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.pref-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pref-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.pref-row input{max-width:110px}
 
 /* 年度共性统计 */
 .stat-dim-panel{background:var(--panel);border:1px solid var(--line);padding:14px;margin-top:10px}
@@ -324,7 +358,9 @@ textarea.field{min-height:90px;resize:vertical}
 .bar{width:100%;max-width:28px;background:linear-gradient(#d9bd88,#8d6b3e);min-height:2px}
 .barlabel{font-size:9px;color:var(--muted)}
 .barvalue{font-size:9px;color:var(--gold2)}
-.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e1c797;color:#211b14;padding:10px 14px;font-size:12px;z-index:25;max-width:90%;text-align:center}
+.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e1c797;color:#211b14;padding:9px 13px;font-size:12px;z-index:25;max-width:92%;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.toast.show{display:inline-flex}
+.toast-act{background:#211b14;color:#ead4aa;border:0;padding:3px 9px;font-size:11px;white-space:nowrap}
 
 @media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:210px}}
 @media(max-width:560px){
@@ -351,6 +387,7 @@ textarea.field{min-height:90px;resize:vertical}
   .yt-date{font-size:11px}
   .rev-card{gap:10px;padding:11px}
   .rev-poster{width:50px;height:74px}
+  .cmt-replies{margin-left:8px;padding-left:7px}
   .report-grid{gap:7px}.report-box{padding:11px}.report-num{font-size:26px}
   .trio-board,.sync-grid{grid-template-columns:1fr}
 }
@@ -480,7 +517,7 @@ textarea.field{min-height:90px;resize:vertical}
       <div>
         <div class="eyebrow">NOTES &amp; REVIEWS</div>
         <h2>观后感</h2>
-        <div class="sub">大家的评分与观影笔记汇总；未看过的电影自动防剧透打码。</div>
+        <div class="sub">连点表情可赞到上限，点「管理」可 −1 或清零；评论支持盖楼回复。</div>
       </div>
     </div>
     <div class="toolbar">
@@ -717,7 +754,7 @@ textarea.field{min-height:90px;resize:vertical}
       <button class="x" id="settingsClose">×</button>
     </div>
     <div class="stabs">
-      <button class="stab active" data-stab="profile">我的资料</button>
+      <button class="stab active" data-stab="profile">资料 / 偏好</button>
       <button class="stab" data-stab="tmdb">TMDB 搜索</button>
       <button class="stab" data-stab="cloud">云端连接</button>
       <button class="stab" data-stab="backup">备份 / App</button>
@@ -737,6 +774,25 @@ textarea.field{min-height:90px;resize:vertical}
       <div class="formbuttons">
         <button class="small" type="button" id="switchUserBtn">切换账号</button>
         <button class="gold" type="button" id="saveProfileBtn">保存资料</button>
+      </div>
+
+      <div class="pref-box">
+        <div style="font-size:12px;color:var(--gold2);margin-bottom:4px">表情点赞上限（三人共享）</div>
+        <div class="sub" style="line-height:1.7">每人对同一条观后感的**每种表情**最多可点几次；修改后三人同步生效，之前已点出的多赞不会丢失。</div>
+        <div class="pref-pills" id="rxCapPills">
+          <button type="button" class="pill" data-cap="1">1</button>
+          <button type="button" class="pill" data-cap="3">3</button>
+          <button type="button" class="pill" data-cap="5">5</button>
+          <button type="button" class="pill" data-cap="10">10</button>
+          <button type="button" class="pill" data-cap="20">20</button>
+          <button type="button" class="pill" data-cap="50">50</button>
+          <button type="button" class="pill" data-cap="999">不限</button>
+        </div>
+        <div class="pref-row">
+          <input class="field" id="rxCapInput" type="number" min="1" max="999" inputmode="numeric" placeholder="自定义">
+          <button class="gold" type="button" id="saveRxCapBtn">保存上限</button>
+          <span class="sub" id="rxCapCurrent"></span>
+        </div>
       </div>
     </div>
 
@@ -790,6 +846,9 @@ const PLAN_TAG = '__PLAN__';
 const CMT_TAG  = '__CMT__';
 const RX_TAG   = '__RX__';
 const PV_TAG   = '__PV__';
+const CFG_TAG  = '__CFG__';
+const RX_CFG_ID = 'mlc_cfg_rx_max';
+const DEFAULT_MAX_RX = 10;
 
 const RX_LIST = [
   {key:'like',  emoji:'👍'},
@@ -855,9 +914,16 @@ let lastSignature = '';
 
 const revealedSpoilers = new Set();
 const closedCommentBoxes = new Set();
+const openRxManageBoxes = new Set();
+const replyTargets = new Map(); // entryId -> {commentId, memberId, preview}
+const rxDebounceTimers = new Map(); // rxId -> timerId
 const inFlightRx = new Set();
 const inFlightPv = new Set();
 const pendingCmtIds = new Set();
+
+let toastActionCb = null;
+let lpTimer = null;
+let lpTriggered = false;
 
 const $ = id => document.getElementById(id);
 
@@ -919,13 +985,27 @@ function intOrNull(v){
   const n = numOrNull(v);
   return n === null ? null : Math.round(n);
 }
-function toast(s, ms=2200){
+
+/* 带可选操作按钮的提示条（用于刚点赞后快速「撤销」） */
+function toast(s, ms=2200, action=null){
   const el = $('toast');
-  el.textContent = s;
-  el.style.display = 'block';
+  toastActionCb = action?.onClick || null;
+  el.innerHTML = `<span>${esc(s)}</span>` + (action ? `<button type="button" class="toast-act" id="toastActBtn">${esc(action.label)}</button>` : '');
+  const ab = document.getElementById('toastActBtn');
+  if(ab){
+    ab.onclick = () => {
+      const fn = toastActionCb;
+      toastActionCb = null;
+      el.classList.remove('show');
+      clearTimeout(toast._t);
+      if(fn) fn();
+    };
+  }
+  el.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(()=>{ el.style.display = 'none'; }, ms);
+  toast._t = setTimeout(()=>{ el.classList.remove('show'); toastActionCb = null; }, ms);
 }
+
 function splitRawMovies(){
   movies = []; plans = []; comments = []; reactions = []; planVotes = [];
   for(const row of rawMovies){
@@ -933,8 +1013,24 @@ function splitRawMovies(){
     else if(row.tmdb_id === CMT_TAG) comments.push(row);
     else if(row.tmdb_id === RX_TAG) reactions.push(row);
     else if(row.tmdb_id === PV_TAG) planVotes.push(row);
+    else if(row.tmdb_id === CFG_TAG) continue;
     else movies.push(row);
   }
+}
+function getMaxRx(){
+  const row = rawMovies.find(r => r.id === RX_CFG_ID && r.tmdb_id === CFG_TAG);
+  const n = intOrNull(row?.runtime);
+  return (n !== null && n >= 1) ? n : DEFAULT_MAX_RX;
+}
+function rxCapLabel(n){
+  return n >= 999 ? '不限' : String(n);
+}
+function getRxCount(r){
+  if(!r) return 0;
+  // 兼容旧数据：旧记录 runtime 为 null，视作 1 个赞
+  if(r.runtime === null || r.runtime === undefined || r.runtime === '') return 1;
+  const n = Math.round(Number(r.runtime));
+  return Number.isFinite(n) && n > 0 ? n : 1;
 }
 function dataSignature(){
   return JSON.stringify([members, rawMovies, entries]);
@@ -1029,8 +1125,7 @@ async function syncAll(silent=false, force=false){
     return;
   }
   if(syncing) return;
-  // 若有正在后台提交的乐观更新，跳过静默拉取防止短暂覆盖
-  if(silent && (inFlightRx.size || inFlightPv.size || pendingCmtIds.size)) return;
+  if(silent && (rxDebounceTimers.size || inFlightRx.size || inFlightPv.size || pendingCmtIds.size)) return;
   syncing = true;
   if(!silent) $('syncBtn').textContent = '…';
   try{
@@ -1207,52 +1302,337 @@ function renderReviewBodyHTML(entry){
   return `<div class="detail-review">${esc(text)}${canRehide ? ` <button type="button" class="spoiler-tag" onclick="hideSpoiler('${esc(entry.id)}')">重新遮罩</button>` : ''}</div>`;
 }
 
-/* 点评区互动：不再给 input 写重复 id，避免隐藏页抢走输入内容 */
+/* ---------- 表情连点防抖同步 + 长按打开管理面板 ---------- */
+function spawnRxFloat(entryId, key, label='+1', isLimit=false){
+  document.querySelectorAll(`.interact-bar[data-eid="${CSS.escape(entryId)}"] .rx-btn[data-key="${key}"]`).forEach(btn=>{
+    if(isLimit){
+      btn.classList.remove('limit-hit');
+      void btn.offsetWidth;
+      btn.classList.add('limit-hit');
+    }else{
+      const pop = document.createElement('span');
+      pop.className = 'rx-pop';
+      pop.textContent = label;
+      btn.appendChild(pop);
+      setTimeout(()=>pop.remove(), 580);
+    }
+  });
+}
+
+function setLocalRxCount(entryId, key, count){
+  const rxId = `rx_${entryId}__${currentMemberId}__${key}`;
+  const idx = rawMovies.findIndex(r => r.id === rxId && r.tmdb_id === RX_TAG);
+  if(count <= 0){
+    if(idx >= 0) rawMovies.splice(idx, 1);
+  }else if(idx >= 0){
+    rawMovies[idx] = {...rawMovies[idx], runtime: count};
+  }else{
+    rawMovies.unshift({
+      id: rxId,
+      tmdb_id: RX_TAG,
+      title: entryId,
+      year: '',
+      runtime: count,
+      director: '',
+      genre: key,
+      cast_names: '',
+      poster: '',
+      overview: '',
+      added_by: currentMemberId,
+      created_at: Date.now()
+    });
+  }
+  splitRawMovies();
+  lastSignature = dataSignature();
+  if(!isCloud) saveLocalDemo();
+}
+
+function scheduleRxSync(entryId, key){
+  if(!isCloud) return;
+  const rxId = `rx_${entryId}__${currentMemberId}__${key}`;
+  if(rxDebounceTimers.has(rxId)){
+    clearTimeout(rxDebounceTimers.get(rxId));
+  }
+  const tid = setTimeout(()=>{
+    rxDebounceTimers.delete(rxId);
+    flushRxOne(rxId, entryId);
+  }, 420);
+  rxDebounceTimers.set(rxId, tid);
+}
+
+async function flushRxOne(rxId, entryId){
+  if(!isCloud) return;
+  if(inFlightRx.has(rxId)){
+    // 若上一个请求还在路上，完成后再核对同步一次
+    setTimeout(()=>flushRxOne(rxId, entryId), 180);
+    return;
+  }
+  const row = rawMovies.find(r => r.id === rxId && r.tmdb_id === RX_TAG) || null;
+  const snapshot = row ? {...row} : null;
+  inFlightRx.add(rxId);
+  try{
+    if(snapshot){
+      await sbReq('mlc_movies?on_conflict=id', {
+        method:'POST',
+        headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+        body:JSON.stringify(snapshot)
+      });
+    }else{
+      await sbReq('mlc_movies?id=eq.' + encodeURIComponent(rxId), {method:'DELETE'});
+    }
+  }catch(err){
+    toast('点赞同步失败：' + err.message, 3200);
+  }finally{
+    inFlightRx.delete(rxId);
+  }
+}
+
+function flushAllPendingRx(){
+  if(!rxDebounceTimers.size) return;
+  for(const [rxId, tid] of [...rxDebounceTimers.entries()]){
+    clearTimeout(tid);
+    rxDebounceTimers.delete(rxId);
+    const parts = rxId.replace(/^rx_/, '').split('__');
+    flushRxOne(rxId, parts[0] || '');
+  }
+}
+
+window.rxPointerDown = (entryId) => {
+  lpTriggered = false;
+  clearTimeout(lpTimer);
+  lpTimer = setTimeout(()=>{
+    lpTriggered = true;
+    openRxManageBoxes.add(entryId);
+    refreshInteractBars(entryId);
+    if(navigator.vibrate) try{ navigator.vibrate(25); }catch(e){}
+    toast('已打开回应管理，可 −1 或清零', 1800);
+  }, 480);
+};
+window.rxPointerEnd = () => {
+  clearTimeout(lpTimer);
+};
+
+window.tapReaction = (entryId, key) => {
+  if(lpTriggered){
+    lpTriggered = false;
+    return;
+  }
+  if(!requireLogin()) return;
+  const rxId = `rx_${entryId}__${currentMemberId}__${key}`;
+  const existing = rawMovies.find(r => r.id === rxId && r.tmdb_id === RX_TAG) || null;
+  const cur = getRxCount(existing);
+  const maxRx = getMaxRx();
+  const emoji = (RX_LIST.find(x=>x.key===key)?.emoji) || '';
+
+  if(cur >= maxRx){
+    spawnRxFloat(entryId, key, '', true);
+    toast(`${emoji} 已达单人上限（${rxCapLabel(maxRx)}）· 点「管理」可取消或减掉`, 2800, {
+      label: '管理',
+      onClick: () => {
+        openRxManageBoxes.add(entryId);
+        refreshInteractBars(entryId);
+      }
+    });
+    return;
+  }
+
+  const next = cur + 1;
+  setLocalRxCount(entryId, key, next);
+  refreshInteractBars(entryId);
+  spawnRxFloat(entryId, key, '+1');
+  scheduleRxSync(entryId, key);
+
+  const hint = maxRx >= 999 ? `${next}` : `${next}/${maxRx}`;
+  toast(`已点 ${emoji} (${hint})`, 3200, {
+    label: '撤销',
+    onClick: () => window.adjustReaction(entryId, key, -1)
+  });
+};
+
+window.adjustReaction = (entryId, key, delta) => {
+  if(!requireLogin()) return;
+  const rxId = `rx_${entryId}__${currentMemberId}__${key}`;
+  const existing = rawMovies.find(r => r.id === rxId && r.tmdb_id === RX_TAG) || null;
+  const cur = getRxCount(existing);
+  const maxRx = getMaxRx();
+  const next = delta === 0 ? 0 : Math.max(0, Math.min(maxRx >= 999 ? 9999 : maxRx, cur + delta));
+  const emoji = (RX_LIST.find(x=>x.key===key)?.emoji) || '';
+
+  setLocalRxCount(entryId, key, next);
+  if(!reactions.some(r => r.title === entryId)){
+    openRxManageBoxes.delete(entryId);
+  }
+  refreshInteractBars(entryId);
+  scheduleRxSync(entryId, key);
+  toast(next === 0 ? `已清空 ${emoji}` : `${emoji} 已改为 ${next}`, 1500);
+};
+
+window.clearAllMyReactions = entryId => {
+  if(!requireLogin()) return;
+  const mine = reactions.filter(r => r.title === entryId && r.added_by === currentMemberId);
+  if(!mine.length) return;
+  for(const r of mine){
+    setLocalRxCount(entryId, r.genre, 0);
+    scheduleRxSync(entryId, r.genre);
+  }
+  openRxManageBoxes.delete(entryId);
+  refreshInteractBars(entryId);
+  toast('已清空你在这条影评下的全部回应', 1800);
+};
+
+window.toggleRxManage = entryId => {
+  if(openRxManageBoxes.has(entryId)) openRxManageBoxes.delete(entryId);
+  else openRxManageBoxes.add(entryId);
+  refreshInteractBars(entryId);
+};
+
+/* ---------- 点评区互动：表情连点 + 回应管理 + 嵌套回复 ---------- */
+function renderCommentItemHTML(c, entryId, replyToMemberName){
+  const m = memberById(c.added_by);
+  const isPending = pendingCmtIds.has(c.id);
+  const canDel = !isPending && c.added_by === currentMemberId;
+  const curTarget = replyTargets.get(entryId);
+  const isTargeted = Boolean(curTarget && curTarget.commentId === c.id);
+  const replyPrefix = replyToMemberName ? `<span class="cmt-reply-to">回复 <span style="color:${esc(memberById(c.cast_names || '').color)}">${esc(replyToMemberName)}</span></span>` : '';
+
+  return `<div class="cmt-item ${isPending?'pending':''} ${isTargeted?'targeted':''}">
+    <div class="cmt-item-txt"><span style="color:${esc(m.color)}">${esc(m.name)}</span>${replyPrefix}：${esc(c.overview)}${isPending ? '<span class="cmt-pending-tag">发送中…</span>' : ''}</div>
+    <div class="cmt-ops">
+      ${!isPending ? `<button type="button" class="cmt-reply-btn" onclick="startReplyComment('${esc(entryId)}','${esc(c.id)}')">回复</button>` : ''}
+      ${canDel ? `<button type="button" class="cmt-del" title="删除回复" onclick="deleteComment('${esc(c.id)}','${esc(entryId)}')">×</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderCommentThreadsHTML(cmtList, entryId){
+  if(!cmtList.length) return '';
+  const byId = new Map(cmtList.map(c => [c.id, c]));
+
+  const getRootId = c => {
+    let cur = c;
+    const seen = new Set([c.id]);
+    while(cur.director && byId.has(cur.director) && !seen.has(cur.director)){
+      seen.add(cur.director);
+      cur = byId.get(cur.director);
+    }
+    return cur.id;
+  };
+
+  // 按根评论分组（最多 1 层缩进，手机上清晰不挤）
+  const threadMap = new Map();
+  const rootOrder = [];
+  for(const c of cmtList){
+    const rid = getRootId(c);
+    if(!threadMap.has(rid)){
+      threadMap.set(rid, []);
+      rootOrder.push(rid);
+    }
+    threadMap.get(rid).push(c);
+  }
+
+  return rootOrder.map(rid => {
+    const items = threadMap.get(rid);
+    const root = byId.get(rid) || items[0];
+    const replies = items.filter(x => x.id !== root.id);
+
+    let rootReplyName = '';
+    if(root.director && !byId.has(root.director) && root.cast_names){
+      rootReplyName = memberById(root.cast_names).name;
+    }
+    const rootHtml = renderCommentItemHTML(root, entryId, rootReplyName);
+
+    const repliesHtml = replies.length ? `<div class="cmt-replies">` + replies.map(r => {
+      const parent = r.director ? byId.get(r.director) : null;
+      const targetName = parent ? memberById(parent.added_by).name : (r.cast_names ? memberById(r.cast_names).name : '');
+      return renderCommentItemHTML(r, entryId, targetName);
+    }).join('') + `</div>` : '';
+
+    return `<div class="cmt-thread">${rootHtml}${repliesHtml}</div>`;
+  }).join('');
+}
+
 function renderInteractHTML(entry){
   if(!entry) return '';
   const eId = entry.id;
+  const maxRx = getMaxRx();
+
   const rxBtns = RX_LIST.map(item=>{
     const hit = reactions.filter(r=>r.title===eId && r.genre===item.key);
-    const mine = Boolean(currentMemberId && hit.some(r=>r.added_by===currentMemberId));
-    const names = hit.map(r=>memberById(r.added_by).name).join('、');
-    return `<button type="button" class="rx-btn ${mine?'active':''}" title="${esc(names ? names+' 点了赞' : '点一下回应')}" onclick="toggleReaction('${esc(eId)}','${item.key}')">${item.emoji}${hit.length ? `<small>${hit.length}</small>` : ''}</button>`;
+    const total = hit.reduce((a,r)=>a+getRxCount(r), 0);
+    const mineRow = currentMemberId ? hit.find(r=>r.added_by===currentMemberId) : null;
+    const mineCnt = getRxCount(mineRow);
+    const names = hit.map(r=>`${memberById(r.added_by).name}×${getRxCount(r)}`).join('、');
+    const mineHint = (mineCnt > 1 && maxRx > 1) ? `<span class="rx-mine">(我${mineCnt})</span>` : '';
+    return `<button type="button" class="rx-btn ${mineCnt>0?'active':''}" data-key="${item.key}" title="${esc(names ? names+' · 长按可管理' : '点击 +1，可连点')}" onpointerdown="rxPointerDown('${esc(eId)}')" onpointerup="rxPointerEnd()" onpointercancel="rxPointerEnd()" onpointerleave="rxPointerEnd()" onclick="tapReaction('${esc(eId)}','${item.key}')">${item.emoji}${total ? `<small>${total}</small>` : ''}${mineHint}</button>`;
   }).join('');
+
+  const entryRx = reactions.filter(r=>r.title===eId);
+  const myEntryRx = currentMemberId ? entryRx.filter(r=>r.added_by===currentMemberId) : [];
+  const isRxOpen = openRxManageBoxes.has(eId);
+  const hasAnyRx = entryRx.length > 0;
+
+  let rxPanelHtml = '';
+  if(isRxOpen && hasAnyRx){
+    const summaryParts = [];
+    for(const item of RX_LIST){
+      const hit = entryRx.filter(r=>r.genre===item.key);
+      if(!hit.length) continue;
+      const detail = hit.map(r=>`${memberById(r.added_by).name}×${getRxCount(r)}`).join('、');
+      summaryParts.push(`<span class="rx-summary-item">${item.emoji} ${esc(detail)}</span>`);
+    }
+    const myChipsHtml = myEntryRx.length ? myEntryRx.map(r=>{
+      const emoji = RX_LIST.find(x=>x.key===r.genre)?.emoji || '';
+      const cnt = getRxCount(r);
+      return `<span class="rx-my-chip">${emoji} ×${cnt}<button type="button" onclick="adjustReaction('${esc(eId)}','${r.genre}',-1)">−1</button><button type="button" class="clr" onclick="adjustReaction('${esc(eId)}','${r.genre}',0)">清零</button></span>`;
+    }).join('') : `<span class="sub">你还没有给这条点过表情。</span>`;
+
+    rxPanelHtml = `<div class="rx-panel">
+      <div class="rx-summary">${summaryParts.join('')}</div>
+      <div class="rx-my-title">
+        <span>我的回应（当前上限：${rxCapLabel(maxRx)}）</span>
+        ${myEntryRx.length ? `<button type="button" class="rx-clear-all" onclick="clearAllMyReactions('${esc(eId)}')">清空我全部</button>` : ''}
+      </div>
+      <div class="rx-my-list">${myChipsHtml}</div>
+    </div>`;
+  }
 
   const cmtList = comments
     .filter(c=>c.title===eId)
     .sort((a,b)=>(Number(a.created_at)||0)-(Number(b.created_at)||0));
   const isOpen = !closedCommentBoxes.has(eId);
+  const rTarget = replyTargets.get(eId) || null;
 
   let boxHtml = '';
   if(isOpen){
-    const itemsHtml = cmtList.map(c=>{
-      const m = memberById(c.added_by);
-      const isPending = pendingCmtIds.has(c.id);
-      const canDel = !isPending && c.added_by === currentMemberId;
-      return `<div class="cmt-item ${isPending?'pending':''}">
-        <div class="cmt-item-txt"><span style="color:${esc(m.color)}">${esc(m.name)}</span>：${esc(c.overview)}${isPending ? '<span class="cmt-pending-tag">发送中…</span>' : ''}</div>
-        ${canDel ? `<button type="button" class="cmt-del" title="删除回复" onclick="deleteComment('${esc(c.id)}','${esc(eId)}')">×</button>` : ''}
-      </div>`;
-    }).join('');
+    const threadsHtml = renderCommentThreadsHTML(cmtList, eId);
+    const replyingHtml = rTarget ? `<div class="cmt-replying">
+      <span class="cmt-replying-txt">回复 ${esc(memberById(rTarget.memberId).name)}：「${esc(rTarget.preview)}」</span>
+      <button type="button" onclick="cancelReplyComment('${esc(eId)}')">× 取消</button>
+    </div>` : '';
+    const ph = rTarget ? `回复 ${esc(memberById(rTarget.memberId).name)}…` : '写一句短回复…';
     boxHtml = `<div class="cmt-box">
-      ${itemsHtml}
-      <form class="cmt-form" onsubmit="submitComment(event,'${esc(eId)}')">
-        <input type="text" maxlength="200" placeholder="写一句短回复…" autocomplete="off">
-        <button type="submit">发送</button>
-      </form>
+      ${threadsHtml}
+      <div class="cmt-form-wrap">
+        ${replyingHtml}
+        <form class="cmt-form" onsubmit="submitComment(event,'${esc(eId)}')">
+          <input type="text" maxlength="200" placeholder="${ph}" autocomplete="off">
+          <button type="submit">发送</button>
+        </form>
+      </div>
     </div>`;
   }
 
   return `<div class="interact-bar" data-eid="${esc(eId)}">
     <div class="rx-row">
       ${rxBtns}
+      ${hasAnyRx ? `<button type="button" class="rx-manage-btn ${isRxOpen?'active':''}" onclick="toggleRxManage('${esc(eId)}')">${isRxOpen?'收起':'管理'}</button>` : ''}
       <button type="button" class="cmt-toggle" onclick="toggleCommentBox('${esc(eId)}')">💬 ${isOpen?'收起回复':'展开回复'}${cmtList.length ? ` (${cmtList.length})` : ''} ${isOpen?'▾':'▸'}</button>
     </div>
+    ${rxPanelHtml}
     ${boxHtml}
   </div>`;
 }
 
-/* 局部更新某条评价下的互动栏（保留其他草稿与焦点，不重绘整页） */
 function refreshInteractBars(entryId){
   const entry = entries.find(e => e.id === entryId);
   if(!entry) return;
@@ -1275,67 +1655,28 @@ function refreshInteractBars(entryId){
   });
 }
 
-/* 表情回应：乐观秒响应 + 防连点 + 失败自动回滚 */
-window.toggleReaction = async (entryId, key) => {
+window.startReplyComment = (entryId, commentId) => {
   if(!requireLogin()) return;
-  const rxId = `rx_${entryId}__${currentMemberId}__${key}`;
-  if(inFlightRx.has(rxId)) return;
-  inFlightRx.add(rxId);
-
-  const existing = rawMovies.find(r => r.id === rxId && r.tmdb_id === RX_TAG) || null;
-  const prevRow = existing ? {...existing} : null;
-  let newRow = null;
-
-  if(existing){
-    rawMovies = rawMovies.filter(r => r.id !== rxId);
-  }else{
-    newRow = {
-      id: rxId,
-      tmdb_id: RX_TAG,
-      title: entryId,
-      year: '',
-      runtime: null,
-      director: '',
-      genre: key,
-      cast_names: '',
-      poster: '',
-      overview: '',
-      added_by: currentMemberId,
-      created_at: Date.now()
-    };
-    rawMovies.unshift(newRow);
-  }
-  splitRawMovies();
-  lastSignature = dataSignature();
-  if(!isCloud) saveLocalDemo();
+  const c = comments.find(x => x.id === commentId);
+  if(!c) return;
+  closedCommentBoxes.delete(entryId);
+  replyTargets.set(entryId, {
+    commentId: c.id,
+    memberId: c.added_by,
+    preview: (c.overview || '').slice(0, 18)
+  });
   refreshInteractBars(entryId);
-
-  try{
-    if(isCloud){
-      if(prevRow){
-        await sbReq('mlc_movies?id=eq.' + encodeURIComponent(rxId), {method:'DELETE'});
-      }else{
-        await sbReq('mlc_movies?on_conflict=id', {
-          method:'POST',
-          headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
-          body:JSON.stringify(newRow)
-        });
-      }
-    }
-  }catch(err){
-    if(prevRow){
-      if(!rawMovies.some(r => r.id === rxId)) rawMovies.unshift(prevRow);
-    }else{
-      rawMovies = rawMovies.filter(r => r.id !== rxId);
-    }
-    splitRawMovies();
-    lastSignature = dataSignature();
-    if(!isCloud) saveLocalDemo();
-    refreshInteractBars(entryId);
-    toast('点赞同步失败：' + err.message, 3200);
-  }finally{
-    inFlightRx.delete(rxId);
+  const activeBar = [...document.querySelectorAll('.view.active .interact-bar')].find(el => el.dataset.eid === entryId);
+  const inp = activeBar?.querySelector('.cmt-form input');
+  if(inp){
+    inp.focus();
+    setTimeout(()=>inp.scrollIntoView({block:'nearest', behavior:'smooth'}), 60);
   }
+};
+
+window.cancelReplyComment = entryId => {
+  replyTargets.delete(entryId);
+  refreshInteractBars(entryId);
 };
 
 window.toggleCommentBox = entryId => {
@@ -1344,7 +1685,6 @@ window.toggleCommentBox = entryId => {
   refreshInteractBars(entryId);
 };
 
-/* 发送回复：直接读取当前 form 的 input + 乐观秒上屏 + 失败保留文字 */
 window.submitComment = async (ev, entryId) => {
   ev.preventDefault();
   if(!requireLogin()) return;
@@ -1355,15 +1695,16 @@ window.submitComment = async (ev, entryId) => {
   if(form.dataset.sending === '1') return;
   form.dataset.sending = '1';
 
+  const rTarget = replyTargets.get(entryId) || null;
   const newRow = {
     id: uid('cmt_'),
     tmdb_id: CMT_TAG,
     title: entryId,
     year: '',
     runtime: null,
-    director: '',
+    director: rTarget ? rTarget.commentId : '',
     genre: '',
-    cast_names: '',
+    cast_names: rTarget ? rTarget.memberId : '',
     poster: '',
     overview: txt,
     added_by: currentMemberId,
@@ -1371,6 +1712,7 @@ window.submitComment = async (ev, entryId) => {
   };
 
   if(inp) inp.value = '';
+  replyTargets.delete(entryId);
   pendingCmtIds.add(newRow.id);
   rawMovies.unshift(newRow);
   splitRawMovies();
@@ -1389,13 +1731,14 @@ window.submitComment = async (ev, entryId) => {
     }
     pendingCmtIds.delete(newRow.id);
     refreshInteractBars(entryId);
-    toast('回复已发送', 1500);
+    toast(rTarget ? '已回复' : '回复已发送', 1500);
   }catch(err){
     pendingCmtIds.delete(newRow.id);
     rawMovies = rawMovies.filter(r => r.id !== newRow.id);
     splitRawMovies();
     lastSignature = dataSignature();
     if(!isCloud) saveLocalDemo();
+    if(rTarget) replyTargets.set(entryId, rTarget);
     refreshInteractBars(entryId);
     document.querySelectorAll('.interact-bar').forEach(el => {
       if(el.dataset.eid === entryId){
@@ -1411,13 +1754,17 @@ window.submitComment = async (ev, entryId) => {
 
 window.deleteComment = async (commentId, entryId) => {
   if(!requireLogin()) return;
-  if(!confirm('删除这条回复？')) return;
+  const hasChildren = comments.some(c => c.director === commentId);
+  const msg = hasChildren ? '删除这条评论？（其他人对它的回复会保留）' : '删除这条回复？';
+  if(!confirm(msg)) return;
   const prevRow = rawMovies.find(r => r.id === commentId) || null;
   if(!prevRow) return;
   rawMovies = rawMovies.filter(r => r.id !== commentId);
   splitRawMovies();
   lastSignature = dataSignature();
   if(!isCloud) saveLocalDemo();
+  const target = replyTargets.get(entryId);
+  if(target && target.commentId === commentId) replyTargets.delete(entryId);
   refreshInteractBars(entryId || prevRow.title);
 
   try{
@@ -1699,7 +2046,7 @@ $('randomGoBtn').onclick = () => {
   if(randomPickedId) showDetail(randomPickedId);
 };
 
-/* 「计划」备忘录 + 举手投票（已改乐观秒响应） */
+/* 「计划」备忘录 + 举手投票 */
 function renderPlans(){
   let list = [...plans];
   if(scope !== 'all'){
@@ -2936,6 +3283,53 @@ function renderColorPicks(){
 }
 window.pickColor = c => { chosenColor = c; renderColorPicks(); };
 
+function syncRxCapUI(){
+  const cap = getMaxRx();
+  $('rxCapInput').value = cap;
+  $('rxCapCurrent').textContent = `当前：${rxCapLabel(cap)}`;
+  document.querySelectorAll('#rxCapPills .pill').forEach(b=>{
+    b.classList.toggle('active', Number(b.dataset.cap) === cap);
+  });
+}
+
+$('rxCapPills').onclick = e => {
+  const b = e.target.closest('button[data-cap]');
+  if(!b) return;
+  $('rxCapInput').value = b.dataset.cap;
+  document.querySelectorAll('#rxCapPills .pill').forEach(x=>x.classList.toggle('active', x===b));
+};
+
+$('saveRxCapBtn').onclick = async () => {
+  if(!requireLogin()) return;
+  const val = intOrNull($('rxCapInput').value);
+  if(val === null || val < 1 || val > 999){
+    alert('请输入 1 到 999 之间的整数（999 表示不限）。');
+    return;
+  }
+  const cfgRow = {
+    id: RX_CFG_ID,
+    tmdb_id: CFG_TAG,
+    title: 'rx_max',
+    year: '',
+    runtime: val,
+    director: '',
+    genre: '',
+    cast_names: '',
+    poster: '',
+    overview: '',
+    added_by: currentMemberId,
+    created_at: Date.now()
+  };
+  try{
+    await upsertMovieRow(cfgRow);
+    syncRxCapUI();
+    renderCurrentViewPartial();
+    toast(`点赞上限已更新为「${rxCapLabel(val)}」并同步给朋友`);
+  }catch(err){
+    alert('保存失败：' + err.message);
+  }
+};
+
 function openSettings(tab='profile'){
   const u = me();
   $('pName').value = u?.name || '';
@@ -2943,6 +3337,7 @@ function openSettings(tab='profile'){
   $('pPin').value = u?.pin || '';
   chosenColor = u?.color || COLORS[0];
   renderColorPicks();
+  syncRxCapUI();
   $('tmdbToken').value = localStorage.getItem(TOKEN_KEY) || '';
   const cfg = getCfg();
   let override = null;
@@ -3008,7 +3403,7 @@ $('clearCloudBtn').onclick = async () => {
 $('exportBtn').onclick = () => {
   const blob = new Blob([JSON.stringify({
     app: 'My Little Cinema Trio',
-    version: 8,
+    version: 9,
     exportedAt: new Date().toISOString(),
     members, movies: rawMovies, entries
   }, null, 2)], {type:'application/json'});
@@ -3216,7 +3611,7 @@ $('revFilters').onclick = e => {
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 $('backBtn').onclick = () => switchView('collection');
 $('reportYear').onchange = () => { reportStatExpandedTag = ''; renderReport(); };
-$('syncBtn').onclick = () => syncAll(false, false);
+$('syncBtn').onclick = () => { flushAllPendingRx(); syncAll(false, false); };
 
 $('calModeMonth').onclick = () => { calMode = 'month'; renderCalendar(); };
 $('calModeYear').onclick = () => { calMode = 'year'; renderCalendar(); };
@@ -3233,10 +3628,13 @@ $('prevMonth').onclick = () => { calMonth--; if(calMonth<0){ calMonth=11; calYea
 $('nextMonth').onclick = () => { calMonth++; if(calMonth>11){ calMonth=0; calYear++; } selectedDate=`${calYear}-${String(calMonth+1).padStart(2,'0')}-01`; renderCalendar(); };
 
 document.addEventListener('visibilitychange', () => {
-  if(!document.hidden && isCloud && (Date.now() - lastSyncAt > SYNC_COOLDOWN_MS)){
+  if(document.hidden){
+    flushAllPendingRx();
+  }else if(isCloud && (Date.now() - lastSyncAt > SYNC_COOLDOWN_MS)){
     syncAll(true, false);
   }
 });
+window.addEventListener('pagehide', flushAllPendingRx);
 
 (async function init(){
   await syncAll(true, true);
