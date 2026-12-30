@@ -23,8 +23,10 @@ header{min-height:62px;display:flex;align-items:center;justify-content:space-bet
 .brand span{color:white}
 .actions{display:flex;gap:6px;align-items:center}
 .small,.outline{border:1px solid #756044;background:transparent;color:var(--gold2);padding:7px 10px;font-size:11px;white-space:nowrap}
+.small:disabled,.outline:disabled{opacity:.35;cursor:not-allowed}
 .userchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);background:#2b251d;color:var(--gold2);padding:6px 10px;font-size:11px;white-space:nowrap}
 .udot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.udot.hollow{background:transparent!important;border:1.5px solid var(--gold);box-sizing:border-box}
 .banner{margin-top:12px;background:#2e261c;border:1px solid #7d6340;color:var(--gold2);padding:9px 12px;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.6}
 .banner button{background:none;border:1px solid var(--gold);color:var(--gold2);padding:4px 8px;font-size:10px;white-space:nowrap}
 .hero{margin-top:16px;min-height:205px;padding:26px 22px;background:linear-gradient(90deg,#1c1916 0%,rgba(28,25,22,.88) 60%,rgba(28,25,22,.3)),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=80') center/cover;border:1px solid #51422f}
@@ -55,7 +57,7 @@ h1 em{color:var(--gold2);font-weight:400}
 .nav button.active{color:var(--gold2);border-color:var(--gold)}
 .pills{display:flex;gap:6px;overflow:auto;margin:10px 0 14px}
 .pill{white-space:nowrap;border:1px solid var(--line);background:none;color:var(--muted);padding:7px 12px;font-size:11px}
-.pill.active{border-color:var(--gold);color:var(--gold2)}
+.pill.active{border-color:var(--gold);color:var(--gold2);background:#2e251b}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);min-width:0;cursor:pointer;transition:border-color .15s;display:flex;flex-direction:column}
 .card:hover{border-color:#98784d}
@@ -105,8 +107,10 @@ h1 em{color:var(--gold2);font-weight:400}
 .plan-row.done .plan-yr{background:#2a251f;border-color:#4d4337;color:var(--muted)}
 .plan-dt{color:var(--muted);font-size:12px;margin-right:5px}
 .plan-who{margin-right:2px}
-.plan-movie{color:var(--gold2)}
+.plan-movie{color:var(--gold2);cursor:pointer}
+.plan-movie:hover{text-decoration:underline}
 .plan-row.done .plan-movie{color:var(--muted)}
+.plan-detail-badge{display:inline-block;font-size:9px;color:var(--gold);border:1px solid #635139;padding:0 5px;margin-left:5px;line-height:1.5;vertical-align:middle}
 .plan-note{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 .plan-vote-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .vote-btn{display:inline-flex;align-items:center;gap:4px;background:#1c1916;border:1px solid #524535;color:#c9b89c;padding:3px 8px;font-size:10px}
@@ -115,13 +119,23 @@ h1 em{color:var(--gold2);font-weight:400}
 .plan-actions{display:flex;gap:4px;flex-shrink:0}
 .plan-actions button{background:none;border:1px solid #4d4234;color:#b8a78c;padding:4px 7px;font-size:10px}
 
+/* 详情页顶部导航（返回 + 上一部 / 下一部） */
+.detail-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0 4px}
+.detail-pn{display:flex;align-items:center;gap:6px}
+.detail-pn .small{padding:6px 10px;font-size:11px}
+
+/* 观看日期参考标签 */
+.date-refs{display:flex;flex-wrap:wrap;gap:6px}
+.date-ref-btn{display:inline-flex;align-items:center;gap:5px;background:#262019;border:1px solid #6e593e;color:var(--gold2);padding:5px 9px;font-size:11px}
+.date-ref-btn:hover,.date-ref-btn.active{background:#3a2f21;border-color:var(--gold)}
+
 /* 防剧透遮罩 */
 .spoiler-wrap{position:relative;margin-top:2px;border:1px dashed #69573f;background:#1c1814;padding:10px 11px;cursor:pointer;overflow:hidden}
 .spoiler-blur{filter:blur(6px);user-select:none;pointer-events:none;opacity:.55;max-height:76px;overflow:hidden}
 .spoiler-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(24,20,16,.38);color:var(--gold2);font-size:11px;letter-spacing:.5px;padding:6px;text-align:center}
 .spoiler-tag{display:inline-block;border:1px solid #6e5b42;color:var(--muted);background:none;font-size:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 
-/* 互动：表情回应 & 短回复 */
+/* 互动：表情回应 & 短回复（默认展开） */
 .interact-bar{margin-top:10px;padding-top:9px;border-top:1px dashed #3d352c}
 .rx-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .rx-btn{display:inline-flex;align-items:center;gap:3px;background:#1d1a16;border:1px solid #3f362c;color:#bfb2a0;padding:3px 7px;font-size:11px;line-height:1.2}
@@ -137,6 +151,22 @@ h1 em{color:var(--gold2);font-weight:400}
 .cmt-form input{flex:1;min-width:0;background:#15120f;border:1px solid #443a2e;color:var(--text);padding:6px 8px;font-size:11px;outline:none}
 .cmt-form input:focus{border-color:var(--gold)}
 .cmt-form button{background:var(--gold);color:#211b14;border:0;padding:6px 10px;font-size:11px;white-space:nowrap}
+
+/* 年度共性统计 */
+.stat-dim-panel{background:var(--panel);border:1px solid var(--line);padding:14px;margin-top:10px}
+.stat-dim-head{font-size:13px;color:var(--text);margin-bottom:10px;line-height:1.6}
+.stat-dim-head strong{color:var(--gold2);font-weight:500}
+.stat-dim-pills{display:flex;flex-wrap:wrap;gap:7px}
+.stat-dim-list{margin-top:13px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.stat-row{background:#1d1a16;border:1px solid #352e26;padding:9px 11px;cursor:pointer;transition:border-color .15s}
+.stat-row:hover,.stat-row.open{border-color:#8a6e46}
+.stat-row-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.stat-row-name{color:var(--text);overflow-wrap:anywhere}
+.stat-row-cnt{color:var(--gold2);font-size:11px;white-space:nowrap}
+.stat-row-bar{height:4px;background:#332b22;margin-top:6px;overflow:hidden}
+.stat-row-fill{height:100%;background:linear-gradient(90deg,#9c7b4d,#ebd5aa)}
+.stat-row-movies{margin-top:8px;padding-top:7px;border-top:1px dashed #3a3229;display:flex;flex-wrap:wrap;gap:6px}
+.stat-mv-chip{background:#28221b;border:1px solid #594934;color:var(--gold2);padding:3px 8px;font-size:11px}
 
 .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;color:#786e61;font:9px Georgia;letter-spacing:1px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:flex-end;justify-content:center;padding:10px}
@@ -163,14 +193,14 @@ textarea.field{min-height:90px;resize:vertical}
 .result small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.5}
 .result button{background:none;border:1px solid var(--gold);color:var(--gold2);padding:7px;font-size:10px;white-space:nowrap}
 .view{display:none}.view.active{display:block}
-.detail-hero{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:18px;background:linear-gradient(120deg,#30271d,#201c18);border:1px solid var(--line);margin-top:12px}
+.detail-hero{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:18px;background:linear-gradient(120deg,#30271d,#201c18);border:1px solid var(--line);margin-top:8px}
 .detail-poster{width:100%;max-height:330px;object-fit:cover;background:#151310}
 .detail-info h2{font-size:30px;font-weight:400;margin:8px 0}
 .detail-meta{font-size:11px;color:var(--gold2);line-height:2}
 .detail-review{white-space:pre-wrap;line-height:1.85;color:#ddd2c2;font-size:13px;overflow-wrap:anywhere}
 .detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 .section-title{font-size:18px;font-weight:400;margin:22px 0 10px}
-.back{background:none;border:0;color:var(--gold2);padding:12px 0 6px;font-size:12px}
+.back{background:none;border:0;color:var(--gold2);padding:6px 0;font-size:12px}
 .notes-grid{display:grid;gap:10px;margin-top:10px}
 .note-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px}
 .note-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -206,11 +236,15 @@ textarea.field{min-height:90px;resize:vertical}
 .rev-user-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0 8px}
 .rev-text{white-space:pre-wrap;line-height:1.8;font-size:13px;color:#e0d6c7;overflow-wrap:anywhere}
 
-/* 观影日历（月度 + 年度） */
+/* 观影日历（月度 + 年度 + 计划虚线方案A） */
 .mode-switch{display:inline-flex;border:1px solid var(--line);background:var(--panel)}
 .mode-switch button{background:none;border:0;color:var(--muted);padding:7px 12px;font-size:11px;white-space:nowrap}
 .mode-switch button.active{background:#342a1e;color:var(--gold2)}
-.calendar-top{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;gap:8px;flex-wrap:wrap}
+.cal-filter-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.cal-filter-row .pills{margin:0}
+.cal-legend{display:inline-flex;align-items:center;gap:12px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.cal-legend span{display:inline-flex;align-items:center;gap:4px}
+.calendar-top{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;gap:8px;flex-wrap:wrap}
 .calendar-top h3{font-weight:400;margin:0;font-size:20px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .dayname,.day{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:76px;padding:5px 4px;font-size:10px;min-width:0;overflow:hidden}
@@ -219,16 +253,24 @@ textarea.field{min-height:90px;resize:vertical}
 .day.today{background:#3a3023}
 .day.selected{outline:1px solid var(--gold);outline-offset:-2px}
 .day-head{display:flex;justify-content:space-between;align-items:center;gap:2px}
-.dots{display:inline-flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.dots{display:inline-flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .dot{display:inline-block;width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.dot.hollow{background:transparent!important;border:1.3px solid var(--gold);width:6px;height:6px;box-sizing:border-box}
 .day-films{display:flex;flex-direction:column;gap:2px;margin-top:2px;min-width:0}
 .day-film{display:flex;align-items:center;gap:2px;font-size:8.5px;line-height:1.25;color:#e0d6c6;min-width:0;overflow:hidden}
 .day-film-bar{width:2px;height:9px;flex-shrink:0;border-radius:1px}
 .day-film-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.day-film.plan{border:1px dashed var(--gold);border-radius:2px;background:rgba(25,22,18,.55);padding:0 2px;color:#b8ae9f;font-size:8px}
+.day-film.plan .plan-sq{font-size:7px;line-height:1;opacity:.85;flex-shrink:0}
 .day-more{font-size:8px;color:var(--gold);text-align:right;margin-top:1px}
 .calendar-list{margin-top:16px;background:var(--panel);border:1px solid var(--line);padding:12px}
 .calendar-list h4{font-weight:400;margin:0 0 9px;color:var(--gold2)}
 .calitem{padding:9px 0;border-top:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.calitem-left{display:flex;align-items:center;gap:7px;min-width:0;cursor:pointer;flex:1}
+.calitem-right{display:flex;align-items:center;gap:7px;white-space:nowrap;flex-shrink:0}
+.calitem.plan-item{color:#cfc5b7}
+.plan-tag-cal{display:inline-block;font-size:9px;line-height:1.35;padding:1px 5px;border:1px dashed var(--gold);color:#d7ccb9;background:rgba(25,22,18,.45);flex-shrink:0}
+.cal-edit-btn{background:none;border:1px solid #4d4234;color:#b8a78c;padding:2px 6px;font-size:10px}
 
 /* 年度日历时间线 */
 .year-timeline{background:var(--panel);border:1px solid var(--line)}
@@ -236,10 +278,11 @@ textarea.field{min-height:90px;resize:vertical}
 .yt-row:first-child{border-top:0}
 .yt-date{font-size:12px;color:var(--gold2);white-space:nowrap}
 .yt-date small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
-.yt-items{display:flex;flex-direction:column;gap:6px;min-width:0}
+.yt-items{display:flex;flex-direction:column;gap:7px;min-width:0}
 .yt-film{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-size:13px;min-width:0}
-.yt-film-left{display:flex;align-items:center;gap:7px;min-width:0;overflow-wrap:anywhere}
-.yt-film-right{color:var(--gold2);font-size:11px;white-space:nowrap}
+.yt-film.plan-item{color:#cfc5b7}
+.yt-film-left{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap;overflow-wrap:anywhere}
+.yt-film-right{color:var(--gold2);font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 
 /* 默契度 / 分歧榜 */
 .sync-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
@@ -263,9 +306,10 @@ textarea.field{min-height:90px;resize:vertical}
 .stab{border:1px solid var(--line);background:none;color:var(--muted);padding:7px 11px;font-size:11px;white-space:nowrap}
 .stab.active{border-color:var(--gold);color:var(--gold2);background:#2c251c}
 .spanel{display:none}.spanel.active{display:block}
-.color-picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.cpick{width:26px;height:26px;border-radius:50%;border:2px solid transparent}
-.cpick.active{border-color:white}
+.color-picks{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+.cpick{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.1);transition:transform .12s}
+.cpick:hover{transform:scale(1.08)}
+.cpick.active{border-color:white;box-shadow:0 0 0 2px #211e1a,0 0 0 4px var(--gold)}
 .report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:15px 0}
 .report-box{background:var(--panel);border:1px solid var(--line);padding:15px}
 .report-num{font:32px Georgia;color:var(--gold2)}
@@ -294,7 +338,10 @@ textarea.field{min-height:90px;resize:vertical}
   .day{min-height:66px;padding:3px 2px}
   .day-head{font-size:9px}
   .dot{width:4px;height:4px}
+  .dot.hollow{width:5px;height:5px;border-width:1.1px}
   .day-film{font-size:7.5px}
+  .day-film.plan{font-size:7px;padding:0 1px}
+  .day-film.plan .plan-sq{display:none}
   .day-film-bar{height:8px}
   .dayname{font-size:9px}
   .yt-row{grid-template-columns:86px 1fr;gap:9px;padding:10px 11px}
@@ -385,11 +432,23 @@ textarea.field{min-height:90px;resize:vertical}
       <div>
         <div class="eyebrow">WATCHING JOURNAL</div>
         <h2>观影日历</h2>
-        <div class="sub">把每一次观影，放回它发生的那一天。</div>
+        <div class="sub">实心记录已看，虚线标出计划观影档期。</div>
       </div>
       <div class="mode-switch">
         <button id="calModeMonth" class="active">月度</button>
         <button id="calModeYear">年度</button>
+      </div>
+    </div>
+
+    <div class="cal-filter-row">
+      <div class="pills" id="calFilters">
+        <button class="pill active" data-cfilter="all">全部</button>
+        <button class="pill" data-cfilter="watched">已看</button>
+        <button class="pill" data-cfilter="plan">计划</button>
+      </div>
+      <div class="cal-legend">
+        <span><i class="udot" style="background:var(--gold)"></i> 已看</span>
+        <span><i class="udot hollow"></i> 计划（虚线）</span>
       </div>
     </div>
 
@@ -452,7 +511,14 @@ textarea.field{min-height:90px;resize:vertical}
 
   <!-- 电影详情 -->
   <section class="view" id="detailView">
-    <button class="back" id="backBtn">← 返回电影记录</button>
+    <div class="detail-nav">
+      <button class="back" id="backBtn">← 返回电影记录</button>
+      <div class="detail-pn">
+        <button class="small" id="prevMovieBtn" type="button">‹ 上一部</button>
+        <span class="sub" id="detailPosLabel"></span>
+        <button class="small" id="nextMovieBtn" type="button">下一部 ›</button>
+      </div>
+    </div>
     <div id="detailContent"></div>
   </section>
 
@@ -541,6 +607,10 @@ textarea.field{min-height:90px;resize:vertical}
         <div class="row"><label>个人评分（0–10）</label><input class="field" id="rRating" type="number" min="0" max="10" step="0.5" placeholder="8.5"></div>
         <div class="row"><label>观看日期</label><input class="field" id="rDate" type="date"></div>
         <div class="row"><label>实际观看时长（分钟）</label><input class="field" id="rWatched" type="number" min="0" placeholder="可留空，默认用片长"></div>
+        <div class="row full" id="rDateRefsWrap" style="display:none">
+          <label>其他人填写的观看日期（点击直接填入）</label>
+          <div class="date-refs" id="rDateRefs"></div>
+        </div>
         <div class="row full"><label>我的观后感</label><textarea class="field" id="rReview" style="min-height:140px" placeholder="写下你的想法、喜欢的片段、或者想对朋友说的话……"></textarea></div>
       </div>
       <div class="formbuttons">
@@ -552,26 +622,55 @@ textarea.field{min-height:90px;resize:vertical}
   </div>
 </div>
 
-<!-- 添加 / 编辑计划 -->
+<!-- 添加 / 编辑计划（支持可选填写电影详细信息，默认选否，自动加入想看） -->
 <div class="modal" id="planModal">
-  <div class="dialog" style="width:min(480px,100%)">
+  <div class="dialog" style="width:min(580px,100%)">
     <div class="dialogtop">
       <h3 id="planModalTitle">新增观影计划</h3>
       <button class="x" id="planClose">×</button>
     </div>
     <form id="planForm">
       <input type="hidden" id="planId">
+      <input type="hidden" id="plTmdbId">
       <div class="formgrid">
-        <div class="row full"><label>提议电影 *</label><input class="field" id="plTitle" required placeholder="例如：公主新娘"></div>
+        <div class="row full"><label>提议电影 *（保存后会自动加入提议人的「想看」）</label><input class="field" id="plTitle" required placeholder="例如：公主新娘"></div>
         <div class="row"><label>提议人</label><select class="field" id="plWho"></select></div>
         <div class="row"><label>状态</label><select class="field" id="plDone"><option value="0">未看（□）</option><option value="1">已看（☑）</option></select></div>
         <div class="row full"><label>日期与时间 *</label><input class="field" id="plDateTime" type="datetime-local" required></div>
         <div class="row full"><label>备注（可选）</label><input class="field" id="plNote" placeholder="例如：周五晚上一起连麦看"></div>
+        <div class="row full">
+          <label>是否填写电影详细信息？（改为已看后自动跟随）</label>
+          <select class="field" id="plHasDetail">
+            <option value="0">否（仅记计划）</option>
+            <option value="1">是（填写或用 TMDB 拉取海报、导演等）</option>
+          </select>
+        </div>
+
+        <div id="plDetailWrap" class="row full" style="display:none;gap:9px">
+          <div class="sep" style="margin-top:2px">电影详细信息（可选）</div>
+          <div>
+            <div class="searchbar" style="margin:0">
+              <input class="field" id="plTmdbQuery" placeholder="用 TMDB 搜索自动填详情…">
+              <button class="gold" id="plTmdbSearchBtn" type="button">搜索</button>
+            </div>
+            <div class="sub" id="plSearchHint" style="margin-top:4px">需在「设置 → TMDB 搜索」填写 Token，也可以直接手动填下面字段。</div>
+            <div class="results" id="plTmdbResults"></div>
+          </div>
+          <div class="formgrid">
+            <div class="row"><label>上映年份</label><input class="field" id="plYear" type="number" min="1888" max="2100" placeholder="2022"></div>
+            <div class="row"><label>片长（分钟）</label><input class="field" id="plRuntime" type="number" min="1" placeholder="120"></div>
+            <div class="row"><label>导演</label><input class="field" id="plDirector" placeholder="导演"></div>
+            <div class="row"><label>类型</label><input class="field" id="plGenre" placeholder="悬疑 / 剧情"></div>
+            <div class="row full"><label>主演</label><input class="field" id="plCast" placeholder="主演"></div>
+            <div class="row full"><label>海报图片网址</label><input class="field" id="plPoster" type="url" placeholder="https://..."></div>
+            <div class="row full"><label>电影简介</label><textarea class="field" id="plOverview" placeholder="电影简介"></textarea></div>
+          </div>
+        </div>
       </div>
       <div class="formbuttons">
         <button type="button" class="danger" id="plDeleteBtn" style="margin-right:auto;display:none">删除这条</button>
         <button type="button" class="small" id="planCancel">取消</button>
-        <button class="gold" type="submit">保存计划</button>
+        <button class="gold" type="submit" id="planSaveBtn">保存计划</button>
       </div>
     </form>
   </div>
@@ -627,7 +726,7 @@ textarea.field{min-height:90px;resize:vertical}
         <div class="row"><label>昵称</label><input class="field" id="pName" maxlength="16" placeholder="比如：鱿鱼卷"></div>
         <div class="row"><label>头像符号（1–2个字或表情）</label><input class="field" id="pBadge" maxlength="2" placeholder="鱿"></div>
         <div class="row full">
-          <label>专属颜色</label>
+          <label>专属颜色（24 色可选）</label>
           <div class="color-picks" id="colorPicks"></div>
         </div>
         <div class="row full"><label>我的登录密码（可选，留空表示免密切换；请勿使用常用密码）</label><input class="field" id="pPin" type="text" inputmode="numeric" maxlength="12" placeholder="例如：1234"></div>
@@ -700,7 +799,14 @@ const LOCAL_DEMO_KEY = 'mlc-shared-demo-v1';
 const LOCAL_CFG_KEY = 'mlc-supabase-override';
 const ME_KEY = 'mlc-current-member';
 const TOKEN_KEY = 'mlc-tmdb-token';
-const COLORS = ['#c9a66b','#7fa89b','#b97865','#8fa3c4','#b68fb4','#d4976a','#9cb37e'];
+const COLORS = [
+  '#c9a66b','#e5c589','#d4976a','#e08a6d',
+  '#b97865','#c96b6b','#d96b82','#e88ca5',
+  '#f2a6bd','#d991c7','#c47eb8','#b68fb4',
+  '#9b7ec9','#8372c4','#a998e0','#7f8fc4',
+  '#8fa3c4','#6ea4c4','#7fa8b8','#7fa89b',
+  '#6fb396','#9cb37e','#b5bf6e','#b8b0a2'
+];
 const SYNC_COOLDOWN_MS = 30000;
 
 const DEFAULT_MEMBERS = [
@@ -722,11 +828,14 @@ let currentMemberId = localStorage.getItem(ME_KEY) || '';
 let scope = 'all';
 let filter = '全部';
 let revFilter = 'all';
-let calMode = 'month';
+let calMode = 'month';   // 'month' | 'year'
+let calFilter = 'all';   // 'all' | 'watched' | 'plan'
 let calYearAsc = true;
 let currentView = 'collection';
 let detailMovieId = '';
+let lastMovieListIds = [];
 let pendingMemberId = '';
+let pendingPlanMovieId = '';
 let pendingPlanTitle = '';
 let randomPickedId = '';
 let randomTimer = null;
@@ -734,17 +843,18 @@ let chosenColor = COLORS[0];
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 let selectedDate = todayStr();
+let reportStatDim = '';
+let reportStatExpandedTag = '';
 let isCloud = false;
 let syncing = false;
 let lastSyncAt = 0;
 let lastSignature = '';
 
 const revealedSpoilers = new Set();
-const openCommentBoxes = new Set();
+const closedCommentBoxes = new Set();
 
 const $ = id => document.getElementById(id);
 
-/* 自动生成高清 PNG 图标给 iOS 主屏幕使用（无需额外图片文件） */
 (function initAppIcon(){
   try{
     const c = document.createElement('canvas');
@@ -780,6 +890,16 @@ function parseLocalDT(str){
   const m = String(str).match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{1,2}))?/);
   if(!m) return null;
   return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]), Number(m[4]||0), Number(m[5]||0));
+}
+function getPlanDateStr(p){
+  const d = parseLocalDT(p?.director) || (p?.created_at ? new Date(Number(p.created_at)) : null);
+  if(!d || isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function getPlanTimeStr(p){
+  const m = String(p?.director||'').match(/[T ](\d{1,2}):(\d{1,2})/);
+  if(!m) return '';
+  return `${String(m[1]).padStart(2,'0')}:${String(m[2]).padStart(2,'0')}`;
 }
 function weekdayCN(d){ return '周' + ['日','一','二','三','四','五','六'][d.getDay()]; }
 function uid(p='m'){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
@@ -817,7 +937,6 @@ function anyModalOpen(){
   return Boolean(document.querySelector('.modal.show'));
 }
 
-/* 可视化 5 星组件（由 0-10 分换算） */
 function renderStars(score10){
   const val = Math.max(0, Math.min(5, Number(score10) / 2));
   const gid = 'sg' + Math.random().toString(36).slice(2,7);
@@ -1027,7 +1146,26 @@ function requireLogin(){
   return true;
 }
 
-/* 判断某条他人观后感是否需要防剧透打码 */
+function findLinkedMovieForPlan(plan){
+  if(!plan) return null;
+  if(plan.cast_names){
+    const byId = movieById(plan.cast_names);
+    if(byId) return byId;
+  }
+  const cleanTitle = String(plan.title||'').replace(/^[《「]|[》」]$/g,'').trim().toLowerCase();
+  if(!cleanTitle) return null;
+  return movies.find(m => m.title.trim().toLowerCase() === cleanTitle) || null;
+}
+
+window.openPlanFromCalendar = planId => {
+  const p = plans.find(x=>x.id===planId);
+  if(!p) return;
+  const linked = findLinkedMovieForPlan(p);
+  if(linked) showDetail(linked.id);
+  else openPlanModal(p.id);
+};
+
+/* 防剧透遮罩 */
 function shouldBlurReview(entry){
   if(!entry || !(entry.review||'').trim()) return false;
   if(!currentMemberId || entry.member_id === currentMemberId) return false;
@@ -1057,7 +1195,7 @@ function renderReviewBodyHTML(entry){
   return `<div class="detail-review">${esc(text)}${canRehide ? ` <button type="button" class="spoiler-tag" onclick="hideSpoiler('${esc(entry.id)}')">重新遮罩</button>` : ''}</div>`;
 }
 
-/* 点评区互动：表情回应 + 短回复 */
+/* 点评区互动：表情回应 + 短回复（默认展开，点一下收起） */
 function renderInteractHTML(entry){
   if(!entry) return '';
   const eId = entry.id;
@@ -1071,7 +1209,7 @@ function renderInteractHTML(entry){
   const cmtList = comments
     .filter(c=>c.title===eId)
     .sort((a,b)=>(Number(a.created_at)||0)-(Number(b.created_at)||0));
-  const isOpen = openCommentBoxes.has(eId);
+  const isOpen = !closedCommentBoxes.has(eId);
 
   let boxHtml = '';
   if(isOpen){
@@ -1084,7 +1222,7 @@ function renderInteractHTML(entry){
       </div>`;
     }).join('');
     boxHtml = `<div class="cmt-box">
-      ${itemsHtml || '<div class="sub" style="padding:2px 0">还没有回复，来留一句话吧～</div>'}
+      ${itemsHtml}
       <form class="cmt-form" onsubmit="submitComment(event,'${esc(eId)}')">
         <input id="cmtin-${esc(eId)}" maxlength="200" placeholder="写一句短回复…">
         <button type="submit">发送</button>
@@ -1095,7 +1233,7 @@ function renderInteractHTML(entry){
   return `<div class="interact-bar">
     <div class="rx-row">
       ${rxBtns}
-      <button type="button" class="cmt-toggle" onclick="toggleCommentBox('${esc(eId)}')">💬 回复${cmtList.length ? ` (${cmtList.length})` : ''}</button>
+      <button type="button" class="cmt-toggle" onclick="toggleCommentBox('${esc(eId)}')">💬 ${isOpen?'收起回复':'展开回复'}${cmtList.length ? ` (${cmtList.length})` : ''} ${isOpen?'▾':'▸'}</button>
     </div>
     ${boxHtml}
   </div>`;
@@ -1131,12 +1269,9 @@ window.toggleReaction = async (entryId, key) => {
 };
 
 window.toggleCommentBox = entryId => {
-  if(openCommentBoxes.has(entryId)) openCommentBoxes.delete(entryId);
-  else openCommentBoxes.add(entryId);
+  if(closedCommentBoxes.has(entryId)) closedCommentBoxes.delete(entryId);
+  else closedCommentBoxes.add(entryId);
   renderCurrentViewPartial();
-  if(openCommentBoxes.has(entryId)){
-    setTimeout(()=>{ const el = document.getElementById('cmtin-' + entryId); if(el) el.focus(); }, 30);
-  }
 };
 
 window.submitComment = async (ev, entryId) => {
@@ -1160,7 +1295,7 @@ window.submitComment = async (ev, entryId) => {
       added_by: currentMemberId,
       created_at: Date.now()
     });
-    openCommentBoxes.add(entryId);
+    closedCommentBoxes.delete(entryId);
     renderCurrentViewPartial();
     toast('回复已发送');
   }catch(err){
@@ -1183,6 +1318,7 @@ window.deleteComment = async commentId => {
 function renderCurrentViewPartial(){
   if(currentView === 'detail') renderDetail();
   else if(currentView === 'reviews') renderReviews();
+  else if(currentView === 'calendar') renderCalendar();
   else renderCollection();
 }
 
@@ -1300,6 +1436,8 @@ function renderCollection(){
     return (Number(b.created_at)||0) - (Number(a.created_at)||0);
   });
 
+  lastMovieListIds = list.map(m => m.id);
+
   const emptyMsg = filter === '想看'
     ? '这里还没有想看的电影。<br>点击「＋ 添加电影」，把你们想看的电影放进来吧。'
     : filter === '已看'
@@ -1311,7 +1449,6 @@ function renderCollection(){
     return;
   }
 
-  /* 「想看」使用轻量简化清单布局 */
   if(filter === '想看'){
     $('movieContainer').innerHTML = `<div class="want-list">` + list.map(mv=>{
       const mEntries = entriesOfMovie(mv.id);
@@ -1327,15 +1464,14 @@ function renderCollection(){
           ${whoHtml ? `<div class="want-who">${whoHtml}</div>` : ''}
         </div>
         <div class="want-ops" onclick="event.stopPropagation()">
-          <button onclick="quickToggleWatched('${esc(mv.id)}')">${myEntry?.status==='已看'?'改想看':'我已看'}</button>
-          <button onclick="openReviewModal('${esc(mv.id)}')">写我评</button>
+          ${myEntry?.status !== '已看' ? `<button onclick="markWatched('${esc(mv.id)}')">我已看</button>` : ''}
+          <button onclick="openReviewModal('${esc(mv.id)}')">${myEntry?.review ? '编辑我评' : '写我评'}</button>
         </div>
       </div>`;
     }).join('') + `</div>`;
     return;
   }
 
-  /* 「全部」和「已看」保持复古海报墙布局 */
   $('movieContainer').innerHTML = `<div class="grid">` + list.map(mv=>{
     const mEntries = entriesOfMovie(mv.id);
     const myEntry = currentMemberId ? mEntries.find(e=>e.member_id===currentMemberId) : null;
@@ -1372,7 +1508,7 @@ function renderCollection(){
         <div class="mini-members">${chips}</div>
         <div class="cardactions" onclick="event.stopPropagation()">
           <button onclick="openReviewModal('${esc(mv.id)}')">${myEntry?.review ? '编辑我评' : '写我评'}</button>
-          <button onclick="quickToggleWatched('${esc(mv.id)}')">${myEntry?.status==='已看' ? '改想看' : '我已看'}</button>
+          ${myEntry?.status !== '已看' ? `<button onclick="markWatched('${esc(mv.id)}')">我已看</button>` : ''}
         </div>
       </div>
     </article>`;
@@ -1443,11 +1579,11 @@ $('randomGoBtn').onclick = () => {
   if(randomPickedId) showDetail(randomPickedId);
 };
 
-/* 「计划」备忘录 + 举手投票 + 一键转已看 */
+/* 「计划」备忘录 + 举手投票 + 可选详情 + 自动加入想看 */
 function renderPlans(){
   let list = [...plans];
   if(scope !== 'all'){
-    list = list.filter(p => p.added_by === scope);
+    list = list.filter(p => p.added_by === scope || planVotes.some(v => v.title === p.id && v.added_by === scope));
   }
   list.sort((a,b)=>{
     const ta = (parseLocalDT(a.director)?.getTime()) ?? Number(a.created_at) ?? 0;
@@ -1469,6 +1605,8 @@ function renderPlans(){
     const who = memberById(p.added_by);
     const done = (p.year === '1');
     const cleanTitle = String(p.title||'').replace(/^[《「]|[》」]$/g,'');
+    const linked = findLinkedMovieForPlan(p);
+    const hasRich = linked && Boolean(linked.year || linked.poster || linked.director || linked.genre || linked.runtime);
 
     const pVotes = planVotes.filter(v=>v.title===p.id);
     const iVoted = Boolean(currentMemberId && pVotes.some(v=>v.added_by===currentMemberId));
@@ -1478,13 +1616,15 @@ function renderPlans(){
     }).join('');
     const voteNames = pVotes.map(v=>memberById(v.added_by).name).join('、');
 
+    const movieClick = linked ? `onclick="showDetail('${esc(linked.id)}')" title="点击查看电影详情"` : '';
+
     return `<div class="plan-row ${done?'done':''}">
       <button type="button" class="plan-check ${done?'checked':''}" onclick="togglePlanDone('${esc(p.id)}')" aria-label="标记完成">${done?'✓':''}</button>
       <div class="plan-body">
         <div class="plan-text ${done?'struck':''}">
           ${showYr ? `<span class="plan-yr">${yr}年</span>` : ''}
           <span class="plan-dt">${esc(dtText)}</span>
-          <span class="plan-who" style="color:${done?'inherit':esc(who.color)}">${esc(who.name)}</span>提议<span class="plan-movie">《${esc(cleanTitle)}》</span>
+          <span class="plan-who" style="color:${done?'inherit':esc(who.color)}">${esc(who.name)}</span>提议<span class="plan-movie" ${movieClick}>《${esc(cleanTitle)}》</span>${hasRich ? '<span class="plan-detail-badge">含详情</span>' : ''}
           ${p.overview ? `<span class="plan-note">${esc(p.overview)}</span>` : ''}
         </div>
         <div class="plan-vote-row">
@@ -1496,13 +1636,13 @@ function renderPlans(){
         <button type="button" onclick="openPlanModal('${esc(p.id)}')">编辑</button>
       </div>
     </div>`;
-  }).join('') : `<div class="empty" style="border:0;padding:24px 8px">还没有观影计划。<br>点击右上角「＋ 添加计划」，记下谁提议了哪部电影吧。</div>`;
+  }).join('') : `<div class="empty" style="border:0;padding:24px 8px">还没有观影计划。<br>点击右上角「＋ 添加计划」，记下谁提议了哪部电影吧（会自动加入「想看」并在日历里虚线显示）。</div>`;
 
   $('planPanel').innerHTML = `
     <div class="plan-head">
       <div>
         <h3>观影计划录</h3>
-        <div class="sub">点「✋ 我也想看」举手投票；勾一下表示已看，还能一键转写观后感。</div>
+        <div class="sub">添加计划会自动加入「想看」并在日历虚线显示；点「✋ 我也想看」举手投票。</div>
       </div>
       <button class="gold" type="button" onclick="openPlanModal('')">＋ 添加计划</button>
     </div>
@@ -1534,15 +1674,24 @@ window.togglePlanVote = async planId => {
       });
     }
     renderPlans();
+    if(currentView === 'calendar') renderCalendar();
   }catch(err){
     alert('投票失败：' + err.message);
   }
 };
 
+function syncPlanDetailVisibility(){
+  $('plDetailWrap').style.display = $('plHasDetail').value === '1' ? 'flex' : 'none';
+}
+$('plHasDetail').onchange = syncPlanDetailVisibility;
+
 window.openPlanModal = id => {
   if(!requireLogin()) return;
   const p = id ? plans.find(x=>x.id===id) : null;
+  const linked = p ? findLinkedMovieForPlan(p) : null;
   $('planForm').reset();
+  $('plTmdbResults').innerHTML = '';
+  $('plSearchHint').textContent = '需在「设置 → TMDB 搜索」填写 Token，也可以直接手动填下面字段。';
   $('plWho').innerHTML = members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
   $('planId').value = p?.id || '';
   $('planModalTitle').textContent = p ? '编辑观影计划' : '新增观影计划';
@@ -1551,6 +1700,16 @@ window.openPlanModal = id => {
   $('plDone').value = (p?.year === '1') ? '1' : '0';
   $('plDateTime').value = p?.director || nowDateTimeLocal();
   $('plNote').value = p?.overview || '';
+  $('plHasDetail').value = '0';
+  syncPlanDetailVisibility();
+  $('plTmdbId').value = linked?.tmdb_id || '';
+  $('plYear').value = linked?.year || '';
+  $('plRuntime').value = linked?.runtime || '';
+  $('plDirector').value = linked?.director || '';
+  $('plGenre').value = linked?.genre || '';
+  $('plCast').value = linked?.cast_names || '';
+  $('plPoster').value = linked?.poster || '';
+  $('plOverview').value = linked?.overview || '';
   $('plDeleteBtn').style.display = p ? 'inline-block' : 'none';
   $('planModal').classList.add('show');
 };
@@ -1561,44 +1720,133 @@ $('planModal').onclick = e => { if(e.target===$('planModal')) closePlanModal(); 
 $('planForm').onsubmit = async e => {
   e.preventDefault();
   if(!requireLogin()) return;
-  const existingId = $('planId').value;
+  const existingPlanId = $('planId').value;
+  const oldPlan = existingPlanId ? plans.find(x=>x.id===existingPlanId) : null;
   const dtStr = $('plDateTime').value || nowDateTimeLocal();
   const dt = parseLocalDT(dtStr) || new Date();
+  const dateOnly = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
   const title = $('plTitle').value.trim().replace(/^[《「]|[》」]$/g,'');
   if(!title) return;
-  const row = {
-    id: existingId || uid('plan_'),
-    tmdb_id: PLAN_TAG,
-    title,
-    year: $('plDone').value === '1' ? '1' : '0',
-    runtime: null,
-    director: dtStr,
-    genre: '',
-    cast_names: '',
-    poster: '',
-    overview: $('plNote').value.trim(),
-    added_by: $('plWho').value || currentMemberId,
-    created_at: dt.getTime()
-  };
+  const proposerId = $('plWho').value || currentMemberId;
+  const doneVal = $('plDone').value === '1' ? '1' : '0';
+  const hasDetail = $('plHasDetail').value === '1';
+
+  $('planSaveBtn').disabled = true;
   try{
+    const enteredTmdbId = hasDetail ? $('plTmdbId').value.trim() : '';
+    let linkedMv = oldPlan ? findLinkedMovieForPlan(oldPlan) : null;
+    if(!linkedMv && enteredTmdbId){
+      linkedMv = movies.find(x=>x.tmdb_id && String(x.tmdb_id) === String(enteredTmdbId)) || null;
+    }
+    if(!linkedMv){
+      linkedMv = movies.find(x=>x.title.trim().toLowerCase() === title.toLowerCase()) || null;
+    }
+
+    let movieId = linkedMv?.id || uid('mv');
+    if(!linkedMv){
+      const newMv = {
+        id: movieId,
+        tmdb_id: enteredTmdbId,
+        title,
+        year: hasDetail ? $('plYear').value.trim() : '',
+        runtime: hasDetail ? intOrNull($('plRuntime').value) : null,
+        director: hasDetail ? $('plDirector').value.trim() : '',
+        genre: hasDetail ? $('plGenre').value.trim() : '',
+        cast_names: hasDetail ? $('plCast').value.trim() : '',
+        poster: hasDetail ? $('plPoster').value.trim() : '',
+        overview: hasDetail ? $('plOverview').value.trim() : '',
+        added_by: proposerId,
+        created_at: Date.now()
+      };
+      await upsertMovieRow(newMv);
+      linkedMv = newMv;
+    }else if(hasDetail){
+      const updatedMv = {
+        ...linkedMv,
+        tmdb_id: enteredTmdbId || linkedMv.tmdb_id || '',
+        year: $('plYear').value.trim() || linkedMv.year || '',
+        runtime: intOrNull($('plRuntime').value) ?? linkedMv.runtime ?? null,
+        director: $('plDirector').value.trim() || linkedMv.director || '',
+        genre: $('plGenre').value.trim() || linkedMv.genre || '',
+        cast_names: $('plCast').value.trim() || linkedMv.cast_names || '',
+        poster: $('plPoster').value.trim() || linkedMv.poster || '',
+        overview: $('plOverview').value.trim() || linkedMv.overview || ''
+      };
+      await upsertMovieRow(updatedMv);
+      linkedMv = updatedMv;
+    }
+
+    const existingEntry = entryFor(movieId, proposerId);
+    if(doneVal === '1'){
+      if(!existingEntry){
+        await upsertEntry({
+          id: `${movieId}__${proposerId}`,
+          movie_id: movieId,
+          member_id: proposerId,
+          status: '已看',
+          rating: null,
+          watch_date: dateOnly,
+          watched_mins: linkedMv.runtime ?? null,
+          review: '',
+          updated_at: Date.now()
+        });
+      }else if(existingEntry.status !== '已看'){
+        await upsertEntry({
+          ...existingEntry,
+          status: '已看',
+          watch_date: existingEntry.watch_date || dateOnly,
+          watched_mins: existingEntry.watched_mins ?? linkedMv.runtime ?? null,
+          updated_at: Date.now()
+        });
+      }
+    }else if(!existingEntry){
+      await upsertEntry({
+        id: `${movieId}__${proposerId}`,
+        movie_id: movieId,
+        member_id: proposerId,
+        status: '想看',
+        rating: null,
+        watch_date: '',
+        watched_mins: null,
+        review: '',
+        updated_at: Date.now()
+      });
+    }
+
+    const row = {
+      id: existingPlanId || uid('plan_'),
+      tmdb_id: PLAN_TAG,
+      title,
+      year: doneVal,
+      runtime: null,
+      director: dtStr,
+      genre: '',
+      cast_names: movieId,
+      poster: '',
+      overview: $('plNote').value.trim(),
+      added_by: proposerId,
+      created_at: dt.getTime()
+    };
     await upsertMovieRow(row);
     closePlanModal();
-    renderCollection();
-    toast(existingId ? '计划已更新' : '计划已记下');
+    renderAll();
+    toast(existingPlanId ? '计划已更新' : '计划已记下，并自动加入「想看」');
   }catch(err){
     alert('保存失败：' + err.message);
+  }finally{
+    $('planSaveBtn').disabled = false;
   }
 };
 
 $('plDeleteBtn').onclick = async () => {
   const id = $('planId').value;
-  if(!id || !confirm('确定删除这条计划吗？')) return;
+  if(!id || !confirm('确定删除这条计划吗？（已自动加入片库的电影会保留）')) return;
   try{
     const relatedVotes = planVotes.filter(v=>v.title===id);
     await removeMovieRow(id);
     for(const v of relatedVotes){ try{ await removeMovieRow(v.id); }catch(_){} }
     closePlanModal();
-    renderCollection();
+    renderAll();
     toast('已删除计划');
   }catch(err){
     alert('删除失败：' + err.message);
@@ -1611,14 +1859,35 @@ window.togglePlanDone = async id => {
   if(!p) return;
   const nextDone = p.year === '1' ? '0' : '1';
   try{
-    await upsertMovieRow({...p, year: nextDone});
-    renderCollection();
+    let linked = findLinkedMovieForPlan(p);
+    const cleanTitle = String(p.title||'').replace(/^[《「]|[》」]$/g,'');
+    if(nextDone === '1' && !linked){
+      const newMv = {
+        id: uid('mv'),
+        tmdb_id: '',
+        title: cleanTitle,
+        year: '',
+        runtime: null,
+        director: '',
+        genre: '',
+        cast_names: '',
+        poster: '',
+        overview: '',
+        added_by: p.added_by || currentMemberId,
+        created_at: Date.now()
+      };
+      await upsertMovieRow(newMv);
+      linked = newMv;
+    }
+    await upsertMovieRow({...p, year: nextDone, cast_names: linked?.id || p.cast_names || ''});
+    renderAll();
     if(nextDone === '1'){
-      pendingPlanTitle = String(p.title||'').replace(/^[《「]|[》」]$/g,'');
-      const existing = movies.find(m=>m.title.trim().toLowerCase() === pendingPlanTitle.trim().toLowerCase());
-      $('planDoneText').textContent = existing
-        ? `已经划掉《${pendingPlanTitle}》啦！片库里已经有这部电影，要不要顺手去打个分、写两句观后感？`
-        : `已经划掉《${pendingPlanTitle}》啦！要不要顺手把它加入「电影记录」，顺便打分和写观后感？`;
+      pendingPlanMovieId = linked?.id || '';
+      pendingPlanTitle = cleanTitle;
+      const hasInfo = linked && Boolean(linked.year || linked.poster || linked.director);
+      $('planDoneText').textContent = hasInfo
+        ? `已经划掉《${cleanTitle}》啦！之前填的电影资料已自动跟随，要不要顺手去打个分、写两句观后感？`
+        : `已经划掉《${cleanTitle}》啦！要不要顺手去给它打分、写两句观后感？`;
       $('planDoneModal').classList.add('show');
     }else{
       toast('已取消打勾');
@@ -1632,24 +1901,57 @@ $('planDoneClose').onclick = $('planDoneSkip').onclick = () => $('planDoneModal'
 $('planDoneModal').onclick = e => { if(e.target===$('planDoneModal')) $('planDoneModal').classList.remove('show'); };
 $('planDoneGo').onclick = () => {
   $('planDoneModal').classList.remove('show');
-  const t = pendingPlanTitle.trim();
-  const existing = movies.find(m=>m.title.trim().toLowerCase() === t.toLowerCase());
-  if(existing){
-    showDetail(existing.id);
-    openReviewModal(existing.id);
+  const mv = pendingPlanMovieId ? movieById(pendingPlanMovieId) : movies.find(m=>m.title.trim().toLowerCase() === pendingPlanTitle.trim().toLowerCase());
+  if(mv){
+    showDetail(mv.id);
+    openReviewModal(mv.id);
   }else{
     openMovieModal('');
-    $('fTitle').value = t;
-    $('tmdbQuery').value = t;
+    $('fTitle').value = pendingPlanTitle;
+    $('tmdbQuery').value = pendingPlanTitle;
     $('fStatus').value = '已看';
     $('fDate').value = todayStr();
   }
 };
 
-/* 电影详情（带默契度小标签 + 防剧透 + 点赞回复） */
+/* 电影详情（含上一部/下一部、默契度小标签、防剧透、默认展开回复） */
+function updateDetailNavButtons(){
+  const listIds = lastMovieListIds.includes(detailMovieId) ? lastMovieListIds : movies.map(m=>m.id);
+  const idx = listIds.indexOf(detailMovieId);
+  if(idx < 0 || listIds.length <= 1){
+    $('prevMovieBtn').disabled = true;
+    $('nextMovieBtn').disabled = true;
+    $('detailPosLabel').textContent = listIds.length === 1 ? '1 / 1' : '';
+    return;
+  }
+  $('prevMovieBtn').disabled = (idx <= 0);
+  $('nextMovieBtn').disabled = (idx >= listIds.length - 1);
+  $('detailPosLabel').textContent = `${idx + 1} / ${listIds.length}`;
+}
+
+$('prevMovieBtn').onclick = () => {
+  const listIds = lastMovieListIds.includes(detailMovieId) ? lastMovieListIds : movies.map(m=>m.id);
+  const idx = listIds.indexOf(detailMovieId);
+  if(idx > 0){
+    detailMovieId = listIds[idx - 1];
+    renderDetail();
+    window.scrollTo(0, 0);
+  }
+};
+$('nextMovieBtn').onclick = () => {
+  const listIds = lastMovieListIds.includes(detailMovieId) ? lastMovieListIds : movies.map(m=>m.id);
+  const idx = listIds.indexOf(detailMovieId);
+  if(idx >= 0 && idx < listIds.length - 1){
+    detailMovieId = listIds[idx + 1];
+    renderDetail();
+    window.scrollTo(0, 0);
+  }
+};
+
 function renderDetail(){
   const mv = movieById(detailMovieId);
   if(!mv){ switchView('collection'); return; }
+  updateDetailNavButtons();
   const myEntry = currentMemberId ? entryFor(mv.id, currentMemberId) : null;
   const rated = entriesOfMovie(mv.id).filter(e=>e.rating !== null && e.rating !== undefined && e.rating !== '');
   const avg = rated.length ? (rated.reduce((a,e)=>a+Number(e.rating),0)/rated.length).toFixed(1) : null;
@@ -1707,7 +2009,7 @@ function renderDetail(){
     </div>
     <div class="detail-actions">
       <button class="gold" onclick="openReviewModal('${esc(mv.id)}')">${myEntry ? '编辑我的评分与观后感' : '写我的评分与观后感'}</button>
-      <button class="outline" onclick="quickToggleWatched('${esc(mv.id)}')">${myEntry?.status==='已看' ? '改为想看' : '标记我已看'}</button>
+      ${myEntry?.status !== '已看' ? `<button class="outline" onclick="markWatched('${esc(mv.id)}')">标记我已看</button>` : ''}
       <button class="outline" onclick="openMovieModal('${esc(mv.id)}')">编辑电影资料</button>
       <button class="danger" onclick="deleteSharedMovie('${esc(mv.id)}')">删除整部电影</button>
     </div>
@@ -1721,10 +2023,26 @@ function getScopedWatchedEntries(){
   return validEntries().filter(e => e.status === '已看' && (scope === 'all' || e.member_id === scope));
 }
 
-/* 观影日历 */
+/* 仅取未完成的计划；单人视角下同时包含「她提议的」+「她举手投票想看的」 */
+function getScopedPendingPlans(){
+  return plans.filter(p => {
+    if(p.year === '1') return false;
+    if(!getPlanDateStr(p)) return false;
+    if(scope === 'all') return true;
+    if(p.added_by === scope) return true;
+    return planVotes.some(v => v.title === p.id && v.added_by === scope);
+  }).sort((a,b) => {
+    const ta = (parseLocalDT(a.director)?.getTime()) ?? Number(a.created_at) ?? 0;
+    const tb = (parseLocalDT(b.director)?.getTime()) ?? Number(b.created_at) ?? 0;
+    return ta - tb;
+  });
+}
+
+/* 观影日历（月度 + 年度，支持 全部 / 已看 / 计划 开关与方案A虚线计划） */
 function renderCalendar(){
   $('calModeMonth').classList.toggle('active', calMode==='month');
   $('calModeYear').classList.toggle('active', calMode==='year');
+  document.querySelectorAll('#calFilters .pill').forEach(b=>b.classList.toggle('active', b.dataset.cfilter===calFilter));
   $('calMonthWrap').style.display = calMode==='month' ? 'block' : 'none';
   $('calYearWrap').style.display = calMode==='year' ? 'block' : 'none';
   if(calMode === 'year'){
@@ -1737,72 +2055,147 @@ function renderCalendar(){
   const start = (first.getDay() + 6) % 7;
   $('monthTitle').textContent = `${calYear}年 ${calMonth+1}月`;
 
-  const wEntries = getScopedWatchedEntries();
+  const wEntries = calFilter === 'plan' ? [] : getScopedWatchedEntries();
+  const pItems = calFilter === 'watched' ? [] : getScopedPendingPlans();
   const today = todayStr();
 
   let out = ['一','二','三','四','五','六','日'].map(d=>`<div class="dayname">周${d}</div>`).join('');
   for(let i=0;i<start;i++) out += '<div class="day"></div>';
   for(let d=1;d<=last.getDate();d++){
     const date = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const items = wEntries.filter(e=>e.watch_date===date);
-    const uniqColors = [...new Set(items.map(e=>memberById(e.member_id).color))];
-    const dots = uniqColors.slice(0,4).map(c=>`<span class="dot" style="background:${esc(c)}"></span>`).join('');
+    const dayW = wEntries.filter(e=>e.watch_date===date);
+    const dayP = pItems.filter(p=>getPlanDateStr(p)===date);
+
+    // 实心圆点 = 已看；空心圆圈（提议人色）= 未看计划
+    const wDots = [...new Set(dayW.map(e=>memberById(e.member_id).color))]
+      .map(c=>`<span class="dot" style="background:${esc(c)}"></span>`);
+    const pDots = [...new Set(dayP.map(p=>memberById(p.added_by).color))]
+      .map(c=>`<span class="dot hollow" style="border-color:${esc(c)}"></span>`);
+    const dotsHtml = [...wDots, ...pDots].slice(0,4).join('');
+
+    // 格子内优先展示已看，剩余位置展示计划（最多 2 行）
     const maxShow = 2;
-    const filmLines = items.slice(0, maxShow).map(e=>{
+    const lines = [];
+    for(const e of dayW){
+      if(lines.length >= maxShow) break;
       const mv = movieById(e.movie_id);
       const col = memberById(e.member_id).color;
-      return `<div class="day-film"><span class="day-film-bar" style="background:${esc(col)}"></span><span class="day-film-txt">${esc(mv?.title || '未知')}</span></div>`;
-    }).join('');
-    const more = items.length > maxShow ? `<div class="day-more">+${items.length - maxShow}</div>` : '';
+      lines.push(`<div class="day-film"><span class="day-film-bar" style="background:${esc(col)}"></span><span class="day-film-txt">${esc(mv?.title || '未知')}</span></div>`);
+    }
+    for(const p of dayP){
+      if(lines.length >= maxShow) break;
+      const col = memberById(p.added_by).color;
+      const t = String(p.title||'').replace(/^[《「]|[》」]$/g,'');
+      lines.push(`<div class="day-film plan" style="border-color:${esc(col)}"><span class="plan-sq">□</span><span class="day-film-txt">${esc(t)}</span></div>`);
+    }
+    const totalCnt = dayW.length + dayP.length;
+    const more = totalCnt > maxShow ? `<div class="day-more">+${totalCnt - maxShow}</div>` : '';
+
     out += `<div class="day ${date===today?'today':''} ${date===selectedDate?'selected':''}" onclick="selectDate('${date}')">
-      <div class="day-head"><span>${d}</span>${dots ? `<span class="dots">${dots}</span>` : ''}</div>
-      ${items.length ? `<div class="day-films">${filmLines}${more}</div>` : ''}
+      <div class="day-head"><span>${d}</span>${dotsHtml ? `<span class="dots">${dotsHtml}</span>` : ''}</div>
+      ${totalCnt ? `<div class="day-films">${lines.join('')}${more}</div>` : ''}
     </div>`;
   }
   $('calendar').innerHTML = out;
 
-  const chosen = wEntries.filter(e=>e.watch_date===selectedDate);
-  $('calendarList').innerHTML = `<h4>${selectedDate} · ${chosen.length} 条观影记录</h4>` + (chosen.length ? chosen.map(e=>{
+  const chosenW = wEntries.filter(e=>e.watch_date===selectedDate);
+  const chosenP = pItems.filter(p=>getPlanDateStr(p)===selectedDate);
+  const summaryParts = [];
+  if(chosenW.length) summaryParts.push(`已看 ${chosenW.length}`);
+  if(chosenP.length) summaryParts.push(`计划 ${chosenP.length}`);
+  const summary = summaryParts.length ? summaryParts.join(' · ') : '0 条记录';
+
+  const wHtml = chosenW.map(e=>{
     const mv = movieById(e.movie_id);
     const mem = memberById(e.member_id);
     const hasR = e.rating !== null && e.rating !== undefined && e.rating !== '';
     return `<div class="calitem">
-      <div style="display:flex;align-items:center;gap:7px;min-width:0;cursor:pointer" onclick="showDetail('${esc(e.movie_id)}')">
+      <div class="calitem-left" onclick="showDetail('${esc(e.movie_id)}')">
         <span class="udot" style="background:${esc(mem.color)}"></span>
         <span style="overflow-wrap:anywhere">${esc(mv?.title || '已删除电影')}</span>
         <span class="sub">(${esc(mem.name)})</span>
       </div>
-      <span style="color:var(--gold2);white-space:nowrap">${hasR ? '★ '+esc(e.rating) : ''}</span>
+      <div class="calitem-right">
+        <span style="color:var(--gold2)">${hasR ? '★ '+esc(e.rating) : ''}</span>
+      </div>
     </div>`;
-  }).join('') : '<div class="sub">这一天还没有观影记录。</div>');
+  }).join('');
+
+  const pHtml = chosenP.map(p=>{
+    const mem = memberById(p.added_by);
+    const t = String(p.title||'').replace(/^[《「]|[》」]$/g,'');
+    const timeStr = getPlanTimeStr(p);
+    const vCnt = planVotes.filter(v=>v.title===p.id).length;
+    const isVotedByScope = scope !== 'all' && p.added_by !== scope;
+    return `<div class="calitem plan-item">
+      <div class="calitem-left" onclick="openPlanFromCalendar('${esc(p.id)}')">
+        <span class="udot hollow" style="border-color:${esc(mem.color)}"></span>
+        <span class="plan-tag-cal" style="border-color:${esc(mem.color)}">计划</span>
+        <span style="overflow-wrap:anywhere">《${esc(t)}》</span>
+        <span class="sub">(${esc(mem.name)}提议${isVotedByScope?' · 已举手':''})</span>
+      </div>
+      <div class="calitem-right">
+        ${timeStr ? `<span class="sub">${esc(timeStr)}</span>` : ''}
+        ${vCnt ? `<span class="sub">✋${vCnt}</span>` : ''}
+        <button type="button" class="cal-edit-btn" onclick="event.stopPropagation();openPlanModal('${esc(p.id)}')">编辑</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const emptyTip = calFilter === 'plan'
+    ? '这一天还没有计划观影安排。'
+    : calFilter === 'watched'
+      ? '这一天还没有已看记录。'
+      : '这一天还没有观影记录或计划。';
+
+  $('calendarList').innerHTML = `<h4>${selectedDate} · ${summary}</h4>` + ((wHtml || pHtml) ? (wHtml + pHtml) : `<div class="sub">${emptyTip}</div>`);
 }
 
 function renderYearCalendar(){
-  const wEntries = getScopedWatchedEntries().filter(e=>e.watch_date);
-  const years = [...new Set([...wEntries.map(e=>e.watch_date.slice(0,4)), String(new Date().getFullYear())])].sort().reverse();
+  const wEntries = calFilter === 'plan' ? [] : getScopedWatchedEntries().filter(e=>e.watch_date);
+  const pItems = calFilter === 'watched' ? [] : getScopedPendingPlans();
+  const years = [...new Set([
+    ...wEntries.map(e=>e.watch_date.slice(0,4)),
+    ...pItems.map(p=>getPlanDateStr(p).slice(0,4)),
+    String(new Date().getFullYear())
+  ])].filter(Boolean).sort().reverse();
+
   let curY = $('calYearSelect').value || String(new Date().getFullYear());
   if(!years.includes(curY)) curY = years[0];
   $('calYearSelect').innerHTML = years.map(y=>`<option value="${y}">${y} 年</option>`).join('');
   $('calYearSelect').value = curY;
   $('calYearOrderBtn').textContent = calYearAsc ? '顺序：从旧到新' : '顺序：从新到旧';
 
-  const yearEntries = wEntries.filter(e=>e.watch_date.startsWith(curY));
   const grouped = new Map();
-  for(const e of yearEntries){
-    if(!grouped.has(e.watch_date)) grouped.set(e.watch_date, []);
-    grouped.get(e.watch_date).push(e);
+  for(const e of wEntries){
+    if(!e.watch_date.startsWith(curY)) continue;
+    if(!grouped.has(e.watch_date)) grouped.set(e.watch_date, {w:[], p:[]});
+    grouped.get(e.watch_date).w.push(e);
   }
+  for(const p of pItems){
+    const dStr = getPlanDateStr(p);
+    if(!dStr.startsWith(curY)) continue;
+    if(!grouped.has(dStr)) grouped.set(dStr, {w:[], p:[]});
+    grouped.get(dStr).p.push(p);
+  }
+
   const dates = [...grouped.keys()].sort((a,b)=>calYearAsc ? a.localeCompare(b) : b.localeCompare(a));
   if(!dates.length){
-    $('calYearTimeline').innerHTML = `<div class="empty">${curY} 年还没有带日期的观影记录。</div>`;
+    const msg = calFilter === 'plan'
+      ? `${curY} 年还没有未完成的计划观影。`
+      : calFilter === 'watched'
+        ? `${curY} 年还没有带日期的已看记录。`
+        : `${curY} 年还没有带日期的观影记录或计划。`;
+    $('calYearTimeline').innerHTML = `<div class="empty">${msg}</div>`;
     return;
   }
+
   $('calYearTimeline').innerHTML = `<div class="year-timeline">` + dates.map(date=>{
     const d = parseLocalDT(date);
     const label = d ? `${d.getMonth()+1}月${d.getDate()}日` : date;
     const wk = d ? weekdayCN(d) : '';
-    const items = grouped.get(date);
-    const itemsHtml = items.map(e=>{
+    const bucket = grouped.get(date);
+    const wHtml = bucket.w.map(e=>{
       const mv = movieById(e.movie_id);
       const mem = memberById(e.member_id);
       const hasR = e.rating !== null && e.rating !== undefined && e.rating !== '';
@@ -1815,14 +2208,33 @@ function renderYearCalendar(){
         <div class="yt-film-right">${hasR ? '★ '+esc(e.rating) : ''}</div>
       </div>`;
     }).join('');
+    const pHtml = bucket.p.map(p=>{
+      const mem = memberById(p.added_by);
+      const t = String(p.title||'').replace(/^[《「]|[》」]$/g,'');
+      const timeStr = getPlanTimeStr(p);
+      const vCnt = planVotes.filter(v=>v.title===p.id).length;
+      const isVotedByScope = scope !== 'all' && p.added_by !== scope;
+      return `<div class="yt-film plan-item" onclick="openPlanFromCalendar('${esc(p.id)}')">
+        <div class="yt-film-left">
+          <span class="udot hollow" style="border-color:${esc(mem.color)}"></span>
+          <span class="plan-tag-cal" style="border-color:${esc(mem.color)}">计划</span>
+          <span>《${esc(t)}》</span>
+          <span class="sub">${esc(mem.name)}提议${isVotedByScope?' · 已举手':''}</span>
+        </div>
+        <div class="yt-film-right">
+          ${timeStr ? `<span class="sub">${esc(timeStr)}</span>` : ''}
+          ${vCnt ? `<span class="sub">✋${vCnt}</span>` : ''}
+        </div>
+      </div>`;
+    }).join('');
     return `<div class="yt-row">
       <div class="yt-date">${esc(label)}<small>${esc(wk)}</small></div>
-      <div class="yt-items">${itemsHtml}</div>
+      <div class="yt-items">${wHtml}${pHtml}</div>
     </div>`;
   }).join('') + `</div>`;
 }
 
-/* 观后感动态墙（带防剧透 + 点赞回复） */
+/* 观后感动态墙（默认展开回复 + 防剧透） */
 function renderReviews(){
   const q = $('revSearch').value.trim().toLowerCase();
   const s = $('revSort').value;
@@ -1879,7 +2291,86 @@ function renderReviews(){
   }).join('') : `<div class="empty">还没有匹配的评分或观后感。<br>去「电影记录」里给看过的电影打个分、写两句感受吧。</div>`;
 }
 
-/* 年度报告（含三人默契度 / 分歧榜） */
+/* 年度共性统计（点击维度后才展开） */
+function splitStatTags(val, dim){
+  const s = String(val||'').trim();
+  if(!s) return [];
+  if(dim === 'year') return [s];
+  return [...new Set(s.split(/\s*[\/／,，、|;；]+\s*/).map(x=>x.trim()).filter(Boolean))];
+}
+
+function buildYearStatSectionHTML(year){
+  const wEntries = getScopedWatchedEntries().filter(e=>(e.watch_date||'').startsWith(year));
+  const uniqMovies = [...new Set(wEntries.map(e=>e.movie_id))].map(id=>movieById(id)).filter(Boolean);
+  const dims = [
+    {key:'genre', label:'类型 / 题材'},
+    {key:'director', label:'导演'},
+    {key:'cast_names', label:'演员'},
+    {key:'year', label:'上映年份'}
+  ];
+  const pillsHtml = dims.map(d=>`<button type="button" class="pill ${reportStatDim===d.key?'active':''}" onclick="setReportStatDim('${d.key}')">${esc(d.label)}</button>`).join('');
+
+  let listHtml = '';
+  if(reportStatDim){
+    const map = new Map();
+    for(const mv of uniqMovies){
+      const tags = splitStatTags(mv[reportStatDim], reportStatDim);
+      for(const t of tags){
+        if(!map.has(t)) map.set(t, []);
+        map.get(t).push(mv);
+      }
+    }
+    const items = [...map.entries()].sort((a,b)=>b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    if(!items.length){
+      listHtml = `<div class="stat-dim-list"><div class="sub">本年度已看电影里还没有填写对应的「${dims.find(x=>x.key===reportStatDim)?.label||''}」资料。</div></div>`;
+    }else{
+      const maxCnt = Math.max(1, ...items.map(x=>x[1].length));
+      const suffix = reportStatDim === 'genre' ? '电影' : '';
+      listHtml = `<div class="stat-dim-list">` + items.map(([tag, mvs])=>{
+        const isOpen = (reportStatExpandedTag === tag);
+        const mvChips = isOpen ? `<div class="stat-row-movies">${mvs.map(mv=>`<button type="button" class="stat-mv-chip" onclick="event.stopPropagation();showDetail('${esc(mv.id)}')">《${esc(mv.title)}》${mv.year?` (${esc(mv.year)})`:''}</button>`).join('')}</div>` : '';
+        return `<div class="stat-row ${isOpen?'open':''}" onclick="toggleReportStatTag('${encodeURIComponent(tag)}')">
+          <div class="stat-row-top">
+            <span class="stat-row-name">本年度看过 <strong>${mvs.length}</strong> 部「${esc(tag)}${suffix}」</span>
+            <span class="stat-row-cnt">${mvs.length} 部 ${isOpen?'▾':'▸'}</span>
+          </div>
+          <div class="stat-row-bar"><div class="stat-row-fill" style="width:${Math.max(4, Math.round(mvs.length/maxCnt*100))}%"></div></div>
+          ${mvChips}
+        </div>`;
+      }).join('') + `</div>`;
+    }
+  }
+
+  return `<h3 class="section-title">${year} 共性统计</h3>
+    <div class="stat-dim-panel">
+      <div class="stat-dim-head">本年度共看过 <strong>${uniqMovies.length}</strong> 部电影${reportStatDim ? '，点击具体条目可展开对应片单：' : '，选择一个分类展开统计：'}</div>
+      <div class="stat-dim-pills">${pillsHtml}</div>
+      ${listHtml}
+    </div>`;
+}
+
+window.setReportStatDim = dim => {
+  if(reportStatDim === dim){
+    reportStatDim = '';
+    reportStatExpandedTag = '';
+  }else{
+    reportStatDim = dim;
+    reportStatExpandedTag = '';
+  }
+  const el = document.getElementById('reportStatSection');
+  const yr = $('reportYear').value || String(new Date().getFullYear());
+  if(el) el.innerHTML = buildYearStatSectionHTML(yr);
+};
+
+window.toggleReportStatTag = encodedTag => {
+  const tag = decodeURIComponent(encodedTag);
+  reportStatExpandedTag = (reportStatExpandedTag === tag) ? '' : tag;
+  const el = document.getElementById('reportStatSection');
+  const yr = $('reportYear').value || String(new Date().getFullYear());
+  if(el) el.innerHTML = buildYearStatSectionHTML(yr);
+};
+
+/* 年度报告 */
 function renderTrioAffinityHTML(year){
   const ve = validEntries();
   const shared = [];
@@ -1973,6 +2464,7 @@ function renderReport(){
     </div>
     ${boardHtml}
     ${affinityHtml}
+    <div id="reportStatSection">${buildYearStatSectionHTML(current)}</div>
     <h3 class="section-title">每月观影（按记录条数）</h3>
     <div class="bars">${counts.map((n,i)=>`<div class="barcol"><div class="barvalue">${n||''}</div><div class="bar" style="height:${Math.max(2,n/max*95)}%"></div><div class="barlabel">${i+1}月</div></div>`).join('')}</div>
     <h3 class="section-title">年度高光</h3>
@@ -2165,8 +2657,10 @@ window.deleteSharedMovie = async id => {
   try{
     const eIds = new Set(entriesOfMovie(id).map(e=>e.id));
     const relatedExtra = rawMovies.filter(r=>(r.tmdb_id===CMT_TAG || r.tmdb_id===RX_TAG) && eIds.has(r.title));
+    const linkedPlans = plans.filter(p=>p.cast_names === id);
     await removeMovieRow(id);
     for(const ex of relatedExtra){ try{ await removeMovieRow(ex.id); }catch(_){} }
+    for(const lp of linkedPlans){ try{ await upsertMovieRow({...lp, cast_names:''}); }catch(_){} }
     toast('已删除');
     switchView('collection');
     renderAll();
@@ -2175,6 +2669,7 @@ window.deleteSharedMovie = async id => {
   }
 };
 
+/* 写我的评分与观后感（若其他人填了日期，弹出点击参考标签） */
 window.openReviewModal = movieId => {
   if(!requireLogin()) return;
   const mv = movieById(movieId);
@@ -2188,7 +2683,31 @@ window.openReviewModal = movieId => {
   $('rWatched').value = (e && e.watched_mins !== null && e.watched_mins !== undefined) ? e.watched_mins : '';
   $('rReview').value = e?.review || '';
   $('rDeleteBtn').style.display = e ? 'inline-block' : 'none';
+
+  const others = entriesOfMovie(movieId).filter(x => x.member_id !== currentMemberId && x.watch_date);
+  if(others.length){
+    $('rDateRefsWrap').style.display = 'flex';
+    $('rDateRefs').innerHTML = others.map(x=>{
+      const mem = memberById(x.member_id);
+      const isSame = $('rDate').value === x.watch_date;
+      return `<button type="button" class="date-ref-btn ${isSame?'active':''}" onclick="applyRefDate('${esc(x.watch_date)}',this)">
+        <span class="udot" style="background:${esc(mem.color)}"></span>
+        <span>${esc(mem.name)}：${esc(x.watch_date)}</span>
+      </button>`;
+    }).join('');
+  }else{
+    $('rDateRefsWrap').style.display = 'none';
+    $('rDateRefs').innerHTML = '';
+  }
+
   $('reviewModal').classList.add('show');
+};
+
+window.applyRefDate = (date, btn) => {
+  $('rDate').value = date;
+  document.querySelectorAll('#rDateRefs .date-ref-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  toast(`已填入日期 ${date}`);
 };
 
 function closeReviewModal(){ $('reviewModal').classList.remove('show'); }
@@ -2238,26 +2757,25 @@ $('rDeleteBtn').onclick = async () => {
   }
 };
 
-window.quickToggleWatched = async movieId => {
+window.markWatched = async movieId => {
   if(!requireLogin()) return;
   const mv = movieById(movieId);
   const old = entryFor(movieId, currentMemberId);
-  const nextStatus = old?.status === '已看' ? '想看' : '已看';
   const entry = {
     id: `${movieId}__${currentMemberId}`,
     movie_id: movieId,
     member_id: currentMemberId,
-    status: nextStatus,
+    status: '已看',
     rating: old ? old.rating : null,
-    watch_date: nextStatus === '已看' ? (old?.watch_date || todayStr()) : '',
-    watched_mins: nextStatus === '已看' ? (old?.watched_mins ?? mv?.runtime ?? null) : null,
+    watch_date: old?.watch_date || todayStr(),
+    watched_mins: old?.watched_mins ?? mv?.runtime ?? null,
     review: old?.review || '',
     updated_at: Date.now()
   };
   try{
     await upsertEntry(entry);
     renderAll();
-    toast(nextStatus === '已看' ? '已标记为我看过' : '已改为我想看');
+    toast('已标记为我看过');
   }catch(err){
     alert('更新失败：' + err.message);
   }
@@ -2340,7 +2858,7 @@ $('clearCloudBtn').onclick = async () => {
 $('exportBtn').onclick = () => {
   const blob = new Blob([JSON.stringify({
     app: 'My Little Cinema Trio',
-    version: 5,
+    version: 7,
     exportedAt: new Date().toISOString(),
     members, movies: rawMovies, entries
   }, null, 2)], {type:'application/json'});
@@ -2410,6 +2928,7 @@ $('importFile').onchange = async e => {
   }
 };
 
+/* TMDB 搜索（共享电影弹窗 & 计划弹窗均复用） */
 async function tmdb(path){
   const token = localStorage.getItem(TOKEN_KEY);
   if(!token){
@@ -2474,6 +2993,51 @@ window.chooseTmdb = async id => {
   }
 };
 
+$('plTmdbSearchBtn').onclick = async () => {
+  const q = ($('plTmdbQuery').value || $('plTitle').value).trim();
+  if(!q) return;
+  $('plTmdbQuery').value = q;
+  $('plSearchHint').textContent = '正在搜索…';
+  $('plTmdbResults').innerHTML = '';
+  try{
+    const data = await tmdb('/search/movie?query=' + encodeURIComponent(q) + '&include_adult=false&language=zh-CN&page=1');
+    if(!data) return;
+    const results = data.results || [];
+    $('plSearchHint').textContent = results.length ? `找到 ${results.length} 个结果，选这部即可填入。` : '没有找到结果，试试英文片名。';
+    $('plTmdbResults').innerHTML = results.map(r=>`<div class="result">
+      <img src="${r.poster_path ? 'https://image.tmdb.org/t/p/w185'+r.poster_path : ''}" onerror="this.style.visibility='hidden'" alt="">
+      <div class="rinfo"><strong>${esc(r.title || r.original_title)}</strong><small>${esc((r.release_date||'年份未知').slice(0,4))} · 原名：${esc(r.original_title||'')}</small></div>
+      <button type="button" onclick="choosePlanTmdb(${Number(r.id)})">选这部</button>
+    </div>`).join('');
+  }catch(e){
+    $('plSearchHint').textContent = e.message;
+  }
+};
+
+window.choosePlanTmdb = async id => {
+  try{
+    $('plSearchHint').textContent = '正在获取完整资料…';
+    const d = await tmdb('/movie/' + id + '?language=zh-CN&append_to_response=credits');
+    if(!d) return;
+    const director = (d.credits?.crew || []).filter(x=>x.job==='Director').map(x=>x.name).join(' / ');
+    const cast = (d.credits?.cast || []).slice(0,8).map(x=>x.name).join(' / ');
+    $('plTmdbId').value = d.id;
+    $('plTitle').value = d.title || d.original_title || $('plTitle').value;
+    $('plYear').value = (d.release_date || '').slice(0,4);
+    $('plRuntime').value = d.runtime || '';
+    $('plDirector').value = director;
+    $('plGenre').value = (d.genres || []).map(x=>x.name).join(' / ');
+    $('plCast').value = cast;
+    $('plPoster').value = d.poster_path ? 'https://image.tmdb.org/t/p/w500' + d.poster_path : '';
+    $('plOverview').value = d.overview || '';
+    $('plSearchHint').textContent = '资料已填入！保存计划后会自动同步到「想看」。';
+    $('plTmdbResults').innerHTML = '';
+    toast('已获取电影资料');
+  }catch(e){
+    $('plSearchHint').textContent = e.message;
+  }
+};
+
 /* 事件绑定 */
 $('search').oninput = renderCollection;
 $('sort').onchange = renderCollection;
@@ -2483,6 +3047,12 @@ $('filters').onclick = e => {
   filter = b.dataset.filter;
   document.querySelectorAll('#filters .pill').forEach(x=>x.classList.toggle('active', x===b));
   renderCollection();
+};
+$('calFilters').onclick = e => {
+  const b = e.target.closest('button[data-cfilter]');
+  if(!b) return;
+  calFilter = b.dataset.cfilter;
+  renderCalendar();
 };
 $('revSearch').oninput = renderReviews;
 $('revSort').onchange = renderReviews;
@@ -2495,7 +3065,7 @@ $('revFilters').onclick = e => {
 };
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 $('backBtn').onclick = () => switchView('collection');
-$('reportYear').onchange = renderReport;
+$('reportYear').onchange = () => { reportStatExpandedTag = ''; renderReport(); };
 $('syncBtn').onclick = () => syncAll(false, false);
 
 $('calModeMonth').onclick = () => { calMode = 'month'; renderCalendar(); };
