@@ -146,16 +146,16 @@ h1 em{color:var(--gold2);font-weight:400}
 .date-ref-btn:hover,.date-ref-btn.active{background:#3a2f21;border-color:var(--gold)}
 
 /* 防剧透遮罩 */
-.spoiler-wrap{position:relative;margin-top:2px;border:1px dashed #69573f;background:#1c1814;padding:10px 11px;cursor:pointer;overflow:hidden}
+.spoiler-wrap{position:relative;margin-top:2px;border:1px dashed #69573f;background:#1c1814;padding:10px 11px;cursor:pointer;overflow:hidden;max-width:100%}
 .spoiler-wrap.compact{padding:5px 9px}
 .spoiler-blur{filter:blur(6px);user-select:none;pointer-events:none;opacity:.55;max-height:76px;overflow:hidden}
-.spoiler-wrap.compact .spoiler-blur{max-height:19px;white-space:nowrap}
+.spoiler-wrap.compact .spoiler-blur{max-height:19px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .spoiler-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(24,20,16,.38);color:var(--gold2);font-size:11px;letter-spacing:.5px;padding:4px 8px;text-align:center}
 .spoiler-wrap.compact .spoiler-overlay{font-size:10px;justify-content:flex-start}
 .spoiler-tag{display:inline-block;border:1px solid #6e5b42;color:var(--muted);background:none;font-size:9px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 
 /* 互动：连点表情回应 + 回应管理面板 + 嵌套回复楼中楼 */
-.interact-bar{margin-top:10px;padding-top:9px;border-top:1px dashed #3d352c}
+.interact-bar{margin-top:10px;padding-top:9px;border-top:1px dashed #3d352c;min-width:0;max-width:100%}
 .rx-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .rx-btn{position:relative;display:inline-flex;align-items:center;gap:3px;background:#1d1a16;border:1px solid #3f362c;color:#bfb2a0;padding:4px 8px;font-size:11px;line-height:1.2;transition:background .1s,border-color .1s,transform .08s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .rx-btn:active{transform:scale(.93)}
@@ -179,11 +179,11 @@ h1 em{color:var(--gold2);font-weight:400}
 .rx-my-chip button.clr{background:transparent;border-color:#704c42;color:#e3a796}
 .rx-clear-all{background:none;border:1px solid #754e42;color:#e3a796;padding:2px 7px;font-size:10px}
 
-.cmt-box{margin-top:8px;background:#1c1915;border:1px solid #383027;padding:8px 10px}
+.cmt-box{margin-top:8px;background:#1c1915;border:1px solid #383027;padding:8px 10px;min-width:0;max-width:100%}
 .cmt-thread{border-top:1px solid #2e2720;padding:6px 0}
 .cmt-thread:first-child{border-top:0;padding-top:2px}
 @keyframes cmtFlash{0%{background:rgba(201,166,107,.38)}100%{background:transparent}}
-.cmt-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:3px 4px;margin:0 -4px;font-size:11.5px;line-height:1.58;border-radius:2px}
+.cmt-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:3px 4px;margin:0 -4px;font-size:11.5px;line-height:1.58;border-radius:2px;min-width:0}
 .cmt-item.pending{opacity:.65}
 .cmt-item.targeted{background:rgba(201,166,107,.09)}
 .cmt-item.flash{animation:cmtFlash 2.4s ease-out}
@@ -204,17 +204,27 @@ h1 em{color:var(--gold2);font-weight:400}
 .cmt-form input:focus{border-color:var(--gold)}
 .cmt-form button{background:var(--gold);color:#211b14;border:0;padding:7px 11px;font-size:11px;white-space:nowrap}
 
-/* 观后感筛选行 + 独立「看评模式」 */
+/* 观后感筛选行 + 独立「看评模式」（已内置防横向溢出修复） */
 .rev-ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .rev-member-wrap{display:inline-flex;align-items:center;gap:6px}
 .rev-member-select{width:auto;min-width:118px;max-width:160px;padding:7px 10px;font-size:11px}
 .mode-pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 12px;font-size:11px;transition:border-color .12s,background .12s,color .12s}
 .mode-pill.active{border-color:var(--gold);color:var(--gold2);background:#33291d}
+.rev-list{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;margin-top:12px}
+.rev-card{display:flex;gap:13px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:13px;min-width:0;max-width:100%}
+.rev-poster{width:64px;height:94px;flex-shrink:0;background:linear-gradient(145deg,#393128,#1d1a17);display:grid;place-items:center;overflow:hidden;cursor:pointer;border:1px solid #352e26}
+.rev-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.rev-main{flex:1;min-width:0;max-width:100%}
+.rev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.rev-movie{font-size:16px;color:var(--gold2);cursor:pointer;overflow-wrap:anywhere}
+.rev-movie small{color:var(--muted);font-size:11px;margin-left:5px}
+.rev-user-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0 8px}
+.rev-text{white-space:pre-wrap;line-height:1.8;font-size:13px;color:#e0d6c7;overflow-wrap:anywhere}
 .rev-card.compact{padding:10px 11px;gap:10px}
 .rev-card.compact .rev-poster{width:38px;height:56px}
 .rev-card.compact .rev-user-row{margin:4px 0 5px;gap:6px}
 .rev-card.compact .rev-movie{font-size:14px}
-.rev-text.compact-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.5;color:#bfb5a6;cursor:pointer;padding:2px 0}
+.rev-text.compact-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:12px;line-height:1.5;color:#bfb5a6;cursor:pointer;padding:2px 0}
 .rev-text.compact-line:hover{color:var(--text)}
 .rev-collapse-hint{display:inline-block;border:1px solid #594b39;color:var(--muted);background:none;font-size:9px;padding:1px 5px;margin-left:6px;vertical-align:middle}
 
@@ -274,7 +284,7 @@ textarea.field{min-height:90px;resize:vertical}
 .section-title{font-size:18px;font-weight:400;margin:22px 0 10px}
 .back{background:none;border:0;color:var(--gold2);padding:6px 0;font-size:12px}
 .notes-grid{display:grid;gap:10px;margin-top:10px}
-.note-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px}
+.note-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px;min-width:0;max-width:100%}
 .note-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .note-user{display:flex;align-items:center;gap:8px}
 .avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#1a1612;font-weight:700;flex-shrink:0}
@@ -296,19 +306,7 @@ textarea.field{min-height:90px;resize:vertical}
 .stars svg{width:13px;height:13px;display:block}
 .score-wrap{display:inline-flex;align-items:center;gap:6px;color:var(--gold2);font-size:12px}
 
-/* 观后感动态墙 */
-.rev-list{display:grid;gap:11px;margin-top:12px}
-.rev-card{display:flex;gap:13px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:13px}
-.rev-poster{width:64px;height:94px;flex-shrink:0;background:linear-gradient(145deg,#393128,#1d1a17);display:grid;place-items:center;overflow:hidden;cursor:pointer;border:1px solid #352e26}
-.rev-poster img{width:100%;height:100%;object-fit:cover;display:block}
-.rev-main{flex:1;min-width:0}
-.rev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.rev-movie{font-size:16px;color:var(--gold2);cursor:pointer;overflow-wrap:anywhere}
-.rev-movie small{color:var(--muted);font-size:11px;margin-left:5px}
-.rev-user-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0 8px}
-.rev-text{white-space:pre-wrap;line-height:1.8;font-size:13px;color:#e0d6c7;overflow-wrap:anywhere}
-
-/* 观影日历 */
+/* 观影日历（同电影去重 + 多彩竖条叠加） */
 .mode-switch{display:inline-flex;border:1px solid var(--line);background:var(--panel)}
 .mode-switch button{background:none;border:0;color:var(--muted);padding:7px 12px;font-size:11px;white-space:nowrap}
 .mode-switch button.active{background:#342a1e;color:var(--gold2)}
@@ -319,7 +317,7 @@ textarea.field{min-height:90px;resize:vertical}
 .calendar-top{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;gap:8px;flex-wrap:wrap}
 .calendar-top h3{font-weight:400;margin:0;font-size:20px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.dayname,.day{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:76px;padding:5px 4px;font-size:10px;min-width:0;overflow:hidden}
+.dayname,.day{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:78px;padding:5px 4px;font-size:10px;min-width:0;overflow:hidden}
 .dayname{text-align:center;color:var(--gold);min-height:auto;padding:9px 2px}
 .day{color:var(--muted);cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .day.today{background:#3a3023}
@@ -329,8 +327,9 @@ textarea.field{min-height:90px;resize:vertical}
 .dot{display:inline-block;width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0}
 .dot.hollow{background:transparent!important;border:1.3px solid var(--gold);width:6px;height:6px;box-sizing:border-box}
 .day-films{display:flex;flex-direction:column;gap:2px;margin-top:2px;min-width:0}
-.day-film{display:flex;align-items:center;gap:2px;font-size:8.5px;line-height:1.25;color:#e0d6c6;min-width:0;overflow:hidden}
-.day-film-bar{width:2px;height:9px;flex-shrink:0;border-radius:1px}
+.day-film{display:flex;align-items:center;gap:3px;font-size:8.5px;line-height:1.25;color:#e0d6c6;min-width:0;overflow:hidden}
+.day-film-bars{display:inline-flex;align-items:center;gap:1px;flex-shrink:0}
+.day-film-bars .day-film-bar{width:2px;height:9px;flex-shrink:0;border-radius:1px}
 .day-film-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .day-film.plan{border:1px dashed var(--gold);border-radius:2px;background:rgba(25,22,18,.55);padding:0 2px;color:#b8ae9f;font-size:8px}
 .day-film.plan .plan-sq{font-size:7px;line-height:1;opacity:.85;flex-shrink:0}
@@ -409,14 +408,14 @@ textarea.field{min-height:90px;resize:vertical}
   .title{font-size:15px}.foot{font-size:8px;flex-direction:column}
   .detail-hero{grid-template-columns:115px 1fr;gap:12px;padding:12px}
   .detail-info h2{font-size:21px;margin:4px 0}.detail-poster{max-height:190px}
-  .day{min-height:66px;padding:3px 2px}
+  .day{min-height:68px;padding:3px 2px}
   .day-head{font-size:9px}
   .dot{width:4px;height:4px}
   .dot.hollow{width:5px;height:5px;border-width:1.1px}
-  .day-film{font-size:7.5px}
+  .day-film{font-size:7.5px;gap:2px}
   .day-film.plan{font-size:7px;padding:0 1px}
   .day-film.plan .plan-sq{display:none}
-  .day-film-bar{height:8px}
+  .day-film-bars .day-film-bar{height:8px}
   .dayname{font-size:9px}
   .yt-row{grid-template-columns:86px 1fr;gap:9px;padding:10px 11px}
   .yt-date{font-size:11px}
@@ -428,7 +427,6 @@ textarea.field{min-height:90px;resize:vertical}
 }
 @media(max-width:360px){.poster{height:155px}.formgrid{grid-template-columns:1fr}.row.full,.sep{grid-column:auto}}
 </style>
-<style>.rev-list{grid-template-columns:minmax(0,1fr)}.rev-card,.rev-main{min-width:0;max-width:100%}.rev-text.compact-line,.spoiler-wrap.compact .spoiler-blur{max-width:100%;overflow:hidden;text-overflow:ellipsis}</style>
 </head>
 <body>
 <div class="wrap">
@@ -509,7 +507,7 @@ textarea.field{min-height:90px;resize:vertical}
       <div>
         <div class="eyebrow">WATCHING JOURNAL</div>
         <h2>观影日历</h2>
-        <div class="sub">实心记录已看，虚线标出计划观影档期。</div>
+        <div class="sub">实心记录已看，虚线标出计划观影档期；同日同片自动合并并叠加成员色条。</div>
       </div>
       <div class="mode-switch">
         <button id="calModeMonth" class="active">月度</button>
@@ -1114,7 +1112,7 @@ function isTypingInline(){
   return Boolean(ae && ae.closest && ae.closest('.cmt-form'));
 }
 
-/* ---------- 站内回复提醒（无需额外服务器/SQL） ---------- */
+/* ---------- 站内回复提醒 ---------- */
 function getNotifState(memberId){
   if(!memberId) return {lastReadAt: 0, readIds: []};
   try{
@@ -1351,7 +1349,6 @@ async function syncAll(silent=false, force=false){
     lastSignature = nextSig;
     lastSyncAt = Date.now();
 
-    // 检测运行期间新来的回复提醒
     let freshReply = null;
     if(initialSyncDone && currentMemberId){
       const myNotifs = getNotificationsForMe();
@@ -2774,7 +2771,7 @@ function getScopedPendingPlans(){
   });
 }
 
-/* 观影日历 */
+/* 观影日历（同日同电影自动合并，片名前叠加多根成员色竖条） */
 function renderCalendar(){
   $('calModeMonth').classList.toggle('active', calMode==='month');
   $('calModeYear').classList.toggle('active', calMode==='year');
@@ -2808,13 +2805,24 @@ function renderCalendar(){
       .map(c=>`<span class="dot hollow" style="border-color:${esc(c)}"></span>`);
     const dotsHtml = [...wDots, ...pDots].slice(0,4).join('');
 
-    const maxShow = 2;
-    const lines = [];
+    const movieGroups = new Map();
     for(const e of dayW){
+      if(!movieGroups.has(e.movie_id)) movieGroups.set(e.movie_id, []);
+      movieGroups.get(e.movie_id).push(e);
+    }
+
+    const maxShow = 3;
+    const lines = [];
+    for(const [mvId, grp] of movieGroups.entries()){
       if(lines.length >= maxShow) break;
-      const mv = movieById(e.movie_id);
-      const col = memberById(e.member_id).color;
-      lines.push(`<div class="day-film"><span class="day-film-bar" style="background:${esc(col)}"></span><span class="day-film-txt">${esc(mv?.title || '未知')}</span></div>`);
+      const mv = movieById(mvId);
+      const idSet = new Set(grp.map(e=>e.member_id));
+      const cols = members.filter(m=>idSet.has(m.id)).map(m=>m.color);
+      for(const e of grp){
+        if(!members.some(m=>m.id===e.member_id)) cols.push(memberById(e.member_id).color);
+      }
+      const barsHtml = cols.map(c=>`<span class="day-film-bar" style="background:${esc(c)}"></span>`).join('');
+      lines.push(`<div class="day-film"><span class="day-film-bars">${barsHtml}</span><span class="day-film-txt">${esc(mv?.title || '未知')}</span></div>`);
     }
     for(const p of dayP){
       if(lines.length >= maxShow) break;
@@ -2822,7 +2830,7 @@ function renderCalendar(){
       const t = String(p.title||'').replace(/^[《「]|[》」]$/g,'');
       lines.push(`<div class="day-film plan" style="border-color:${esc(col)}"><span class="plan-sq">□</span><span class="day-film-txt">${esc(t)}</span></div>`);
     }
-    const totalCnt = dayW.length + dayP.length;
+    const totalCnt = movieGroups.size + dayP.length;
     const more = totalCnt > maxShow ? `<div class="day-more">+${totalCnt - maxShow}</div>` : '';
 
     out += `<div class="day ${date===today?'today':''} ${date===selectedDate?'selected':''}" onclick="selectDate('${date}')">
@@ -2834,8 +2842,13 @@ function renderCalendar(){
 
   const chosenW = wEntries.filter(e=>e.watch_date===selectedDate);
   const chosenP = pItems.filter(p=>getPlanDateStr(p)===selectedDate);
+  const chosenMovieCnt = new Set(chosenW.map(e=>e.movie_id)).size;
   const summaryParts = [];
-  if(chosenW.length) summaryParts.push(`已看 ${chosenW.length}`);
+  if(chosenW.length){
+    summaryParts.push(chosenW.length !== chosenMovieCnt
+      ? `已看 ${chosenMovieCnt} 部（${chosenW.length} 条）`
+      : `已看 ${chosenMovieCnt} 部`);
+  }
   if(chosenP.length) summaryParts.push(`计划 ${chosenP.length}`);
   const summary = summaryParts.length ? summaryParts.join(' · ') : '0 条记录';
 
@@ -3657,7 +3670,7 @@ $('clearCloudBtn').onclick = async () => {
 $('exportBtn').onclick = () => {
   const blob = new Blob([JSON.stringify({
     app: 'My Little Cinema Trio',
-    version: 10,
+    version: 11,
     exportedAt: new Date().toISOString(),
     members, movies: rawMovies, entries
   }, null, 2)], {type:'application/json'});
